@@ -5,12 +5,13 @@ discussions.
 
 ## Report a vulnerability
 
-Open a private report from the repository's
-[Security tab](https://github.com/gufo-org/gufo/security/advisories/new).
+Open a private report from this repository's
+[Security tab](https://github.com/DgitalNarrative/gufo/security/advisories/new).
 Include the Gufo version (`gufo --version`), how to reproduce the problem and
-what an attacker gains. The maintainers reply in the report, agree a fix and
-disclosure date with you, and credit you in the advisory unless you ask
-otherwise.
+what an attacker gains. Do not open a public issue for a vulnerability.
+
+If the problem is in upstream Gufo and not in this fork's patches or notes,
+also report it to [gufo-org/gufo](https://github.com/gufo-org/gufo/security/advisories/new).
 
 ## Supported versions
 
