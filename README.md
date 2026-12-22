@@ -124,8 +124,8 @@ another machine, another pack, or another harness cannot.
 
 Sources: [IQ2 vs Q2 quality](docs/strix-halo/diary/README.md#reference-comparison--ud-iq2_xxs-vs-ud-q2_k_xl-vs-base-ud-q8_k_xl--bf16),
 [other engines checked](docs/strix-halo/diary/README.md#step-0--from-first-boot-5-toks-to-the-22-toks-ab),
-[HTR / EXL3](docs/strix-halo/diary/README.md#step-34--hawgauto-htr-vs-exl3-kld4-2026-12-20-2045-2055),
-[Loom on 121 GiB](docs/strix-halo/diary/README.md#step-43--loom--trellis--hrx-as-a-gufo-alternative-2026-12-21-1336-1405),
+[HTR / EXL3](docs/strix-halo/diary/README.md#step-34--hawgauto-htr-vs-exl3-kld4-2026-12-20-20452055),
+[Loom on 121 GiB](docs/strix-halo/diary/README.md#step-43--loom--trellis--hrx-as-a-gufo-alternative-2026-12-21-13361405),
 [22 Dec live rerun](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547).
 
 ### Same quality gate
