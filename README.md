@@ -19,6 +19,9 @@ EXL3 ~1.6 bpw, or another pack with lower Top-1 and higher KLD. That gap
 is large on those three tasks. IQ2 was measured against this Q2 gate and
 rejected (Top-1 **92.93%**, KLD **0.0635**; multilingual KLD **+76%**).
 A faster wrong answer is a failed run.
+[Comparison with other stacks](#comparison-with-other-stacks) keeps
+quality, fit, and speed in separate columns. Do not read it as a
+single tok/s ranking.
 
 Start here:
 
@@ -111,6 +114,53 @@ once reached 36.4 tok/s and failed CRT (`769` vs `466`).
 
 The published multilingual slice is `pt_en`. The quality bar is
 multilingual, not only Portuguese and English.
+
+## Comparison with other stacks
+
+This table is a map, not a head-to-head bench. No other stack was
+rerun on this box for this README. Quality numbers that share the
+Unsloth 418K / BF16 gate can sit in one column. Speed numbers from
+another machine, another pack, or another harness cannot.
+
+Sources: [IQ2 vs Q2 quality](docs/strix-halo/diary/README.md#reference-comparison--ud-iq2_xxs-vs-ud-q2_k_xl-vs-base-ud-q8_k_xl--bf16),
+[other engines checked](docs/strix-halo/diary/README.md#step-0--from-first-boot-5-toks-to-the-22-toks-ab),
+[HTR / EXL3](docs/strix-halo/diary/README.md#step-34--hawgauto-htr-vs-exl3-kld4-2026-12-20-2045-2055),
+[Loom on 121 GiB](docs/strix-halo/diary/README.md#step-43--loom--trellis--hrx-as-a-gufo-alternative-2026-12-21-1336-1405),
+[22 Dec live rerun](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547).
+
+### Same quality gate
+
+Unsloth DeepSeek-V4.1-Flash-1214, 418K tokens, 12 domains, vs BF16.
+
+| Pack | Top-1 | KLD | 6-bench avg | Multilingual KLD |
+|---|---:|---:|---:|---:|
+| BF16 / `UD-Q8_K_XL` | 100% | 0.0000 | 87.68% | — |
+| `UD-Q2_K_XL` (this stack) | 94.52% | 0.0369 | 87.49% | 0.0899 |
+| `UD-IQ2_XXS` | 92.93% | 0.0635 | 86.63% | 0.1584 |
+
+IQ2 loses **1.59 pp** Top-1 and **+72%** KLD versus this Q2 pack.
+Multilingual KLD is **+76%**. That is why IQ2 stayed rejected.
+
+### Fit and speed
+
+| Stack | Pack | Fits 121 GiB | Quality | Decode |
+|---|---|---|---|---|
+| This stack, 22 Dec, 80 GiB cache | `UD-Q2_K_XL` | yes, experts stream from NVMe | Unsloth gate above | measured here: SPSC **26.1 / 28.3**; `code_t0` **41.6–43.6**; `pt_en` **24.0** |
+| Same Q2 pack on our stack, IQ2 swap | `UD-IQ2_XXS` | easier cache residency | fails the Q2 gate | not measured here; diary projection only, `~34–38` warm |
+| Upstream Gufo, published Q2 | `UD-Q2_K_XL` | no: **144 GiB** cache on a ~192 GB machine | same Q2 pack | published **23** DSpark / **16.6** plain |
+| IQ2 published on 128 GB | `UD-IQ2_XXS` | yes, cache holds ~99% of IQ2 experts | fails the Q2 gate | published **26** |
+| Loom IQ2 | `UD-IQ2_XXS` | no: package asks for **≥177 GiB** free | fails the Q2 gate | Gorgon 192 GB: **28.7–31.8**; do not place that beside this box |
+| llama.cpp on this Q2 file | `UD-Q2_K_XL` | streamed experts miss into DRAM | same pack | diary class **6–8**, not a published side-by-side |
+| Crucible | EXL3 ~1.6 bpw | one Strix Halo report | tekosML Top-1 **80.48%** on the HTR harness, not Unsloth | reported **21.9–31** |
+| HTR 1.55 | HTR ~1.55 bpw | resident claim ~112 GiB | Top-1 **86.02%**, KL **0.2036**, HTR harness | no published gfx1151 DeepSeek tok/s |
+| HTR K3Plus | HTR 3.125 bpw | no: **208 GiB** resident | Top-1 **92.47%**, KL **0.0738**, HTR harness | does not fit this RAM |
+| Lucebox | fp2 pack | — | KL ~**0.19** vs Q2 **0.037** | reported **26** |
+
+Do not compare Gorgon prefill **1147–1448** with the **738.8** tok/s
+8k number above. That Loom run is resident IQ2 on 192 GB.
+
+The 17 Dec **85 GiB** peak stays in the internal decode table. It is
+not a competitor row.
 
 ---
 
