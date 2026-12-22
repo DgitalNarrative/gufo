@@ -1,0 +1,281 @@
+--- <work-root>/bench-ds41-step54-20261222/store_step48.cpp	2026-12-22 09:21:01.956830870 +0000
++++ <work-root>/bench-ds41-step54-20261222/store_step54_clean.cpp	2026-12-22 09:21:51.403563675 +0000
+@@ -1704,13 +1704,16 @@
+     uint32_t slot;
+     uint32_t layer, expert;  // the occupant at build
+     uint64_t last;           // its last use at build
++    bool reclaim = false;    // hard-reclaim mode only (false in soft/off)
+   };
+   struct VictimList {
+     std::vector<Victim> entries;
++    std::vector<uint32_t> class_headroom;  // remaining own-slot steals/class
+     size_t next = 0;
+-    uint64_t built = 0;        // tick of the build; 0 never built
+-    bool class_bound = true;   // the rule it was built with
+-    uint32_t built_layer = 0;  // the layer Prepare was on at the build
++    uint64_t built = 0;         // tick of the build; 0 never built
++    bool class_bound = true;    // the rule it was built with
++    bool replay_reclaim = false;  // replay reclaim state it was built with
++    uint32_t built_layer = 0;   // the layer Prepare was on at the build
+   };
+   std::vector<VictimList> victims;  // per class, indexed like free_slots
+   /* Whether evictions keep to the own class (above). A prompt batch, of
+@@ -1724,6 +1727,22 @@
+    * 4-6% slower on DeepSeek V4.1 Flash at a 92 GiB cache). Set per
+    * prepare. */
+   bool class_bound = true;
++  /* Scoped replay reclaim (Step 53/54): active strictly when
++   * recent_rows < n_tokens <= kReplayReclaimMaxTokens and enabled via
++   * DS41_REPLAY_RECLAIM ("1"/"soft" for full decode byte-weighted soft
++   * scoring, "3"/"soft_own" for own-class-only soft scoring (!larger),
++   * "2"/"hard" for Step 52 hard reclaim ablation; unset/"0" disabled). */
++  enum class ReplayReclaimMode : uint8_t {
++    kOff = 0,
++    kSoft = 1,
++    kHard = 2,
++    kSoftOwn = 3,
++  };
++  static constexpr uint32_t kReplayReclaimMaxTokens = 256;
++  uint64_t steal_cap_bytes_cfg = 0;
++  double steal_class_max_pct_cfg = 0.0;
++  ReplayReclaimMode replay_reclaim_cfg = ReplayReclaimMode::kOff;
++  bool replay_reclaim = false;
+   std::array<uint8_t*, kReadWorkers> read_buffers{};
+   std::unique_ptr<ReadPool> readers;
+   uint64_t cache_limit = 0;
+@@ -2079,62 +2098,128 @@
+   void rebuild_victims(uint32_t own) {
+     VictimList& list = victims[own];
+     list.class_bound = class_bound;
++    list.replay_reclaim = replay_reclaim;
+     list.built_layer = prepare_layer;
+     list.entries.clear();
+     list.next = 0;
+     list.built = tick;
++    const double max_cls_pct = steal_class_max_pct_cfg;
++    const bool soft_reclaim =
++        replay_reclaim && replay_reclaim_cfg == ReplayReclaimMode::kSoft;
++    const bool soft_own_reclaim =
++        replay_reclaim && replay_reclaim_cfg == ReplayReclaimMode::kSoftOwn;
++    const bool hard_reclaim =
++        replay_reclaim && replay_reclaim_cfg == ReplayReclaimMode::kHard;
+     const auto lower = [](const Victim& a, const Victim& b) {
++      if (a.reclaim != b.reclaim)
++        return a.reclaim;
+       return a.score < b.score;  // max-heap of the kVictims smallest
+     };
+-    const auto scan = [&](bool larger) {
+-      for (uint32_t i = 0; i < slots.size(); ++i) {
+-        const Slot& s = slots[i];
+-        if (s.layer == kNoSlot ||
+-            (larger ? s.size_class <= own : s.size_class != own))
+-          continue;
+-        const Entry& e = entry(s.layer, s.expert);
+-        /* Decode weighs an expert held in a larger class's slot by the
+-         * bytes it occupies: its keep value (minus its scaled age) grows by
+-         * the slot's size over its own. */
+-        const uint32_t held = layer_class[s.layer];
+-        const double score =
+-            keep(s.layer, s.expert) *
+-            (class_bound && held < s.size_class
+-                 ? static_cast<double>(class_bytes[s.size_class]) /
+-                       static_cast<double>(class_bytes[held])
+-                 : 1.0);
+-        const Victim v{score, i, s.layer, s.expert, e.last};
+-        if (list.entries.size() < kVictims) {
+-          list.entries.push_back(v);
+-          std::push_heap(list.entries.begin(), list.entries.end(), lower);
+-        } else if (v.score < list.entries.front().score) {
+-          std::pop_heap(list.entries.begin(), list.entries.end(), lower);
+-          list.entries.back() = v;
+-          std::push_heap(list.entries.begin(), list.entries.end(), lower);
+-        }
++    const auto push_candidate = [&](std::vector<Victim>& heap, size_t cap,
++                                    const Victim& v) {
++      if (cap == 0)
++        return;
++      if (heap.size() < cap) {
++        heap.push_back(v);
++        std::push_heap(heap.begin(), heap.end(), lower);
++      } else if (lower(v, heap.front())) {
++        std::pop_heap(heap.begin(), heap.end(), lower);
++        heap.back() = v;
++        std::push_heap(heap.begin(), heap.end(), lower);
+       }
+     };
+-    scan(false);
+-    static const uint64_t steal_cap_bytes = []() -> uint64_t {
+-      const char* v = std::getenv("DS41_STEAL_CAP_GIB");
+-      if (!v || !v[0])
+-        return 0;
+-      const double gib = std::strtod(v, nullptr);
+-      return gib > 0.0 ? static_cast<uint64_t>(gib * static_cast<double>(kGiB))
+-                       : 0;
+-    }();
+-    bool allow_steal = list.entries.empty() || !class_bound;
+-    if (allow_steal && !list.entries.empty() && steal_cap_bytes > 0) {
++    const auto make_victim = [&](uint32_t i, const Slot& s, bool larger) {
++      const Entry& e = entry(s.layer, s.expert);
++      /* Decode (class_bound) and scoped soft replay reclaim weigh an expert
++       * held in a larger class's slot by the bytes it occupies: keep() <= 0
++       * is scaled by slot_bytes / held_bytes (> 1.0), making cold foreign
++       * occupants more negative (evicted sooner) while protecting hot/recent
++       * foreign experts whose keep() stays near 0. */
++      const uint32_t held = layer_class[s.layer];
++      const bool reclaim = hard_reclaim && !larger && held < own;
++      const bool byte_weight =
++          held < s.size_class &&
++          (class_bound || soft_reclaim || (soft_own_reclaim && !larger) ||
++           reclaim);
++      const double score =
++          keep(s.layer, s.expert) *
++          (byte_weight ? static_cast<double>(class_bytes[s.size_class]) /
++                             static_cast<double>(class_bytes[held])
++                       : 1.0);
++      return Victim{score, i, s.layer, s.expert, e.last, reclaim};
++    };
++    for (uint32_t i = 0; i < slots.size(); ++i) {
++      const Slot& s = slots[i];
++      if (s.layer == kNoSlot || s.size_class != own)
++        continue;
++      push_candidate(list.entries, kVictims, make_victim(i, s, false));
++    }
++    const bool own_empty = list.entries.empty();
++    const size_t n_cls = class_bytes.size();
++    list.class_headroom.assign(n_cls, std::numeric_limits<uint32_t>::max());
++    const uint64_t steal_cap_bytes = steal_cap_bytes_cfg;
++    bool allow_steal = own_empty || !class_bound;
++    std::vector<uint32_t> cls_total, cls_stolen, cls_limit;
++    if (allow_steal && !own_empty &&
++        (steal_cap_bytes > 0 || max_cls_pct > 0.0)) {
+       uint64_t stolen_bytes = 0;
++      if (max_cls_pct > 0.0) {
++        cls_total.assign(n_cls, 0);
++        cls_stolen.assign(n_cls, 0);
++        cls_limit.assign(n_cls, 0);
++      }
+       for (const Slot& s : slots) {
+-        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class)
++        if (max_cls_pct > 0.0)
++          ++cls_total[s.size_class];
++        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class) {
+           stolen_bytes += class_bytes[s.size_class];
++          if (max_cls_pct > 0.0)
++            ++cls_stolen[s.size_class];
++        }
+       }
+-      if (stolen_bytes >= steal_cap_bytes)
++      if (steal_cap_bytes > 0 && stolen_bytes >= steal_cap_bytes)
+         allow_steal = false;
++      if (allow_steal && max_cls_pct > 0.0) {
++        for (size_t c = 0; c < n_cls; ++c) {
++          cls_limit[c] = static_cast<uint32_t>(
++              std::floor(static_cast<double>(cls_total[c]) * max_cls_pct /
++                         100.0));
++          list.class_headroom[c] =
++              cls_stolen[c] < cls_limit[c] ? cls_limit[c] - cls_stolen[c] : 0u;
++        }
++      }
++    }
++    if (allow_steal) {
++      if (max_cls_pct > 0.0 && !own_empty) {
++        std::vector<std::vector<Victim>> cls_own_heaps(n_cls);
++        for (uint32_t i = 0; i < slots.size(); ++i) {
++          const Slot& s = slots[i];
++          if (s.layer == kNoSlot || s.size_class <= own)
++            continue;
++          const uint32_t c = s.size_class;
++          const uint32_t held = layer_class[s.layer];
++          if (held == c) {
++            if (list.class_headroom[c] > 0)
++              push_candidate(
++                  cls_own_heaps[c],
++                  std::min<size_t>(kVictims, list.class_headroom[c]),
++                  make_victim(i, s, true));
++          } else if (cls_stolen[c] <= cls_limit[c]) {
++            push_candidate(list.entries, kVictims, make_victim(i, s, true));
++          }
++        }
++        for (size_t c = own + 1; c < n_cls; ++c)
++          for (const Victim& v : cls_own_heaps[c])
++            push_candidate(list.entries, kVictims, v);
++      } else {
++        for (uint32_t i = 0; i < slots.size(); ++i) {
++          const Slot& s = slots[i];
++          if (s.layer == kNoSlot || s.size_class <= own)
++            continue;
++          push_candidate(list.entries, kVictims, make_victim(i, s, true));
++        }
++      }
+     }
+-    if (allow_steal)
+-      scan(true);
+     std::sort(list.entries.begin(), list.entries.end(), lower);
+   }
+ 
+@@ -2175,12 +2260,14 @@
+       VictimList& list = victims[own];
+       if (!rebuilt && (list.built == 0 || tick - list.built >= kVictimsTicks ||
+                        list.class_bound != class_bound ||
++                       list.replay_reclaim != replay_reclaim ||
+                        (prepare_rows > policy.recent_rows &&
+                         list.built_layer != prepare_layer) ||
+                        list.next >= list.entries.size())) {
+         rebuild_victims(own);
+         rebuilt = true;
+       }
++      const double max_cls_pct = steal_class_max_pct_cfg;
+       while (list.next < list.entries.size()) {
+         const Victim& v = list.entries[list.next++];
+         const uint32_t victim = v.slot;
+@@ -2189,6 +2276,13 @@
+             entry(s.layer, s.expert).last != v.last ||
+             (s.layer == layer && hits[s.expert]))
+           continue;  // freed, reoccupied, used since the build, or protected
++        if (max_cls_pct > 0.0 && s.size_class > own &&
++            layer_class[s.layer] == s.size_class &&
++            s.size_class < list.class_headroom.size()) {
++          if (list.class_headroom[s.size_class] == 0)
++            continue;
++          --list.class_headroom[s.size_class];
++        }
+         // The incoming expert was just used (age 0), so it outranks any victim.
+         set_slot(s.layer, s.expert, kNoSlot);
+         slots[victim].layer = slots[victim].expert = kNoSlot;
+@@ -2489,6 +2583,25 @@
+   store->spare_slots.resize(store->class_bytes.size());
+   store->victims.resize(store->class_bytes.size());
+   store->grow_failure.assign(store->class_bytes.size(), ~0ull);
++  if (const char* v = std::getenv("DS41_STEAL_CAP_GIB"); v && v[0]) {
++    const double gib = std::strtod(v, nullptr);
++    if (gib > 0.0)
++      store->steal_cap_bytes_cfg =
++          static_cast<uint64_t>(gib * static_cast<double>(kGiB));
++  }
++  if (const char* v = std::getenv("DS41_STEAL_CLASS_MAX_PCT"); v && v[0]) {
++    const double p = std::strtod(v, nullptr);
++    if (p > 0.0)
++      store->steal_class_max_pct_cfg = std::min(p, 100.0);
++  }
++  if (const char* v = std::getenv("DS41_REPLAY_RECLAIM"); v && v[0]) {
++    if (std::strcmp(v, "1") == 0 || std::strcmp(v, "soft") == 0)
++      store->replay_reclaim_cfg = Store::Impl::ReplayReclaimMode::kSoft;
++    else if (std::strcmp(v, "2") == 0 || std::strcmp(v, "hard") == 0)
++      store->replay_reclaim_cfg = Store::Impl::ReplayReclaimMode::kHard;
++    else if (std::strcmp(v, "3") == 0 || std::strcmp(v, "soft_own") == 0)
++      store->replay_reclaim_cfg = Store::Impl::ReplayReclaimMode::kSoftOwn;
++  }
+   bool ok = true;
+   for (uint32_t i = 0; i < kReadWorkers && ok; ++i)
+     ok = hipHostMalloc(&store->read_buffers[i],
+@@ -3486,6 +3599,10 @@
+   uint64_t dropped = 0;
+   uint64_t trace_demand = 0, trace_adopted = 0, trace_read_wait = 0;
+   store->class_bound = n_tokens <= policy.recent_rows;
++  store->replay_reclaim =
++      store->replay_reclaim_cfg != Store::Impl::ReplayReclaimMode::kOff &&
++      n_tokens > policy.recent_rows &&
++      n_tokens <= Store::Impl::kReplayReclaimMaxTokens;
+   const bool phase = misses || !store->readers->Idle() ||
+                      store->readers->WideHoldActive();
+   if (phase)

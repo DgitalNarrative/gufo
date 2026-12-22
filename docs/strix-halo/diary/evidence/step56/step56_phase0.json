@@ -1,0 +1,48 @@
+{
+  "bit_exact": {
+    "E0_C5_P8_SS": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    }
+  },
+  "quality_needle": {
+    "Q0_C5_P8_SS_quality": {
+      "bat_ok": true,
+      "notebooks_ok": true,
+      "mul18_ok": true,
+      "needles": {
+        "quality-8192": {
+          "ptok": 8238,
+          "ctok": 219,
+          "prefill_tps": 416.7,
+          "decode_tps": 23.49,
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 5,
+          "error": "",
+          "cjk": false,
+          "pass": true
+        },
+        "quality-32768": {
+          "ptok": 32790,
+          "ctok": 191,
+          "prefill_tps": 945.8,
+          "decode_tps": 27.58,
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 5,
+          "error": "",
+          "cjk": false,
+          "pass": true
+        }
+      }
+    }
+  }
+}

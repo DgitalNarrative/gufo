@@ -1,0 +1,14 @@
+15:34:30 start nonce=153430 established=0
+15:34:41 quality_bat decode=23.2 prefill=9.6 acc=71.0 prompt=67 cached=0 out=32 bw=1 faults=0 tail='$0.05'
+15:34:49 code_t0_cold decode=39.2 prefill=0.0 acc=75.8 prompt=31 cached=31 out=220 bw=1 faults=0 tail='t> value{0};\n    };\n\n    struct alignas(kCacheLine) padded_atomic_bool'
+15:34:56 code_t0_warm_1 decode=43.3 prefill=0.0 acc=82.5 prompt=31 cached=31 out=220 bw=1 faults=0 tail='t> value{0};\n    };\n\n    struct alignas(kCacheLine) padded_atomic_bool'
+15:35:04 code_t0_warm_2 decode=41.6 prefill=0.0 acc=81.8 prompt=31 cached=31 out=220 bw=1 faults=0 tail='t> value{0};\n    };\n\n    struct alignas(kCacheLine) padded_atomic_bool'
+15:35:11 code_t0_warm_3 decode=43.6 prefill=0.0 acc=77.4 prompt=31 cached=31 out=220 bw=1 faults=0 tail='t> value{0};\n    };\n\n    struct alignas(kCacheLine) padded_atomic_bool'
+15:35:50 spsc_t1_1 decode=26.1 prefill=11.4 acc=68.5 prompt=79 cached=0 out=768 bw=1 faults=0 tail=''
+15:36:20 spsc_t1_2 decode=28.3 prefill=0.0 acc=72.8 prompt=79 cached=79 out=768 bw=1 faults=0 tail=''
+15:37:02 pt_en_1 decode=24.0 prefill=13.9 acc=68.3 prompt=115 cached=0 out=768 bw=1 faults=0 tail=''
+15:37:03 fit 2048 -> 2061
+15:37:20 ctx_2048 decode=18.9 prefill=171.5 acc=63.6 prompt=2065 cached=0 out=54 bw=1 faults=0 tail=' ao lote módulo 40, no armazém norte, sem preços nem nomes de produto.'
+15:37:20 fit 8192 -> 8177
+15:37:38 ctx_8192 decode=27.9 prefill=607.6 acc=75.0 prompt=8181 cached=0 out=43 bw=1 faults=0 tail='prateleira n mod 40 do armazém norte, sem preços nem nomes de produto.'
+15:37:38 summary {"binary": "84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5", "code_t0_warm": ["43.3", "41.6", "43.6"], "spsc": ["26.1", "28.3"], "ctx": {"ctx_2048": {"prefill": "171.5", "decode": "18.9", "prompt": "2065", "cached": "0"}, "ctx_8192": {"prefill": "607.6", "decode": "27.9", "prompt": "8181", "cached": "0"}}, "faults": 0, "quality_bat": true, "code_t0_warm_median": 43.3}

@@ -1,0 +1,35 @@
+{
+  "binary": "84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5",
+  "code_t0_warm": [
+    "43.3",
+    "41.6",
+    "43.6"
+  ],
+  "spsc": [
+    "26.1",
+    "28.3"
+  ],
+  "ctx": {
+    "ctx_2048": {
+      "prefill": "171.5",
+      "decode": "18.9",
+      "prompt": "2065",
+      "cached": "0"
+    },
+    "ctx_8192": {
+      "prefill": "607.6",
+      "decode": "27.9",
+      "prompt": "8181",
+      "cached": "0"
+    }
+  },
+  "faults": 0,
+  "mixed": {
+    "faults": 0,
+    "errors": [],
+    "peer_ok": true,
+    "skipped": true
+  },
+  "quality_bat": true,
+  "code_t0_warm_median": 43.3
+}

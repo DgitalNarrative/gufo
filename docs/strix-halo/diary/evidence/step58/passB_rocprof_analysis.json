@@ -1,0 +1,63 @@
+{
+  "window": "last_9.70s",
+  "n_kernels": 98112,
+  "sum_kernel_ms": 6918.33,
+  "union_ms": 5443.98,
+  "union_busy_pct": 56.1,
+  "families": {
+    "dense_gemv": {
+      "ms": 2894.47,
+      "n": 18712,
+      "ms_per_tok": 13.217,
+      "share_pct": 41.8
+    },
+    "other": {
+      "ms": 300.53,
+      "n": 34636,
+      "ms_per_tok": 1.372,
+      "share_pct": 4.3
+    },
+    "hyperconnection": {
+      "ms": 506.69,
+      "n": 13127,
+      "ms_per_tok": 2.314,
+      "share_pct": 7.3
+    },
+    "route": {
+      "ms": 277.57,
+      "n": 8661,
+      "ms_per_tok": 1.267,
+      "share_pct": 4.0
+    },
+    "copyBuffer": {
+      "ms": 98.64,
+      "n": 9142,
+      "ms_per_tok": 0.45,
+      "share_pct": 1.4
+    },
+    "moe_fused_grouped": {
+      "ms": 2601.24,
+      "n": 3468,
+      "ms_per_tok": 11.878,
+      "share_pct": 37.6
+    },
+    "norm": {
+      "ms": 18.78,
+      "n": 3958,
+      "ms_per_tok": 0.086,
+      "share_pct": 0.3
+    },
+    "attention": {
+      "ms": 122.23,
+      "n": 6000,
+      "ms_per_tok": 0.558,
+      "share_pct": 1.8
+    },
+    "moe_unfused": {
+      "ms": 98.19,
+      "n": 408,
+      "ms_per_tok": 0.448,
+      "share_pct": 1.4
+    }
+  }
+}

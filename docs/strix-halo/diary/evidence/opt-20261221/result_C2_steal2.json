@@ -1,0 +1,363 @@
+{
+  "arm": "C2_steal2",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "2"
+  },
+  "nvme_start_c": 45.85,
+  "mem_start_gib": 12.85,
+  "quality_bat": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need concise.$0.05 (5 cents",
+  "solo_warm": {
+    "cold_tps": 18.68,
+    "warm1_tps": 28.35,
+    "warm2_tps": 24.42,
+    "intervals": [
+      {
+        "hits_pct": 48.3,
+        "mib_tok": 389.67,
+        "pf_pct": 64.7,
+        "wait_ms": 111.35,
+        "routes_ms": 4.84,
+        "reads_ms": 104.05
+      },
+      {
+        "hits_pct": 83.8,
+        "mib_tok": 220.41,
+        "pf_pct": 52.5,
+        "wait_ms": 76.62,
+        "routes_ms": 10.83,
+        "reads_ms": 63.28
+      },
+      {
+        "hits_pct": 97.8,
+        "mib_tok": 61.67,
+        "pf_pct": 0.0,
+        "wait_ms": 37.53,
+        "routes_ms": 18.37,
+        "reads_ms": 18.6
+      },
+      {
+        "hits_pct": 98.3,
+        "mib_tok": 47.91,
+        "pf_pct": 0.0,
+        "wait_ms": 38.35,
+        "routes_ms": 23.23,
+        "reads_ms": 14.53
+      },
+      {
+        "hits_pct": 98.5,
+        "mib_tok": 44.67,
+        "pf_pct": 0.0,
+        "wait_ms": 35.46,
+        "routes_ms": 21.19,
+        "reads_ms": 13.69
+      },
+      {
+        "hits_pct": 96.6,
+        "mib_tok": 84.0,
+        "pf_pct": 0.0,
+        "wait_ms": 41.42,
+        "routes_ms": 15.38,
+        "reads_ms": 25.43
+      },
+      {
+        "hits_pct": 99.0,
+        "mib_tok": 28.75,
+        "pf_pct": 0.0,
+        "wait_ms": 26.44,
+        "routes_ms": 17.45,
+        "reads_ms": 8.64
+      },
+      {
+        "hits_pct": 99.3,
+        "mib_tok": 19.35,
+        "pf_pct": 0.0,
+        "wait_ms": 31.4,
+        "routes_ms": 25.09,
+        "reads_ms": 5.9
+      },
+      {
+        "hits_pct": 99.6,
+        "mib_tok": 11.68,
+        "pf_pct": 0.0,
+        "wait_ms": 24.89,
+        "routes_ms": 21.0,
+        "reads_ms": 3.58
+      },
+      {
+        "hits_pct": 98.9,
+        "mib_tok": 28.15,
+        "pf_pct": 0.0,
+        "wait_ms": 25.23,
+        "routes_ms": 16.25,
+        "reads_ms": 8.61
+      },
+      {
+        "hits_pct": 99.6,
+        "mib_tok": 10.29,
+        "pf_pct": 0.0,
+        "wait_ms": 21.15,
+        "routes_ms": 17.81,
+        "reads_ms": 3.12
+      },
+      {
+        "hits_pct": 99.5,
+        "mib_tok": 14.73,
+        "pf_pct": 0.0,
+        "wait_ms": 28.86,
+        "routes_ms": 23.96,
+        "reads_ms": 4.56
+      },
+      {
+        "hits_pct": 99.1,
+        "mib_tok": 24.28,
+        "pf_pct": 0.0,
+        "wait_ms": 28.77,
+        "routes_ms": 21.03,
+        "reads_ms": 7.36
+      },
+      {
+        "hits_pct": 99.7,
+        "mib_tok": 9.97,
+        "pf_pct": 0.0,
+        "wait_ms": 25.51,
+        "routes_ms": 22.16,
+        "reads_ms": 3.07
+      }
+    ]
+  },
+  "bw2": {
+    "s1_tps": 15.84,
+    "s2_tps": 16.39,
+    "agg_tps": 32.23
+  },
+  "bw3": {
+    "s1_tps": 13.25,
+    "s2_tps": 13.14,
+    "s3_tps": 14.01,
+    "agg_tps": 40.4
+  },
+  "prefill_16k": {
+    "ptok": 16398,
+    "ttft_ms": 27190.4,
+    "prefill_tps": 603.1,
+    "post_decode_tps": 20.07,
+    "intervals": [
+      {
+        "hits_pct": 64.8,
+        "mib_tok": 4.09,
+        "pf_pct": 43.4,
+        "wait_ms": 1.58,
+        "routes_ms": 0.46,
+        "reads_ms": 1.1
+      },
+      {
+        "hits_pct": 98.0,
+        "mib_tok": 49.95,
+        "pf_pct": 0.0,
+        "wait_ms": 41.2,
+        "routes_ms": 21.94,
+        "reads_ms": 18.67
+      },
+      {
+        "hits_pct": 98.4,
+        "mib_tok": 41.47,
+        "pf_pct": 0.0,
+        "wait_ms": 35.13,
+        "routes_ms": 19.19,
+        "reads_ms": 15.44
+      },
+      {
+        "hits_pct": 99.5,
+        "mib_tok": 14.46,
+        "pf_pct": 0.0,
+        "wait_ms": 23.68,
+        "routes_ms": 18.03,
+        "reads_ms": 5.42
+      }
+    ]
+  },
+  "prefill_64k": {
+    "ptok": 65573,
+    "ttft_ms": 58672.9,
+    "prefill_tps": 1117.6,
+    "post_decode_tps": 22.16,
+    "intervals": [
+      {
+        "hits_pct": 96.4,
+        "mib_tok": 2.17,
+        "pf_pct": 38.3,
+        "wait_ms": 0.86,
+        "routes_ms": 0.39,
+        "reads_ms": 0.46
+      },
+      {
+        "hits_pct": 93.9,
+        "mib_tok": 135.35,
+        "pf_pct": 53.6,
+        "wait_ms": 52.53,
+        "routes_ms": 13.41,
+        "reads_ms": 36.65
+      },
+      {
+        "hits_pct": 98.4,
+        "mib_tok": 42.73,
+        "pf_pct": 0.0,
+        "wait_ms": 36.25,
+        "routes_ms": 22.6,
+        "reads_ms": 13.08
+      },
+      {
+        "hits_pct": 99.1,
+        "mib_tok": 25.57,
+        "pf_pct": 0.0,
+        "wait_ms": 28.56,
+        "routes_ms": 20.34,
+        "reads_ms": 7.84
+      }
+    ]
+  },
+  "mixed_2dec_1pref8k": {
+    "dec1": {
+      "tps": 7.88,
+      "p50": 0.0,
+      "p99": 2068.9,
+      "max_stall_ms": 2266.8
+    },
+    "dec2": {
+      "tps": 7.84,
+      "p50": 0.0,
+      "p99": 2069.2,
+      "max_stall_ms": 2266.8
+    },
+    "prefill": {
+      "ptok": 8200,
+      "ttft_ms": 19706.4,
+      "prefill_tps": 416.1
+    },
+    "max_stall_ms": 2266.8,
+    "intervals": [
+      {
+        "hits_pct": 96.8,
+        "mib_tok": 4.57,
+        "pf_pct": 34.0,
+        "wait_ms": 1.83,
+        "routes_ms": 0.66,
+        "reads_ms": 1.13
+      },
+      {
+        "hits_pct": 97.8,
+        "mib_tok": 5.6,
+        "pf_pct": 45.3,
+        "wait_ms": 1.84,
+        "routes_ms": 0.49,
+        "reads_ms": 1.31
+      },
+      {
+        "hits_pct": 98.5,
+        "mib_tok": 4.34,
+        "pf_pct": 29.6,
+        "wait_ms": 1.61,
+        "routes_ms": 0.48,
+        "reads_ms": 1.1
+      },
+      {
+        "hits_pct": 98.6,
+        "mib_tok": 4.64,
+        "pf_pct": 22.4,
+        "wait_ms": 1.69,
+        "routes_ms": 0.48,
+        "reads_ms": 1.18
+      },
+      {
+        "hits_pct": 96.9,
+        "mib_tok": 319.46,
+        "pf_pct": 33.5,
+        "wait_ms": 108.09,
+        "routes_ms": 19.05,
+        "reads_ms": 87.06
+      },
+      {
+        "hits_pct": 98.2,
+        "mib_tok": 48.54,
+        "pf_pct": 0.0,
+        "wait_ms": 24.58,
+        "routes_ms": 9.63,
+        "reads_ms": 14.57
+      },
+      {
+        "hits_pct": 98.7,
+        "mib_tok": 36.08,
+        "pf_pct": 0.0,
+        "wait_ms": 22.58,
+        "routes_ms": 11.34,
+        "reads_ms": 10.89
+      },
+      {
+        "hits_pct": 99.1,
+        "mib_tok": 26.12,
+        "pf_pct": 0.0,
+        "wait_ms": 19.88,
+        "routes_ms": 11.7,
+        "reads_ms": 7.9
+      },
+      {
+        "hits_pct": 99.1,
+        "mib_tok": 25.21,
+        "pf_pct": 0.0,
+        "wait_ms": 20.65,
+        "routes_ms": 12.6,
+        "reads_ms": 7.74
+      },
+      {
+        "hits_pct": 98.8,
+        "mib_tok": 33.21,
+        "pf_pct": 0.0,
+        "wait_ms": 22.61,
+        "routes_ms": 12.2,
+        "reads_ms": 10.06
+      },
+      {
+        "hits_pct": 97.5,
+        "mib_tok": 68.63,
+        "pf_pct": 0.0,
+        "wait_ms": 34.93,
+        "routes_ms": 13.65,
+        "reads_ms": 20.75
+      },
+      {
+        "hits_pct": 97.8,
+        "mib_tok": 58.14,
+        "pf_pct": 0.0,
+        "wait_ms": 30.78,
+        "routes_ms": 12.64,
+        "reads_ms": 17.6
+      },
+      {
+        "hits_pct": 98.7,
+        "mib_tok": 35.1,
+        "pf_pct": 0.0,
+        "wait_ms": 23.19,
+        "routes_ms": 12.31,
+        "reads_ms": 10.55
+      },
+      {
+        "hits_pct": 98.3,
+        "mib_tok": 43.6,
+        "pf_pct": 0.0,
+        "wait_ms": 24.56,
+        "routes_ms": 10.97,
+        "reads_ms": 13.23
+      },
+      {
+        "hits_pct": 98.9,
+        "mib_tok": 30.15,
+        "pf_pct": 0.0,
+        "wait_ms": 22.03,
+        "routes_ms": 12.41,
+        "reads_ms": 9.28
+      }
+    ]
+  },
+  "nvme_end_c": 42.85,
+  "mem_end_gib": 12.31
+}

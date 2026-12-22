@@ -1,0 +1,19 @@
+{
+  "name": "code_t0_cold",
+  "wall_s": 5.62,
+  "content": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#include <utility>\n\nnamespace lockfree {\n\ntemplate <typename T, std::size_t Capacity>\nclass mpsc_queue {\n    static_assert(Capacity >= 2, \"Capacity must be at least 2\");\n    static_assert((Capacity & (Capacity - 1)) == 0, \"Capacity must be a power of two\");\n    static_assert(std::is_nothrow_move_constructible_v<T> || std::is_nothrow_copy_constructible_v<T>,\n                  \"T must be nothrow move or copy constructible\");\n\n    static constexpr std::size_t kCacheLine = 64;\n    static constexpr std::size_t kMask = Capacity - 1;\n\n    struct alignas(kCacheLine) padded_atomic_size {\n        std::atomic<std::size_t> value{0};\n    };\n\n    struct alignas(kCacheLine) padded_atomic_bool",
+  "reasoning_chars": 0,
+  "faults": 0,
+  "n_comp": 1,
+  "prompt_tokens": "31",
+  "cached_tokens": "31",
+  "generated_tokens": "220",
+  "prefill_tps": "0.0",
+  "decode_tps": "39.2",
+  "ttft_ms": "0.8",
+  "acceptance_pct": "75.8",
+  "batch_width": "1",
+  "cache_reuse": "live",
+  "finish": "length",
+  "status": "200"
+}

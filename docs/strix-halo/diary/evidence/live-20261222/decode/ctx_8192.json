@@ -1,0 +1,19 @@
+{
+  "name": "ctx_8192",
+  "wall_s": 15.01,
+  "content": "Os registos 00000 a 00184 indicam que cada lote n ficou na prateleira n mod 40 do armazém norte, sem preços nem nomes de produto.",
+  "reasoning_chars": 0,
+  "faults": 0,
+  "n_comp": 1,
+  "prompt_tokens": "8181",
+  "cached_tokens": "0",
+  "generated_tokens": "43",
+  "prefill_tps": "607.6",
+  "decode_tps": "27.9",
+  "ttft_ms": "13468.1",
+  "acceptance_pct": "75.0",
+  "batch_width": "1",
+  "cache_reuse": "none",
+  "finish": "stop",
+  "status": "200"
+}

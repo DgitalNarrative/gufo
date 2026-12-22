@@ -1,0 +1,37 @@
+{
+  "arm": "split",
+  "binary": "<work-root>/bench-ds41-step62-20261222/gufo.step62-split",
+  "instrumented": true,
+  "runs": [
+    {
+      "label": "split_r1",
+      "ptok": 16438,
+      "ttft_ms": 71139.3,
+      "prefill_tps": 231.1,
+      "d1_max_ms": 6814.21,
+      "d2_max_ms": 6814.32,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_split_r1.log",
+      "split_log": "<work-root>/bench-ds41-step62-20261222/split_split_r1.log"
+    },
+    {
+      "label": "split_r2",
+      "ptok": 16438,
+      "ttft_ms": 70555.0,
+      "prefill_tps": 233.0,
+      "d1_max_ms": 6809.51,
+      "d2_max_ms": 6809.59,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_split_r2.log",
+      "split_log": "<work-root>/bench-ds41-step62-20261222/split_split_r2.log"
+    },
+    {
+      "label": "split_r3",
+      "ptok": 16438,
+      "ttft_ms": 71466.5,
+      "prefill_tps": 230.0,
+      "d1_max_ms": 6919.72,
+      "d2_max_ms": 6919.87,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_split_r3.log",
+      "split_log": "<work-root>/bench-ds41-step62-20261222/split_split_r3.log"
+    }
+  ]
+}

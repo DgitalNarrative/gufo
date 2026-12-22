@@ -1,0 +1,30 @@
+
+=== Experiment #2: IQ3_XXS / IQ3_XXS (<18, 18>) ===
+n=6  (uniq=27, subgrp=27) | prod  1290.6 us (157.5 GB/s) | fused_cap  1287.1 us ( +0.3%, d=0.0e+00) | +kPre2  1650.6 us (-27.9%, d=0.0e+00)
+n=8  (uniq=32, subgrp=32) | prod  1491.5 us (161.5 GB/s) | fused_cap  2094.4 us (-40.4%, d=0.0e+00) | +kPre2  5862.3 us (-293.0%, d=0.0e+00)
+n=12 (uniq=42, subgrp=42) | prod  2056.6 us (153.7 GB/s) | fused_cap  3404.7 us (-65.5%, d=0.0e+00) | +kPre2  6586.7 us (-220.3%, d=0.0e+00)
+n=16 (uniq=47, subgrp=49) | prod  2355.2 us (150.2 GB/s) | fused_cap  3951.8 us (-67.8%, d=0.0e+00) | +kPre2  8313.7 us (-253.0%, d=0.0e+00)
+
+=== Experiment #2: IQ2_XXS / IQ3_XXS (<16, 18>) ===
+n=6  (uniq=26, subgrp=26) | prod  1917.6 us ( 79.8 GB/s) | fused_cap  1924.7 us ( -0.4%, d=0.0e+00) | +kPre2  2382.6 us (-24.3%, d=0.0e+00)
+n=8  (uniq=30, subgrp=30) | prod  1660.8 us (106.4 GB/s) | fused_cap  2229.7 us (-34.3%, d=0.0e+00) | +kPre2  4758.7 us (-186.5%, d=0.0e+00)
+n=12 (uniq=37, subgrp=37) | prod  2007.9 us (108.5 GB/s) | fused_cap  3257.5 us (-62.2%, d=0.0e+00) | +kPre2  6580.9 us (-227.7%, d=0.0e+00)
+n=16 (uniq=47, subgrp=49) | prod  2091.6 us (132.3 GB/s) | fused_cap  3577.6 us (-71.0%, d=0.0e+00) | +kPre2  7444.6 us (-255.9%, d=0.0e+00)
+
+=== Experiment #2: IQ2_S   / MXFP4   (<22, 39>) ===
+n=6  (uniq=24, subgrp=24) | prod  1100.7 us (167.5 GB/s) | fused_cap  1092.4 us ( +0.8%, d=0.0e+00) | +kPre2  2106.3 us (-91.4%, d=0.0e+00)
+n=8  (uniq=33, subgrp=33) | prod  1700.0 us (149.1 GB/s) | fused_cap  1555.5 us ( +8.5%, d=0.0e+00) | +kPre2  2436.5 us (-43.3%, d=0.0e+00)
+n=12 (uniq=39, subgrp=39) | prod  1972.7 us (151.8 GB/s) | fused_cap  1881.0 us ( +4.7%, d=0.0e+00) | +kPre2  4543.1 us (-130.3%, d=0.0e+00)
+n=16 (uniq=48, subgrp=50) | prod  2307.8 us (159.7 GB/s) | fused_cap  2156.2 us ( +6.6%, d=0.0e+00) | +kPre2  7028.3 us (-204.5%, d=0.0e+00)
+
+=== Experiment #2: IQ2_XS  / MXFP4   (<17, 39>) ===
+n=6  (uniq=26, subgrp=26) | prod  1990.5 us ( 95.0 GB/s) | fused_cap  1944.5 us ( +2.3%, d=0.0e+00) | +kPre2  3038.0 us (-52.6%, d=0.0e+00)
+n=8  (uniq=31, subgrp=31) | prod  1519.3 us (148.3 GB/s) | fused_cap  1773.0 us (-16.7%, d=0.0e+00) | +kPre2  3206.1 us (-111.0%, d=0.0e+00)
+n=12 (uniq=39, subgrp=39) | prod  1737.3 us (163.2 GB/s) | fused_cap  3146.9 us (-81.1%, d=0.0e+00) | +kPre2  5071.9 us (-191.9%, d=0.0e+00)
+n=16 (uniq=47, subgrp=49) | prod  2146.1 us (159.2 GB/s) | fused_cap  3678.4 us (-71.4%, d=0.0e+00) | +kPre2  6633.8 us (-209.1%, d=0.0e+00)
+
+=== Experiment #2: IQ3_XXS / IQ3_S   (<18, 21>) ===
+n=6  (uniq=23, subgrp=23) | prod  1147.5 us (157.0 GB/s) | fused_cap  1012.0 us (+11.8%, d=0.0e+00) | +kPre2  1491.6 us (-30.0%, d=0.0e+00)
+n=8  (uniq=31, subgrp=31) | prod  1465.0 us (165.8 GB/s) | fused_cap  2210.6 us (-50.9%, d=0.0e+00) | +kPre2  4125.9 us (-181.6%, d=0.0e+00)
+n=12 (uniq=42, subgrp=42) | prod  2145.1 us (153.4 GB/s) | fused_cap  2949.3 us (-37.5%, d=0.0e+00) | +kPre2  5466.2 us (-154.8%, d=0.0e+00)
+n=16 (uniq=44, subgrp=46) | prod  2466.5 us (139.7 GB/s) | fused_cap  3345.1 us (-35.6%, d=0.0e+00) | +kPre2  6980.5 us (-183.0%, d=0.0e+00)

@@ -1,0 +1,514 @@
+{
+  "runs": [
+    {
+      "name": "cold",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 7153.0,
+      "decode_tps": 16.23,
+      "ms_per_tok": 61.61,
+      "t_req_ns": 311369236793148,
+      "t_first_ns": 311376389781915,
+      "t_end_ns": 311389882295051
+    },
+    {
+      "name": "warm_1",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.3,
+      "decode_tps": 22.23,
+      "ms_per_tok": 44.988,
+      "t_req_ns": 311389882432250,
+      "t_first_ns": 311389883688341,
+      "t_end_ns": 311399736136147
+    },
+    {
+      "name": "warm_2",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.4,
+      "decode_tps": 25.45,
+      "ms_per_tok": 39.299,
+      "t_req_ns": 311399736352816,
+      "t_first_ns": 311399737789408,
+      "t_end_ns": 311408344271139
+    },
+    {
+      "name": "warm_3",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.4,
+      "decode_tps": 26.0,
+      "ms_per_tok": 38.465,
+      "t_req_ns": 311408344463101,
+      "t_first_ns": 311408345909783,
+      "t_end_ns": 311416769830837
+    },
+    {
+      "name": "warm_4",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.4,
+      "decode_tps": 28.12,
+      "ms_per_tok": 35.559,
+      "t_req_ns": 311416770025915,
+      "t_first_ns": 311416771382726,
+      "t_end_ns": 311424558782124
+    },
+    {
+      "name": "warm_5",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.4,
+      "decode_tps": 29.19,
+      "ms_per_tok": 34.26,
+      "t_req_ns": 311424558982442,
+      "t_first_ns": 311424560427430,
+      "t_end_ns": 311432063405614
+    },
+    {
+      "name": "warm_6",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.5,
+      "decode_tps": 29.25,
+      "ms_per_tok": 34.182,
+      "t_req_ns": 311432063589160,
+      "t_first_ns": 311432065059787,
+      "t_end_ns": 311439550968015
+    },
+    {
+      "name": "warm_dram",
+      "ptok": 57,
+      "ctok": 220,
+      "ttft_ms": 1.5,
+      "decode_tps": 30.46,
+      "ms_per_tok": 32.834,
+      "t_req_ns": 311439551555724,
+      "t_first_ns": 311439553055636,
+      "t_end_ns": 311446743643184,
+      "dram": {
+        "n": 18,
+        "dram_r_gbs_mean": 52.39,
+        "dram_r_gbs_p50": 53.91,
+        "dram_r_gbs_max": 55.49,
+        "dram_w_gbs_mean": 7.36,
+        "dram_rw_gbs_mean": 59.75,
+        "gfx_mean": 98.0
+      }
+    }
+  ],
+  "intervals": [
+    {
+      "hits_pct": 48.7,
+      "mib_tok": 388.03,
+      "prefetched_pct": 64.2,
+      "wait_ms": 134.88,
+      "routes_ms": 4.82,
+      "reads_ms": 127.15,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 80.5,
+      "mib_tok": 253.53,
+      "prefetched_pct": 56.4,
+      "wait_ms": 101.7,
+      "routes_ms": 14.47,
+      "reads_ms": 84.21,
+      "tokens": 92
+    },
+    {
+      "hits_pct": 98.0,
+      "mib_tok": 59.08,
+      "prefetched_pct": 0.0,
+      "wait_ms": 43.27,
+      "routes_ms": 20.9,
+      "reads_ms": 21.72,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 98.3,
+      "mib_tok": 50.33,
+      "prefetched_pct": 0.0,
+      "wait_ms": 45.76,
+      "routes_ms": 26.38,
+      "reads_ms": 18.67,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 98.6,
+      "mib_tok": 39.92,
+      "prefetched_pct": 0.0,
+      "wait_ms": 38.64,
+      "routes_ms": 23.1,
+      "reads_ms": 14.98,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.0,
+      "mib_tok": 27.83,
+      "prefetched_pct": 0.0,
+      "wait_ms": 33.4,
+      "routes_ms": 22.47,
+      "reads_ms": 10.51,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 98.8,
+      "mib_tok": 33.21,
+      "prefetched_pct": 0.0,
+      "wait_ms": 36.28,
+      "routes_ms": 23.34,
+      "reads_ms": 12.4,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.5,
+      "mib_tok": 15.13,
+      "prefetched_pct": 0.0,
+      "wait_ms": 27.59,
+      "routes_ms": 21.68,
+      "reads_ms": 5.58,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.1,
+      "mib_tok": 24.68,
+      "prefetched_pct": 0.0,
+      "wait_ms": 30.52,
+      "routes_ms": 20.96,
+      "reads_ms": 9.19,
+      "tokens": 67
+    },
+    {
+      "hits_pct": 97.1,
+      "mib_tok": 76.57,
+      "prefetched_pct": 0.0,
+      "wait_ms": 47.98,
+      "routes_ms": 18.65,
+      "reads_ms": 28.55,
+      "tokens": 68
+    },
+    {
+      "hits_pct": 99.2,
+      "mib_tok": 21.4,
+      "prefetched_pct": 0.0,
+      "wait_ms": 24.38,
+      "routes_ms": 15.87,
+      "reads_ms": 8.2,
+      "tokens": 67
+    },
+    {
+      "hits_pct": 99.6,
+      "mib_tok": 11.81,
+      "prefetched_pct": 0.0,
+      "wait_ms": 27.12,
+      "routes_ms": 22.44,
+      "reads_ms": 4.4,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.5,
+      "mib_tok": 13.63,
+      "prefetched_pct": 0.0,
+      "wait_ms": 28.33,
+      "routes_ms": 22.83,
+      "reads_ms": 5.14,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.1,
+      "mib_tok": 24.94,
+      "prefetched_pct": 0.0,
+      "wait_ms": 30.66,
+      "routes_ms": 20.99,
+      "reads_ms": 9.27,
+      "tokens": 67
+    },
+    {
+      "hits_pct": 99.3,
+      "mib_tok": 19.29,
+      "prefetched_pct": 0.0,
+      "wait_ms": 24.11,
+      "routes_ms": 16.75,
+      "reads_ms": 7.08,
+      "tokens": 67
+    },
+    {
+      "hits_pct": 99.7,
+      "mib_tok": 7.96,
+      "prefetched_pct": 0.0,
+      "wait_ms": 23.31,
+      "routes_ms": 20.17,
+      "reads_ms": 2.9,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.8,
+      "mib_tok": 5.8,
+      "prefetched_pct": 0.0,
+      "wait_ms": 24.6,
+      "routes_ms": 22.18,
+      "reads_ms": 2.16,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.6,
+      "mib_tok": 12.72,
+      "prefetched_pct": 0.0,
+      "wait_ms": 25.73,
+      "routes_ms": 20.65,
+      "reads_ms": 4.79,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.4,
+      "mib_tok": 15.71,
+      "prefetched_pct": 0.0,
+      "wait_ms": 30.64,
+      "routes_ms": 24.29,
+      "reads_ms": 5.95,
+      "tokens": 66
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 1.19,
+      "prefetched_pct": 0.0,
+      "wait_ms": 20.05,
+      "routes_ms": 19.45,
+      "reads_ms": 0.44,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.9,
+      "mib_tok": 1.6,
+      "prefetched_pct": 0.0,
+      "wait_ms": 24.17,
+      "routes_ms": 23.36,
+      "reads_ms": 0.6,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.4,
+      "mib_tok": 18.05,
+      "prefetched_pct": 0.0,
+      "wait_ms": 26.94,
+      "routes_ms": 19.83,
+      "reads_ms": 6.78,
+      "tokens": 68
+    },
+    {
+      "hits_pct": 99.7,
+      "mib_tok": 8.75,
+      "prefetched_pct": 0.0,
+      "wait_ms": 23.64,
+      "routes_ms": 20.09,
+      "reads_ms": 3.31,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.9,
+      "mib_tok": 3.11,
+      "prefetched_pct": 0.0,
+      "wait_ms": 20.49,
+      "routes_ms": 19.19,
+      "reads_ms": 1.13,
+      "tokens": 66
+    },
+    {
+      "hits_pct": 99.9,
+      "mib_tok": 2.3,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.61,
+      "routes_ms": 21.55,
+      "reads_ms": 0.88,
+      "tokens": 66
+    },
+    {
+      "hits_pct": 99.8,
+      "mib_tok": 5.93,
+      "prefetched_pct": 0.0,
+      "wait_ms": 23.99,
+      "routes_ms": 21.54,
+      "reads_ms": 2.22,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.8,
+      "mib_tok": 5.02,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.11,
+      "routes_ms": 20.02,
+      "reads_ms": 1.9,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.8,
+      "mib_tok": 5.5,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.9,
+      "routes_ms": 20.59,
+      "reads_ms": 2.09,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 0.41,
+      "prefetched_pct": 0.0,
+      "wait_ms": 21.65,
+      "routes_ms": 21.35,
+      "reads_ms": 0.15,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 0.15,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.94,
+      "routes_ms": 22.7,
+      "reads_ms": 0.06,
+      "tokens": 67
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 1.41,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.32,
+      "routes_ms": 21.62,
+      "reads_ms": 0.51,
+      "tokens": 64
+    },
+    {
+      "hits_pct": 99.8,
+      "mib_tok": 4.37,
+      "prefetched_pct": 0.0,
+      "wait_ms": 25.09,
+      "routes_ms": 23.22,
+      "reads_ms": 1.64,
+      "tokens": 66
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 0.99,
+      "prefetched_pct": 0.0,
+      "wait_ms": 19.5,
+      "routes_ms": 18.98,
+      "reads_ms": 0.37,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 0.0,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.0,
+      "routes_ms": 21.83,
+      "reads_ms": 0.0,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 99.9,
+      "mib_tok": 2.55,
+      "prefetched_pct": 0.0,
+      "wait_ms": 21.88,
+      "routes_ms": 20.73,
+      "reads_ms": 0.98,
+      "tokens": 65
+    },
+    {
+      "hits_pct": 100.0,
+      "mib_tok": 0.21,
+      "prefetched_pct": 0.0,
+      "wait_ms": 22.35,
+      "routes_ms": 22.09,
+      "reads_ms": 0.08,
+      "tokens": 64
+    }
+  ],
+  "completed": [
+    {
+      "ctok": 32,
+      "decode_tps": 15.1,
+      "draft_accepted": 14,
+      "draft_proposed": 18,
+      "draft_rounds": 6,
+      "accept_pct": 77.8
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 16.3,
+      "draft_accepted": 93,
+      "draft_proposed": 166,
+      "draft_rounds": 78,
+      "accept_pct": 56.0
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 22.3,
+      "draft_accepted": 137,
+      "draft_proposed": 184,
+      "draft_rounds": 69,
+      "accept_pct": 74.5
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 25.6,
+      "draft_accepted": 134,
+      "draft_proposed": 189,
+      "draft_rounds": 84,
+      "accept_pct": 70.9
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 26.1,
+      "draft_accepted": 126,
+      "draft_proposed": 190,
+      "draft_rounds": 88,
+      "accept_pct": 66.3
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 28.3,
+      "draft_accepted": 133,
+      "draft_proposed": 193,
+      "draft_rounds": 85,
+      "accept_pct": 68.9
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 29.3,
+      "draft_accepted": 135,
+      "draft_proposed": 199,
+      "draft_rounds": 83,
+      "accept_pct": 67.8
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 29.4,
+      "draft_accepted": 129,
+      "draft_proposed": 190,
+      "draft_rounds": 90,
+      "accept_pct": 67.9
+    },
+    {
+      "ctok": 220,
+      "decode_tps": 30.6,
+      "draft_accepted": 134,
+      "draft_proposed": 197,
+      "draft_rounds": 85,
+      "accept_pct": 68.0
+    }
+  ],
+  "cache_totals": {
+    "classes": [],
+    "hits_pct": 97.4,
+    "mib_tok": 34.51,
+    "wait_ms": 33.01,
+    "routes_ms": 20.53,
+    "reads_ms": 12.0,
+    "alloc_gib": 79.99,
+    "pf_gib": 28.65,
+    "drop_gib": 0.0,
+    "direct_reads": 220672,
+    "buffered_reads": 0
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "arm": "A1_cap3_def",
+  "config": "A_cap3_def",
+  "binary": "gufo.step50-candidate",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "3"
+  },
+  "nvme_start_c": 46.85,
+  "mem_start_gib": 13.14,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65576,
+    "ttft_ms": 65825.5,
+    "prefill_tps": 996.2,
+    "decode_tps": 19.85,
+    "tel": {
+      "gpu_mean": 73.2,
+      "nvme_mean_mb_s": 2228.6,
+      "nvme_peak_mb_s": 3626.7,
+      "nvme_read_gib": 159.78,
+      "temp_max_c": 47.9,
+      "gtt_max_gib": 100.92,
+      "mem_min_gib": 9.11
+    }
+  },
+  "c100k": {
+    "ptok": 100001,
+    "ttft_ms": 83694.0,
+    "prefill_tps": 1194.8,
+    "decode_tps": 19.35,
+    "tel": {
+      "gpu_mean": 82.3,
+      "nvme_mean_mb_s": 1826.1,
+      "nvme_peak_mb_s": 3535.1,
+      "nvme_read_gib": 163.11,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.87
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 6.91,
+    "dec2_tps": 7.11,
+    "dec_agg_tps": 14.02,
+    "p95_ms": 457.6,
+    "p99_ms": 1732.6,
+    "max_stall_ms": 3334.7,
+    "stalls_top5": [
+      3334.7,
+      2029.3,
+      1732.0,
+      1725.6,
+      1664.9
+    ],
+    "prefill_tps": 257.5,
+    "ttft_ms": 31971.9,
+    "ptok": 8233,
+    "tel": {
+      "gpu_mean": 56.6,
+      "nvme_mean_mb_s": 2662.2,
+      "nvme_peak_mb_s": 3643.5,
+      "nvme_read_gib": 133.43,
+      "temp_max_c": 44.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.55
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 6.73,
+    "dec2_tps": 6.82,
+    "dec_agg_tps": 13.55,
+    "p95_ms": 387.0,
+    "p99_ms": 2129.0,
+    "max_stall_ms": 2544.7,
+    "stalls_top5": [
+      2544.7,
+      2400.7,
+      2303.2,
+      2129.0,
+      2020.1
+    ],
+    "prefill_tps": 473.6,
+    "ttft_ms": 34616.2,
+    "ptok": 16393,
+    "tel": {
+      "gpu_mean": 66.5,
+      "nvme_mean_mb_s": 2418.1,
+      "nvme_peak_mb_s": 3676.8,
+      "nvme_read_gib": 139.8,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.58
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 12.6,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [
+      {
+        "class": 0,
+        "mib": 8.7,
+        "layers": 3,
+        "hits_pct": 97.57,
+        "hits": 3384209,
+        "uses": 3468474,
+        "slots": 560,
+        "own": 560,
+        "stolen": 0
+      },
+      {
+        "class": 1,
+        "mib": 10.11,
+        "layers": 10,
+        "hits_pct": 96.58,
+        "hits": 11166441,
+        "uses": 11561580,
+        "slots": 1908,
+        "own": 1900,
+        "stolen": 8
+      },
+      {
+        "class": 2,
+        "mib": 12.04,
+        "layers": 5,
+        "hits_pct": 92.07,
+        "hits": 84248,
+        "uses": 91500,
+        "slots": 770,
+        "own": 752,
+        "stolen": 18
+      },
+      {
+        "class": 3,
+        "mib": 12.48,
+        "layers": 2,
+        "hits_pct": 97.52,
+        "hits": 2255001,
+        "uses": 2312316,
+        "slots": 440,
+        "own": 427,
+        "stolen": 13
+      },
+      {
+        "class": 4,
+        "mib": 12.92,
+        "layers": 10,
+        "hits_pct": 93.26,
+        "hits": 166551,
+        "uses": 178596,
+        "slots": 1559,
+        "own": 1535,
+        "stolen": 24
+      },
+      {
+        "class": 5,
+        "mib": 13.18,
+        "layers": 5,
+        "hits_pct": 97.0,
+        "hits": 5607273,
+        "uses": 5780790,
+        "slots": 1008,
+        "own": 1003,
+        "stolen": 5
+      },
+      {
+        "class": 6,
+        "mib": 13.45,
+        "layers": 5,
+        "hits_pct": 91.14,
+        "hits": 83391,
+        "uses": 91500,
+        "slots": 711,
+        "own": 610,
+        "stolen": 101
+      }
+    ],
+    "hits_pct": 96.9,
+    "mib_tok": 3.31,
+    "wait_ms": 1.44,
+    "routes_ms": 0.55,
+    "reads_ms": 0.88,
+    "alloc_gib": 79.99,
+    "pf_gib": 171.1,
+    "drop_gib": 1.15,
+    "direct_reads": 910492,
+    "buffered_reads": 0
+  }
+}

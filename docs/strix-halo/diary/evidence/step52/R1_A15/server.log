@@ -1,0 +1,322 @@
+2026-12-21 23:44:30 [INFO] [gpu] event=queue_budget kind=llm observed=0 budget=8 expected_max=3 cap=2
+2026-12-21 23:44:30 [INFO] [loader] event=load_started kind=text artifact=<model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf rss_mib=176 host_available_mib=115963
+2026-12-21 23:44:30 [INFO] [ds41] DeepSeek V4.1 Flash: 6 backbone shard(s), 185.25 GiB device-eligible weights; Engram <model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00007-of-00007.gguf (125.89 GiB, 176 B rows, read from disk)
+2026-12-21 23:44:30 [INFO] [ds41] backend initialized on AMD Radeon 8060S Graphics (gfx1151)
+2026-12-21 23:44:30 [INFO] [ds41] native MMQ enabled
+2026-12-21 23:44:30 [INFO] [ds41] streaming routed experts: 7.09 GiB dense weights, 112.64 GiB available unified memory
+2026-12-21 23:44:31 [INFO] [ds41] loading model tensors into device cache
+2026-12-21 23:44:34 [INFO] [ds41] ROCm startup model cache prepared 6.95 GiB of tensor spans in 3.749s
+2026-12-21 23:44:38 [INFO] [ds41] DSpark drafter <model-root>/DeepSeek-V4.1-Flash-1214/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf: 4.72 GiB resident
+2026-12-21 23:44:38 [INFO] [ds41] expert_stream: io_uring O_DIRECT + IORING_REGISTER_BUFFERS (32 x 1028 KiB, prefetch=uring) active
+2026-12-21 23:44:39 [INFO] [loader] event=vision_prepared resident_bytes=970985472 identity_ms=851.201676 upload_ms=115.497813 device_heap_free_bytes=111169691648 rss_mib=2060 host_available_mib=100724
+2026-12-21 23:44:39 [INFO] [cache] deepseek41 prompt-cache share per session: 357913942 bytes (165643834 for a 131072-token checkpoint, one in all with the disk cache, at least 1 GiB in all)
+2026-12-21 23:44:39 [INFO] [loader] event=load_phase phase=sessions rss_mib=2068 host_available_mib=100724
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=transfer_resources native_streams=19 event_leases=19 allocation=eager restore_engine=sdma
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=row_storage mode=backing
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=device_identity device_arch=gfx1151
+ds41: batch scratch 2048 rows, 8192 for long prompts (4040 MiB while they run)
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=ram_admission requested_bytes=1073741826 host_ceiling_bytes=92345573376 host_available_bytes=103082991616 cma_free_bytes=0 outstanding_state_bytes=0 host_reserve_bytes=10737418240 host_term_bytes=92345573376 owned_manifest_bytes=0 slot_pinned_bytes=0 staging_capacity_bytes=8388608 ledger_ram_bytes=28881 borrowable_bytes=0 proposed_grant_bytes=1073741826 additional_bytes=1082130434
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=backing_prepared committed_bytes=947716096 long_term_pinned_bytes=947716096 capacity_bytes=947716096 backing=host_pages prepare_ms=112
+2026-12-21 23:44:39 [INFO] [cache] schema=component-cache-v1 event=expert_cache_grant cached_bytes=0 available_bytes=102118227968 headroom_bytes=2147483648 prompt_cache_budget_bytes=1073741826 prompt_cache_committed_bytes=947716096 prompt_cache_pending_bytes=0 grant_bytes=99970744320
+2026-12-21 23:45:08 [INFO] [ds41] expert seed (<model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf.expert-histogram): cached 6940 of 6954 experts (6954 ranked) from 79.81 GiB in 28.20 s (map=3.14s read=25.05s)
+2026-12-21 23:45:08 [INFO] [cache] schema=component-cache-v1 event=configured sessions=3 snapshot_entries=128 capacity_bytes=1073741826 staging_capacity_bytes=8388608 automatic_bytes=1073741826 max_bytes=92337184768 disk_capacity_bytes=8589934592 disk_metadata_allowance_bytes=33554432 slot_pinned_bytes=0 owned_manifest_bytes=0 ram_cache=on disk_backing_bytes=0 borrowable_bytes=0 own_grant_bytes=1073741826
+2026-12-21 23:45:08 [INFO] [loader] event=structured_output_prepared vocabulary_tokens=129280 prepare_ms=28.4 rss_delta_kib=5512 rss_mib=3268 host_available_mib=13962
+2026-12-21 23:45:08 [INFO] [sampling] event=defaults thinking=on temperature=1 top_k=0 top_p=1 min_p=0 min_keep=0 seed=-1 repeat_penalty=1 repeat_last_n=64 frequency_penalty=0 presence_penalty=0
+2026-12-21 23:45:08 [INFO] [loader] event=load_completed kind=text elapsed_ms=37391 monotonic_us=255186988229 model=DeepSeek-V4.1-Flash-1214 sessions=3 context_tokens=131072 speculative=dspark draft_limit=7 disk_cache=enabled rss_mib=3257 host_available_mib=13962 gpu_device_used_mib=100870 gpu_device_total_mib=120446
+2026-12-21 23:45:08 [INFO] [server] event=listening monotonic_us=255186988410 address=http://127.0.0.1:8011 max_connections=16 max_body_bytes=134217728
+2026-12-21 23:45:08 [INFO] [http] request=r2 event=received method=POST path=/v1/chat/completions body_bytes=330
+2026-12-21 23:45:08 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:45:17 [INFO] [ds41] expert cache interval: 48.8% route hits, 387.63 MiB read/token (64.4% prefetched), 133.80 ms host wait/token (4.74 routes, 126.29 reads), 79.99 GiB allocated, 65 tokens
+2026-12-21 23:45:17 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=65 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=970958095
+2026-12-21 23:45:18 [INFO] [cache] schema=component-cache-v1 event=published tokens=65 checkpoint_id=2 purpose=0 spacing_exempt=0 payload_bytes=11875588
+2026-12-21 23:45:21 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=68 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=970978588
+2026-12-21 23:45:21 [INFO] [http] request=r2 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=12341.0 outcome=completed prompt_tokens=68 prefill_tokens=68 generated_tokens=45 finish=stop cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=17.4 shared_prefix_wait_ms=0.0 ttft_ms=9099.3 prefill_tps=7.5 decode_tps=13.9 batch_width=1 plan=serial-fallback draft_accepted=23 draft_proposed=35 draft_rounds=11 cache_schema=component-cache-v1 cache_reuse=none cache_captures=2 cache_captured_capacity_bytes=26214400 cache_global_ledger_bytes=970980741 acceptance_pct=65.7 cache_snapshot_bytes=23754392 cache_disk_queued_bytes=11875588 cache_miss_reason=no_checkpoint common_prefix_tokens=0 nearest_checkpoint_tokens=0 rss_mib=3337 host_available_mib=13957
+2026-12-21 23:45:21 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=113 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=970987990
+2026-12-21 23:45:21 [INFO] [http] request=r3 event=received method=POST path=/tokenize body_bytes=278667
+2026-12-21 23:45:21 [INFO] [http] request=r3 event=completed method=POST path=/tokenize status=200 duration_ms=16.2 outcome=completed rss_mib=3361 host_available_mib=13932
+2026-12-21 23:45:21 [INFO] [http] request=r4 event=received method=POST path=/tokenize body_bytes=139417
+2026-12-21 23:45:21 [INFO] [http] request=r4 event=completed method=POST path=/tokenize status=200 duration_ms=5.5 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r5 event=received method=POST path=/tokenize body_bytes=209043
+2026-12-21 23:45:21 [INFO] [cache] schema=component-cache-v1 event=published tokens=113 checkpoint_id=4 purpose=1 spacing_exempt=1 payload_bytes=11918500
+2026-12-21 23:45:21 [INFO] [http] request=r5 event=completed method=POST path=/tokenize status=200 duration_ms=9.4 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r6 event=received method=POST path=/tokenize body_bytes=174163
+2026-12-21 23:45:21 [INFO] [http] request=r6 event=completed method=POST path=/tokenize status=200 duration_ms=7.7 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r7 event=received method=POST path=/tokenize body_bytes=156795
+2026-12-21 23:45:21 [INFO] [http] request=r7 event=completed method=POST path=/tokenize status=200 duration_ms=5.8 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r8 event=received method=POST path=/tokenize body_bytes=165479
+2026-12-21 23:45:21 [INFO] [http] request=r8 event=completed method=POST path=/tokenize status=200 duration_ms=6.1 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r9 event=received method=POST path=/tokenize body_bytes=169821
+2026-12-21 23:45:21 [INFO] [http] request=r9 event=completed method=POST path=/tokenize status=200 duration_ms=7.2 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r10 event=received method=POST path=/tokenize body_bytes=171997
+2026-12-21 23:45:21 [INFO] [http] request=r10 event=completed method=POST path=/tokenize status=200 duration_ms=6.9 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r11 event=received method=POST path=/tokenize body_bytes=173019
+2026-12-21 23:45:21 [INFO] [http] request=r11 event=completed method=POST path=/tokenize status=200 duration_ms=7.2 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r12 event=received method=POST path=/tokenize body_bytes=172509
+2026-12-21 23:45:21 [INFO] [http] request=r12 event=completed method=POST path=/tokenize status=200 duration_ms=7.2 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r13 event=received method=POST path=/tokenize body_bytes=172253
+2026-12-21 23:45:21 [INFO] [http] request=r13 event=completed method=POST path=/tokenize status=200 duration_ms=7.0 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r14 event=received method=POST path=/tokenize body_bytes=172381
+2026-12-21 23:45:21 [INFO] [http] request=r14 event=completed method=POST path=/tokenize status=200 duration_ms=7.0 outcome=completed rss_mib=3362 host_available_mib=13931
+2026-12-21 23:45:21 [INFO] [http] request=r15 event=received method=POST path=/v1/chat/completions body_bytes=172605
+2026-12-21 23:45:21 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:45:21 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=65563 wide_bytes=4236378112 released_bytes=0 release_ms=0.130647 map_ms=538.000588 available_before_bytes=14607900672 available_after_release_bytes=14607900672
+2026-12-21 23:46:22 [INFO] [ds41] expert cache interval: 93.6% route hits, 2.35 MiB read/token (37.3% prefetched), 0.96 ms host wait/token (0.41 routes, 0.54 reads), 79.99 GiB allocated, 65596 tokens
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=1024 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=971022328
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=12288 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=971206633
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=28672 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=971511242
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=53248 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=972006603
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=65306 purpose=3 rank=3 unique_bytes_freed=0 ledger_bytes=973506948
+2026-12-21 23:46:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=65560 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=974151709
+2026-12-21 23:46:24 [INFO] [prefill] event=wide_prefill_release unmap_ms=63.106901 restored_bytes=0
+2026-12-21 23:46:24 [INFO] [cache] schema=component-cache-v1 event=published tokens=53248 checkpoint_id=163 purpose=2 spacing_exempt=0 payload_bytes=59421724
+2026-12-21 23:46:25 [INFO] [cache] schema=component-cache-v1 event=published tokens=65306 checkpoint_id=296 purpose=3 spacing_exempt=1 payload_bytes=70201576
+2026-12-21 23:46:25 [INFO] [cache] schema=component-cache-v1 event=published tokens=65560 checkpoint_id=346 purpose=0 spacing_exempt=0 payload_bytes=70428652
+2026-12-21 23:46:25 [INFO] [ds41] expert cache interval: 93.8% route hits, 130.22 MiB read/token (50.8% prefetched), 57.57 ms host wait/token (19.71 routes, 35.41 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:46:28 [INFO] [ds41] expert cache interval: 98.5% route hits, 41.23 MiB read/token (0.0% prefetched), 39.31 ms host wait/token (25.15 routes, 13.63 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:46:31 [INFO] [ds41] expert cache interval: 98.8% route hits, 32.68 MiB read/token (0.0% prefetched), 28.72 ms host wait/token (18.27 routes, 10.06 reads), 79.99 GiB allocated, 66 tokens
+2026-12-21 23:46:32 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=65563 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=973509866
+2026-12-21 23:46:32 [INFO] [http] request=r15 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=71410.8 outcome=completed prompt_tokens=65563 prefill_tokens=65563 generated_tokens=160 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=6.0 shared_prefix_wait_ms=0.0 ttft_ms=62833.5 prefill_tps=1043.6 decode_tps=18.7 batch_width=1 plan=serial-fallback draft_accepted=89 draft_proposed=152 draft_rounds=59 cache_schema=component-cache-v1 cache_reuse=none cache_captures=7 cache_captured_capacity_bytes=155910144 cache_global_ledger_bytes=973774911 acceptance_pct=58.6 cache_snapshot_bytes=144994708 cache_disk_queued_bytes=200051952 cache_miss_reason=no_compatible_boundary common_prefix_tokens=28 nearest_checkpoint_tokens=0 rss_mib=2865 host_available_mib=13403
+2026-12-21 23:46:32 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=65722 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=974050684
+2026-12-21 23:46:32 [INFO] [http] request=r16 event=received method=POST path=/tokenize body_bytes=428789
+2026-12-21 23:46:32 [INFO] [http] request=r16 event=completed method=POST path=/tokenize status=200 duration_ms=20.3 outcome=completed rss_mib=2870 host_available_mib=13375
+2026-12-21 23:46:32 [INFO] [http] request=r17 event=received method=POST path=/tokenize body_bytes=214424
+2026-12-21 23:46:32 [INFO] [http] request=r17 event=completed method=POST path=/tokenize status=200 duration_ms=8.8 outcome=completed rss_mib=2870 host_available_mib=13367
+2026-12-21 23:46:32 [INFO] [http] request=r18 event=received method=POST path=/tokenize body_bytes=321542
+2026-12-21 23:46:32 [INFO] [cache] schema=component-cache-v1 event=published tokens=65722 checkpoint_id=365 purpose=1 spacing_exempt=1 payload_bytes=70573480
+2026-12-21 23:46:32 [INFO] [http] request=r18 event=completed method=POST path=/tokenize status=200 duration_ms=12.9 outcome=completed rss_mib=2870 host_available_mib=13367
+2026-12-21 23:46:32 [INFO] [http] request=r19 event=received method=POST path=/tokenize body_bytes=267979
+2026-12-21 23:46:32 [INFO] [http] request=r19 event=completed method=POST path=/tokenize status=200 duration_ms=11.7 outcome=completed rss_mib=2870 host_available_mib=13367
+2026-12-21 23:46:32 [INFO] [http] request=r20 event=received method=POST path=/tokenize body_bytes=241205
+2026-12-21 23:46:32 [INFO] [http] request=r20 event=completed method=POST path=/tokenize status=200 duration_ms=10.0 outcome=completed rss_mib=2870 host_available_mib=13365
+2026-12-21 23:46:32 [INFO] [http] request=r21 event=received method=POST path=/tokenize body_bytes=254592
+2026-12-21 23:46:32 [INFO] [http] request=r21 event=completed method=POST path=/tokenize status=200 duration_ms=9.7 outcome=completed rss_mib=2870 host_available_mib=13363
+2026-12-21 23:46:32 [INFO] [http] request=r22 event=received method=POST path=/tokenize body_bytes=261290
+2026-12-21 23:46:32 [INFO] [http] request=r22 event=completed method=POST path=/tokenize status=200 duration_ms=11.6 outcome=completed rss_mib=2870 host_available_mib=13363
+2026-12-21 23:46:32 [INFO] [http] request=r23 event=received method=POST path=/tokenize body_bytes=264634
+2026-12-21 23:46:32 [INFO] [http] request=r23 event=completed method=POST path=/tokenize status=200 duration_ms=10.4 outcome=completed rss_mib=2870 host_available_mib=13362
+2026-12-21 23:46:32 [INFO] [http] request=r24 event=received method=POST path=/tokenize body_bytes=262957
+2026-12-21 23:46:32 [INFO] [http] request=r24 event=completed method=POST path=/tokenize status=200 duration_ms=10.5 outcome=completed rss_mib=2870 host_available_mib=13362
+2026-12-21 23:46:32 [INFO] [http] request=r25 event=received method=POST path=/tokenize body_bytes=263731
+2026-12-21 23:46:32 [INFO] [http] request=r25 event=completed method=POST path=/tokenize status=200 duration_ms=11.1 outcome=completed rss_mib=2870 host_available_mib=13360
+2026-12-21 23:46:32 [INFO] [http] request=r26 event=received method=POST path=/tokenize body_bytes=264118
+2026-12-21 23:46:32 [INFO] [http] request=r26 event=completed method=POST path=/tokenize status=200 duration_ms=12.1 outcome=completed rss_mib=2870 host_available_mib=13359
+2026-12-21 23:46:32 [INFO] [http] request=r27 event=received method=POST path=/tokenize body_bytes=264376
+2026-12-21 23:46:32 [INFO] [http] request=r27 event=completed method=POST path=/tokenize status=200 duration_ms=11.2 outcome=completed rss_mib=2870 host_available_mib=13358
+2026-12-21 23:46:32 [INFO] [http] request=r28 event=received method=POST path=/v1/chat/completions body_bytes=264600
+2026-12-21 23:46:32 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:46:33 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=100059 wide_bytes=4236378112 released_bytes=0 release_ms=0.092756 map_ms=463.164912 available_before_bytes=14006829056 available_after_release_bytes=14006829056
+2026-12-21 23:47:57 [INFO] [ds41] expert cache interval: 99.0% route hits, 1.64 MiB read/token (11.2% prefetched), 0.85 ms host wait/token (0.40 routes, 0.45 reads), 79.99 GiB allocated, 100107 tokens
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=1024 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=974101958
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=12288 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=974286263
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=40960 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=974776584
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=79872 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=975535121
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=99802 purpose=3 rank=3 unique_bytes_freed=0 ledger_bytes=977775826
+2026-12-21 23:47:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=100056 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=978777667
+2026-12-21 23:47:58 [INFO] [prefill] event=wide_prefill_release unmap_ms=75.243738 restored_bytes=0
+2026-12-21 23:47:58 [INFO] [cache] schema=component-cache-v1 event=published tokens=79872 checkpoint_id=590 purpose=2 spacing_exempt=0 payload_bytes=83223580
+2026-12-21 23:47:59 [INFO] [cache] schema=component-cache-v1 event=published tokens=99802 checkpoint_id=794 purpose=3 spacing_exempt=1 payload_bytes=101041000
+2026-12-21 23:47:59 [INFO] [cache] schema=component-cache-v1 event=published tokens=100056 checkpoint_id=900 purpose=0 spacing_exempt=0 payload_bytes=101268076
+2026-12-21 23:48:00 [INFO] [ds41] expert cache interval: 98.7% route hits, 37.95 MiB read/token (0.0% prefetched), 36.93 ms host wait/token (24.80 routes, 11.62 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:48:02 [INFO] [ds41] expert cache interval: 99.2% route hits, 21.32 MiB read/token (0.0% prefetched), 26.26 ms host wait/token (19.39 routes, 6.54 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:48:04 [INFO] [ds41] expert cache interval: 99.0% route hits, 26.09 MiB read/token (0.0% prefetched), 29.17 ms host wait/token (20.76 routes, 8.03 reads), 79.99 GiB allocated, 65 tokens
+2026-12-21 23:48:05 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=100059 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=977821176
+2026-12-21 23:48:05 [INFO] [http] request=r28 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=92243.4 outcome=completed prompt_tokens=100059 prefill_tokens=100059 generated_tokens=160 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=10.0 shared_prefix_wait_ms=0.0 ttft_ms=85213.7 prefill_tps=1174.4 decode_tps=22.8 batch_width=1 plan=serial-fallback draft_accepted=97 draft_proposed=140 draft_rounds=58 cache_schema=component-cache-v1 cache_reuse=none cache_captures=7 cache_captured_capacity_bytes=190578688 cache_global_ledger_bytes=978224205 acceptance_pct=69.3 cache_snapshot_bytes=177092884 cache_disk_queued_bytes=285532656 cache_miss_reason=no_compatible_boundary common_prefix_tokens=42 nearest_checkpoint_tokens=0 rss_mib=2799 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=100218 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=978640778
+2026-12-21 23:48:05 [INFO] [http] request=r29 event=received method=POST path=/tokenize body_bytes=35818
+2026-12-21 23:48:05 [INFO] [http] request=r29 event=completed method=POST path=/tokenize status=200 duration_ms=2.0 outcome=completed rss_mib=2802 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [http] request=r30 event=received method=POST path=/tokenize body_bytes=18433
+2026-12-21 23:48:05 [INFO] [http] request=r30 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=2802 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [http] request=r31 event=received method=POST path=/tokenize body_bytes=27056
+2026-12-21 23:48:05 [INFO] [http] request=r31 event=completed method=POST path=/tokenize status=200 duration_ms=1.4 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r32 event=received method=POST path=/tokenize body_bytes=22680
+2026-12-21 23:48:05 [INFO] [http] request=r32 event=completed method=POST path=/tokenize status=200 duration_ms=3.7 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r33 event=received method=POST path=/tokenize body_bytes=20497
+2026-12-21 23:48:05 [INFO] [http] request=r33 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r34 event=received method=POST path=/tokenize body_bytes=21522
+2026-12-21 23:48:05 [INFO] [http] request=r34 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r35 event=received method=POST path=/tokenize body_bytes=21010
+2026-12-21 23:48:05 [INFO] [http] request=r35 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r36 event=received method=POST path=/tokenize body_bytes=21266
+2026-12-21 23:48:05 [INFO] [http] request=r36 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r37 event=received method=POST path=/tokenize body_bytes=21394
+2026-12-21 23:48:05 [INFO] [http] request=r37 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=2802 host_available_mib=13450
+2026-12-21 23:48:05 [INFO] [http] request=r38 event=received method=POST path=/tokenize body_bytes=21394
+2026-12-21 23:48:05 [INFO] [http] request=r38 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=2802 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [http] request=r39 event=received method=POST path=/tokenize body_bytes=21394
+2026-12-21 23:48:05 [INFO] [http] request=r39 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=2802 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [http] request=r40 event=received method=POST path=/tokenize body_bytes=21394
+2026-12-21 23:48:05 [INFO] [http] request=r40 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=2802 host_available_mib=13449
+2026-12-21 23:48:05 [INFO] [http] request=r41 event=received method=POST path=/v1/chat/completions body_bytes=398
+2026-12-21 23:48:05 [INFO] [http] request=r42 event=received method=POST path=/v1/chat/completions body_bytes=399
+2026-12-21 23:48:05 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:48:05 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:48:05 [INFO] [cache] schema=component-cache-v1 event=published tokens=100218 checkpoint_id=902 purpose=1 spacing_exempt=1 payload_bytes=101412904
+2026-12-21 23:48:05 [INFO] [http] request=r43 event=received method=POST path=/v1/chat/completions body_bytes=21618
+2026-12-21 23:48:12 [INFO] [ds41] expert cache interval: 66.1% route hits, 344.35 MiB read/token (61.7% prefetched), 103.87 ms host wait/token (8.45 routes, 92.87 reads), 79.99 GiB allocated, 70 tokens
+2026-12-21 23:48:12 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:48:17 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=58 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=977319305
+2026-12-21 23:48:17 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=58 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=977343797
+2026-12-21 23:48:17 [INFO] [ds41] expert cache interval: 83.6% route hits, 274.24 MiB read/token (65.6% prefetched), 80.98 ms host wait/token (5.26 routes, 73.66 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:48:17 [INFO] [cache] schema=component-cache-v1 event=published tokens=58 checkpoint_id=905 purpose=0 spacing_exempt=0 payload_bytes=11869864
+2026-12-21 23:48:18 [INFO] [cache] schema=component-cache-v1 event=published tokens=58 checkpoint_id=907 purpose=0 spacing_exempt=0 payload_bytes=11869864
+2026-12-21 23:48:20 [INFO] [ds41] expert cache interval: 96.2% route hits, 17.58 MiB read/token (52.0% prefetched), 5.32 ms host wait/token (0.57 routes, 4.57 reads), 79.99 GiB allocated, 522 tokens
+2026-12-21 23:48:21 [INFO] [ds41] expert cache interval: 98.9% route hits, 1.45 MiB read/token (11.0% prefetched), 0.65 ms host wait/token (0.23 routes, 0.41 reads), 79.99 GiB allocated, 2059 tokens
+2026-12-21 23:48:23 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=1024 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977372096
+2026-12-21 23:48:24 [INFO] [ds41] expert cache interval: 98.8% route hits, 3.70 MiB read/token (18.6% prefetched), 1.52 ms host wait/token (0.50 routes, 1.00 reads), 79.99 GiB allocated, 2080 tokens
+2026-12-21 23:48:26 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=4096 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977432593
+2026-12-21 23:48:26 [INFO] [cache] schema=component-cache-v1 event=published tokens=4096 checkpoint_id=911 purpose=2 spacing_exempt=0 payload_bytes=15479836
+2026-12-21 23:48:27 [INFO] [ds41] expert cache interval: 99.0% route hits, 3.71 MiB read/token (15.9% prefetched), 1.52 ms host wait/token (0.48 routes, 1.02 reads), 79.99 GiB allocated, 2083 tokens
+2026-12-21 23:48:29 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=6144 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977514846
+2026-12-21 23:48:30 [INFO] [ds41] expert cache interval: 99.2% route hits, 4.49 MiB read/token (7.1% prefetched), 1.86 ms host wait/token (0.58 routes, 1.26 reads), 79.99 GiB allocated, 1572 tokens
+2026-12-21 23:48:36 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=7948 purpose=3 rank=3 unique_bytes_freed=0 ledger_bytes=977568287
+2026-12-21 23:48:37 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=8202 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=977795160
+2026-12-21 23:48:37 [INFO] [cache] schema=component-cache-v1 event=published tokens=7948 checkpoint_id=940 purpose=3 spacing_exempt=1 payload_bytes=18923524
+2026-12-21 23:48:37 [INFO] [cache] schema=component-cache-v1 event=published tokens=8202 checkpoint_id=941 purpose=0 spacing_exempt=0 payload_bytes=19150600
+2026-12-21 23:48:39 [INFO] [ds41] expert cache interval: 96.5% route hits, 337.59 MiB read/token (31.3% prefetched), 113.65 ms host wait/token (17.41 routes, 94.27 reads), 79.99 GiB allocated, 69 tokens
+2026-12-21 23:48:41 [INFO] [ds41] expert cache interval: 97.1% route hits, 79.43 MiB read/token (0.0% prefetched), 32.27 ms host wait/token (8.04 routes, 23.79 reads), 79.99 GiB allocated, 75 tokens
+2026-12-21 23:48:43 [INFO] [ds41] expert cache interval: 98.4% route hits, 45.32 MiB read/token (0.0% prefetched), 23.97 ms host wait/token (9.98 routes, 13.64 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:48:43 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=8205 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=977720061
+2026-12-21 23:48:43 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=8252 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=977760934
+2026-12-21 23:48:43 [INFO] [http] request=r43 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=38271.8 outcome=completed prompt_tokens=8205 prefill_tokens=8205 generated_tokens=48 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=3 queue_ms=6456.3 shared_prefix_wait_ms=0.0 ttft_ms=31758.2 prefill_tps=531.3 decode_tps=7.8 batch_width=3 plan=batched-w3 draft_accepted=26 draft_proposed=37 draft_rounds=20 cache_schema=component-cache-v1 cache_reuse=none cache_captures=7 cache_captured_capacity_bytes=101515264 cache_global_ledger_bytes=977864423 acceptance_pct=70.3 cache_snapshot_bytes=82967244 cache_disk_queued_bytes=72749260 cache_miss_reason=no_compatible_boundary common_prefix_tokens=41 nearest_checkpoint_tokens=0 rss_mib=2856 host_available_mib=13487
+2026-12-21 23:48:44 [INFO] [cache] schema=component-cache-v1 event=published tokens=8252 checkpoint_id=960 purpose=1 spacing_exempt=1 payload_bytes=19195300
+2026-12-21 23:48:45 [INFO] [ds41] expert cache interval: 98.1% route hits, 53.69 MiB read/token (0.0% prefetched), 27.96 ms host wait/token (11.07 routes, 16.46 reads), 79.99 GiB allocated, 66 tokens
+2026-12-21 23:48:47 [INFO] [ds41] expert cache interval: 97.4% route hits, 69.44 MiB read/token (0.0% prefetched), 30.46 ms host wait/token (9.18 routes, 20.79 reads), 79.99 GiB allocated, 69 tokens
+2026-12-21 23:48:49 [INFO] [ds41] expert cache interval: 97.2% route hits, 71.68 MiB read/token (0.0% prefetched), 31.90 ms host wait/token (9.82 routes, 21.59 reads), 79.99 GiB allocated, 69 tokens
+2026-12-21 23:48:52 [INFO] [ds41] expert cache interval: 97.1% route hits, 77.58 MiB read/token (0.0% prefetched), 34.73 ms host wait/token (10.95 routes, 23.28 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:48:55 [INFO] [ds41] expert cache interval: 96.1% route hits, 103.01 MiB read/token (0.0% prefetched), 42.12 ms host wait/token (10.45 routes, 31.02 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:48:57 [INFO] [ds41] expert cache interval: 97.6% route hits, 60.57 MiB read/token (0.0% prefetched), 29.08 ms host wait/token (10.33 routes, 18.26 reads), 79.99 GiB allocated, 69 tokens
+2026-12-21 23:48:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=61 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=977813843
+2026-12-21 23:48:57 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=340 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=977824220
+2026-12-21 23:48:57 [INFO] [http] request=r42 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=52785.8 outcome=completed prompt_tokens=61 prefill_tokens=61 generated_tokens=280 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=2 queue_ms=1.4 shared_prefix_wait_ms=0.0 ttft_ms=12188.4 prefill_tps=11.9 decode_tps=11.2 batch_width=3 plan=batched-w3 draft_accepted=187 draft_proposed=284 draft_rounds=85 cache_schema=component-cache-v1 cache_reuse=none cache_captures=3 cache_captured_capacity_bytes=39387136 cache_global_ledger_bytes=977837485 acceptance_pct=65.8 lookup_accepted=4 lookup_proposed=7 cache_snapshot_bytes=23741876 cache_disk_queued_bytes=23991836 cache_miss_reason=no_compatible_boundary common_prefix_tokens=28 nearest_checkpoint_tokens=0 rss_mib=2862 host_available_mib=13418
+2026-12-21 23:48:58 [INFO] [cache] schema=component-cache-v1 event=published tokens=340 checkpoint_id=961 purpose=1 spacing_exempt=1 payload_bytes=12121972
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=61 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=977840433
+2026-12-21 23:48:59 [INFO] [http] request=r41 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=54578.6 outcome=completed prompt_tokens=61 prefill_tokens=61 generated_tokens=280 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=0.9 shared_prefix_wait_ms=0.0 ttft_ms=12188.4 prefill_tps=8.6 decode_tps=10.5 batch_width=3 plan=batched-w3 draft_accepted=174 draft_proposed=241 draft_rounds=99 cache_schema=component-cache-v1 cache_reuse=none cache_captures=2 cache_captured_capacity_bytes=26214400 cache_global_ledger_bytes=977844430 acceptance_pct=72.2 lookup_accepted=3 lookup_proposed=6 cache_snapshot_bytes=23741876 cache_disk_queued_bytes=11869864 cache_miss_reason=no_compatible_boundary common_prefix_tokens=28 nearest_checkpoint_tokens=0 rss_mib=2862 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=340 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=977853523
+2026-12-21 23:48:59 [INFO] [http] request=r44 event=received method=POST path=/tokenize body_bytes=71518
+2026-12-21 23:48:59 [INFO] [http] request=r44 event=completed method=POST path=/tokenize status=200 duration_ms=4.3 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r45 event=received method=POST path=/tokenize body_bytes=36358
+2026-12-21 23:48:59 [INFO] [http] request=r45 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r46 event=received method=POST path=/tokenize body_bytes=53868
+2026-12-21 23:48:59 [INFO] [http] request=r46 event=completed method=POST path=/tokenize status=200 duration_ms=2.2 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r47 event=received method=POST path=/tokenize body_bytes=45048
+2026-12-21 23:48:59 [INFO] [http] request=r47 event=completed method=POST path=/tokenize status=200 duration_ms=1.8 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r48 event=received method=POST path=/tokenize body_bytes=40638
+2026-12-21 23:48:59 [INFO] [http] request=r48 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r49 event=received method=POST path=/tokenize body_bytes=42838
+2026-12-21 23:48:59 [INFO] [http] request=r49 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r50 event=received method=POST path=/tokenize body_bytes=43878
+2026-12-21 23:48:59 [INFO] [http] request=r50 event=completed method=POST path=/tokenize status=200 duration_ms=1.8 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r51 event=received method=POST path=/tokenize body_bytes=43358
+2026-12-21 23:48:59 [INFO] [http] request=r51 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r52 event=received method=POST path=/tokenize body_bytes=43098
+2026-12-21 23:48:59 [INFO] [http] request=r52 event=completed method=POST path=/tokenize status=200 duration_ms=1.5 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r53 event=received method=POST path=/tokenize body_bytes=43228
+2026-12-21 23:48:59 [INFO] [http] request=r53 event=completed method=POST path=/tokenize status=200 duration_ms=1.5 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r54 event=received method=POST path=/tokenize body_bytes=43228
+2026-12-21 23:48:59 [INFO] [http] request=r54 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r55 event=received method=POST path=/tokenize body_bytes=43228
+2026-12-21 23:48:59 [INFO] [http] request=r55 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=2866 host_available_mib=13427
+2026-12-21 23:48:59 [INFO] [http] request=r56 event=received method=POST path=/v1/chat/completions body_bytes=398
+2026-12-21 23:48:59 [INFO] [http] request=r57 event=received method=POST path=/v1/chat/completions body_bytes=399
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=retention action=3 reason=8 tokens=61 purpose=0 rank=3 unique_bytes_freed=0 ledger_bytes=977890382
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=ram selected_tokens=61 restored_bytes=11872012 remapped_bytes=0
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=retention action=3 reason=8 tokens=61 purpose=0 rank=3 unique_bytes_freed=0 ledger_bytes=977887577
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=ram selected_tokens=61 restored_bytes=11872012 remapped_bytes=0
+2026-12-21 23:48:59 [INFO] [cache] schema=component-cache-v1 event=published tokens=340 checkpoint_id=962 purpose=1 spacing_exempt=1 payload_bytes=12121972
+2026-12-21 23:48:59 [INFO] [ds41] expert cache interval: 98.5% route hits, 34.81 MiB read/token (0.0% prefetched), 26.71 ms host wait/token (15.64 routes, 10.66 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:49:00 [INFO] [http] request=r58 event=received method=POST path=/v1/chat/completions body_bytes=43582
+2026-12-21 23:49:00 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-21 23:49:02 [INFO] [ds41] expert cache interval: 92.0% route hits, 3.89 MiB read/token (43.1% prefetched), 1.22 ms host wait/token (0.33 routes, 0.86 reads), 79.99 GiB allocated, 2081 tokens
+2026-12-21 23:49:04 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=1024 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977811261
+2026-12-21 23:49:06 [INFO] [ds41] expert cache interval: 91.9% route hits, 5.85 MiB read/token (43.8% prefetched), 1.92 ms host wait/token (0.51 routes, 1.37 reads), 79.99 GiB allocated, 2082 tokens
+2026-12-21 23:49:08 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=4096 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977871758
+2026-12-21 23:49:10 [INFO] [ds41] expert cache interval: 97.5% route hits, 4.64 MiB read/token (36.1% prefetched), 1.63 ms host wait/token (0.49 routes, 1.11 reads), 79.99 GiB allocated, 2078 tokens
+2026-12-21 23:49:13 [INFO] [ds41] expert cache interval: 98.1% route hits, 4.02 MiB read/token (31.0% prefetched), 1.52 ms host wait/token (0.49 routes, 1.00 reads), 79.99 GiB allocated, 2073 tokens
+2026-12-21 23:49:14 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=8192 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=977957183
+2026-12-21 23:49:16 [INFO] [ds41] expert cache interval: 98.6% route hits, 3.93 MiB read/token (32.3% prefetched), 1.49 ms host wait/token (0.49 routes, 0.98 reads), 79.99 GiB allocated, 2069 tokens
+2026-12-21 23:49:19 [INFO] [ds41] expert cache interval: 98.8% route hits, 3.78 MiB read/token (26.3% prefetched), 1.47 ms host wait/token (0.48 routes, 0.97 reads), 79.99 GiB allocated, 2066 tokens
+2026-12-21 23:49:21 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=12288 purpose=1 rank=3 unique_bytes_freed=0 ledger_bytes=978059344
+2026-12-21 23:49:21 [INFO] [cache] schema=component-cache-v1 event=published tokens=12288 checkpoint_id=1011 purpose=2 spacing_exempt=0 payload_bytes=22803484
+2026-12-21 23:49:22 [INFO] [ds41] expert cache interval: 98.9% route hits, 3.98 MiB read/token (23.8% prefetched), 1.56 ms host wait/token (0.47 routes, 1.06 reads), 79.99 GiB allocated, 2070 tokens
+2026-12-21 23:49:26 [INFO] [ds41] expert cache interval: 98.9% route hits, 3.88 MiB read/token (23.0% prefetched), 1.50 ms host wait/token (0.49 routes, 1.00 reads), 79.99 GiB allocated, 2069 tokens
+2026-12-21 23:49:32 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=16180 purpose=3 rank=3 unique_bytes_freed=0 ledger_bytes=978247205
+2026-12-21 23:49:32 [INFO] [cache] schema=component-cache-v1 event=published tokens=16180 checkpoint_id=1034 purpose=3 spacing_exempt=1 payload_bytes=26282932
+2026-12-21 23:49:33 [INFO] [ds41] expert cache interval: 95.7% route hits, 270.08 MiB read/token (44.2% prefetched), 85.25 ms host wait/token (11.81 routes, 71.53 reads), 79.99 GiB allocated, 80 tokens
+2026-12-21 23:49:36 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=16434 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=978382638
+2026-12-21 23:49:36 [INFO] [cache] schema=component-cache-v1 event=published tokens=16434 checkpoint_id=1040 purpose=0 spacing_exempt=0 payload_bytes=26510008
+2026-12-21 23:49:37 [INFO] [ds41] expert cache interval: 95.2% route hits, 155.98 MiB read/token (43.8% prefetched), 57.81 ms host wait/token (14.03 routes, 41.69 reads), 79.99 GiB allocated, 70 tokens
+2026-12-21 23:49:39 [INFO] [ds41] expert cache interval: 97.3% route hits, 71.56 MiB read/token (0.0% prefetched), 30.33 ms host wait/token (8.49 routes, 21.36 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:49:42 [INFO] [ds41] expert cache interval: 96.9% route hits, 83.94 MiB read/token (0.0% prefetched), 34.78 ms host wait/token (9.35 routes, 24.92 reads), 79.99 GiB allocated, 72 tokens
+2026-12-21 23:49:42 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=16437 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=978481539
+2026-12-21 23:49:42 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=16484 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=978556044
+2026-12-21 23:49:42 [INFO] [http] request=r58 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=42718.6 outcome=completed prompt_tokens=16437 prefill_tokens=16437 generated_tokens=48 finish=length cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=3 queue_ms=204.6 shared_prefix_wait_ms=0.0 ttft_ms=35958.3 prefill_tps=554.7 decode_tps=7.2 batch_width=3 plan=batched-w3 draft_accepted=25 draft_proposed=37 draft_rounds=21 cache_schema=component-cache-v1 cache_reuse=none cache_captures=8 cache_captured_capacity_bytes=120258560 cache_global_ledger_bytes=978733485 acceptance_pct=67.6 cache_snapshot_bytes=101122552 cache_disk_queued_bytes=102151132 cache_miss_reason=no_compatible_boundary common_prefix_tokens=43 nearest_checkpoint_tokens=0 rss_mib=2868 host_available_mib=13295
+2026-12-21 23:49:43 [INFO] [cache] schema=component-cache-v1 event=published tokens=16484 checkpoint_id=1059 purpose=1 spacing_exempt=1 payload_bytes=26554708
+2026-12-21 23:49:44 [INFO] [ds41] expert cache interval: 97.5% route hits, 68.60 MiB read/token (0.0% prefetched), 30.57 ms host wait/token (9.60 routes, 20.49 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:49:46 [INFO] [ds41] expert cache interval: 97.4% route hits, 69.91 MiB read/token (0.0% prefetched), 33.02 ms host wait/token (11.60 routes, 20.90 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:49:48 [INFO] [ds41] expert cache interval: 97.9% route hits, 54.46 MiB read/token (0.0% prefetched), 27.39 ms host wait/token (10.64 routes, 16.32 reads), 79.99 GiB allocated, 65 tokens
+2026-12-21 23:49:50 [INFO] [ds41] expert cache interval: 98.4% route hits, 43.08 MiB read/token (0.0% prefetched), 25.10 ms host wait/token (11.64 routes, 13.04 reads), 79.99 GiB allocated, 65 tokens
+2026-12-21 23:49:52 [INFO] [ds41] expert cache interval: 98.5% route hits, 42.29 MiB read/token (0.0% prefetched), 23.80 ms host wait/token (10.56 routes, 12.86 reads), 79.99 GiB allocated, 70 tokens
+2026-12-21 23:49:53 [INFO] [ds41] expert cache interval: 98.8% route hits, 30.55 MiB read/token (0.0% prefetched), 20.32 ms host wait/token (10.81 routes, 9.20 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:49:55 [INFO] [ds41] expert cache interval: 99.0% route hits, 28.00 MiB read/token (0.0% prefetched), 20.85 ms host wait/token (12.05 routes, 8.51 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:49:56 [INFO] [ds41] expert cache interval: 99.4% route hits, 17.65 MiB read/token (0.0% prefetched), 17.93 ms host wait/token (12.46 routes, 5.26 reads), 79.99 GiB allocated, 68 tokens
+2026-12-21 23:49:58 [INFO] [ds41] expert cache interval: 98.7% route hits, 35.84 MiB read/token (0.0% prefetched), 22.78 ms host wait/token (11.64 routes, 10.79 reads), 79.99 GiB allocated, 64 tokens
+2026-12-21 23:49:58 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=460 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=978654346
+2026-12-21 23:49:58 [INFO] [http] request=r56 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=59191.3 outcome=completed prompt_tokens=61 prefill_tokens=0 generated_tokens=400 finish=length cache=memory cached_tokens=61 cache_restore_ms=0.5 queue_depth=1 resident_at_admission=1 queue_ms=1.5 shared_prefix_wait_ms=0.0 ttft_ms=2.1 prefill_tps=0.0 decode_tps=13.6 batch_width=3 plan=batched-w3 draft_accepted=267 draft_proposed=364 draft_rounds=125 cache_schema=component-cache-v1 cache_reuse=ram cache_captures=1 cache_captured_capacity_bytes=13172736 cache_global_ledger_bytes=978668571 acceptance_pct=73.4 lookup_accepted=3 lookup_proposed=6 cache_disk_queued_bytes=12229252 rss_mib=2872 host_available_mib=13166
+2026-12-21 23:49:59 [INFO] [cache] schema=component-cache-v1 event=published tokens=460 checkpoint_id=1060 purpose=1 spacing_exempt=1 payload_bytes=12229252
+2026-12-21 23:50:00 [INFO] [ds41] expert cache interval: 99.0% route hits, 28.93 MiB read/token (0.0% prefetched), 26.86 ms host wait/token (17.23 routes, 9.24 reads), 79.99 GiB allocated, 67 tokens
+2026-12-21 23:50:01 [INFO] [http] request=r57 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=61978.2 outcome=completed prompt_tokens=61 prefill_tokens=0 generated_tokens=400 finish=length cache=memory cached_tokens=61 cache_restore_ms=0.3 queue_depth=2 resident_at_admission=2 queue_ms=2.1 shared_prefix_wait_ms=0.0 ttft_ms=2.2 prefill_tps=0.0 decode_tps=12.4 batch_width=3 plan=batched-w3 draft_accepted=241 draft_proposed=441 draft_rounds=140 cache_schema=component-cache-v1 cache_reuse=ram cache_captures=0 cache_captured_capacity_bytes=0 cache_global_ledger_bytes=978675568 acceptance_pct=54.6 lookup_accepted=4 lookup_proposed=7 rss_mib=2872 host_available_mib=13157
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=460 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=978685621
+2026-12-21 23:50:01 [INFO] [server] event=shutdown_requested signal=2
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=state_lending sheds=0
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=published tokens=460 checkpoint_id=1061 purpose=1 spacing_exempt=1 payload_bytes=12229252
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=65 purpose=2 rank=2 unique_bytes_freed=6549 ledger_bytes=969189349
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=68 purpose=0 rank=3 unique_bytes_freed=7057 ledger_bytes=969182292
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=113 purpose=2 rank=0 unique_bytes_freed=6765 ledger_bytes=969175527
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=1024 purpose=1 rank=1 unique_bytes_freed=10881 ledger_bytes=969164646
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=12288 purpose=1 rank=1 unique_bytes_freed=56993 ledger_bytes=969107653
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=28672 purpose=1 rank=1 unique_bytes_freed=123937 ledger_bytes=968983716
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=53248 purpose=1 rank=1 unique_bytes_freed=223857 ledger_bytes=968759859
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=65306 purpose=3 rank=3 unique_bytes_freed=272873 ledger_bytes=968486986
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=65560 purpose=2 rank=2 unique_bytes_freed=274161 ledger_bytes=968212825
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=65563 purpose=0 rank=3 unique_bytes_freed=274669 ledger_bytes=967938156
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=65722 purpose=2 rank=0 unique_bytes_freed=456337 ledger_bytes=967481819
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=1024 purpose=1 rank=1 unique_bytes_freed=10881 ledger_bytes=967470938
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=12288 purpose=1 rank=1 unique_bytes_freed=56993 ledger_bytes=967413945
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=40960 purpose=1 rank=1 unique_bytes_freed=174145 ledger_bytes=967239800
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=79872 purpose=1 rank=1 unique_bytes_freed=332545 ledger_bytes=966907255
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=99802 purpose=3 rank=3 unique_bytes_freed=413945 ledger_bytes=966493310
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=100056 purpose=2 rank=2 unique_bytes_freed=414961 ledger_bytes=966078349
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=100059 purpose=0 rank=3 unique_bytes_freed=415469 ledger_bytes=965662880
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=100218 purpose=2 rank=0 unique_bytes_freed=687889 ledger_bytes=964974991
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=58 purpose=2 rank=2 unique_bytes_freed=6521 ledger_bytes=964968470
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=58 purpose=2 rank=2 unique_bytes_freed=6521 ledger_bytes=964961949
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=1024 purpose=1 rank=1 unique_bytes_freed=10881 ledger_bytes=964951068
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=4096 purpose=1 rank=1 unique_bytes_freed=23025 ledger_bytes=964928043
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=6144 purpose=1 rank=1 unique_bytes_freed=31793 ledger_bytes=964896250
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=7948 purpose=3 rank=3 unique_bytes_freed=38513 ledger_bytes=964857737
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=8202 purpose=2 rank=2 unique_bytes_freed=39801 ledger_bytes=964817936
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=8205 purpose=0 rank=3 unique_bytes_freed=40309 ledger_bytes=964777627
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=8252 purpose=2 rank=0 unique_bytes_freed=62713 ledger_bytes=964714914
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=61 purpose=0 rank=3 unique_bytes_freed=7029 ledger_bytes=964707885
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=340 purpose=2 rank=0 unique_bytes_freed=7649 ledger_bytes=964700236
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=61 purpose=0 rank=3 unique_bytes_freed=7029 ledger_bytes=964693207
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=340 purpose=2 rank=0 unique_bytes_freed=7649 ledger_bytes=964685558
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=1024 purpose=1 rank=1 unique_bytes_freed=10881 ledger_bytes=964674677
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=4096 purpose=1 rank=1 unique_bytes_freed=23521 ledger_bytes=964651156
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=8192 purpose=1 rank=1 unique_bytes_freed=40257 ledger_bytes=964610899
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=12288 purpose=1 rank=1 unique_bytes_freed=56497 ledger_bytes=964554402
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=16180 purpose=3 rank=3 unique_bytes_freed=72145 ledger_bytes=964482257
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=16434 purpose=2 rank=2 unique_bytes_freed=73433 ledger_bytes=964408824
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=16437 purpose=0 rank=3 unique_bytes_freed=73941 ledger_bytes=964334883
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=16484 purpose=2 rank=0 unique_bytes_freed=119033 ledger_bytes=964215850
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=460 purpose=2 rank=0 unique_bytes_freed=8153 ledger_bytes=964207697
+2026-12-21 23:50:01 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=460 purpose=2 rank=0 unique_bytes_freed=8153 ledger_bytes=964199544
+2026-12-21 23:50:02 [INFO] [ds41] expert cache total: 96.9% route hits, 3.34 MiB read/token, 1.47 ms host wait/token (0.56 routes, 0.89 reads), 79.99 GiB allocated, 171.83 GiB prefetched (0.65 GiB dropped)
+2026-12-21 23:50:02 [INFO] [ds41] expert reads: 928746 direct, 0 buffered
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 0 (8.70 MiB, 3L): 97.55% hits (3386953/3471858), slots=560 own=560 stolen=0 peak_stolen=0, reads=36430 (34.10 GiB), wait=9.54s uring_io=9.55s, rec_home=0 stolen_new=200 evict_same=599, replay(miss=382 rec=0 stN=103 evS=76 uring=1008.9ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 1 (10.11 MiB, 10L): 96.90% hits (11213580/11572860), slots=1908 own=1896 stolen=12 peak_stolen=31, reads=205070 (204.71 GiB), wait=52.78s uring_io=52.80s, rec_home=31 stolen_new=502 evict_same=2708, replay(miss=1210 rec=1 stN=194 evS=396 uring=3639.8ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 2 (12.04 MiB, 5L): 91.13% hits (86855/95310), slots=770 own=706 stolen=64 peak_stolen=115, reads=68851 (42.79 GiB), wait=13.12s uring_io=13.12s, rec_home=115 stolen_new=134 evict_same=2183, replay(miss=1893 rec=0 stN=134 evS=601 uring=6673.4ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 3 (12.48 MiB, 2L): 97.92% hits (2266542/2314572), slots=440 own=403 stolen=37 peak_stolen=66, reads=39692 (38.72 GiB), wait=10.35s uring_io=10.35s, rec_home=80 stolen_new=158 evict_same=329, replay(miss=263 rec=1 stN=84 evS=50 uring=1089.5ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 4 (12.92 MiB, 10L): 92.26% hits (171806/186216), slots=1559 own=1432 stolen=127 peak_stolen=233, reads=153501 (95.02 GiB), wait=27.47s uring_io=27.47s, rec_home=241 stolen_new=35 evict_same=4809, replay(miss=3795 rec=12 stN=35 evS=1393 uring=13667.6ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 5 (13.18 MiB, 5L): 96.52% hits (5585277/5786430), slots=1008 own=995 stolen=13 peak_stolen=93, reads=184849 (166.63 GiB), wait=45.26s uring_io=45.27s, rec_home=195 stolen_new=158 evict_same=2529, replay(miss=696 rec=11 stN=21 evS=318 uring=2728.7ms)
+2026-12-21 23:50:02 [INFO] [ds41] expert cache class 6 (13.45 MiB, 5L): 91.03% hits (86765/95310), slots=711 own=614 stolen=97 peak_stolen=107, reads=66662 (47.19 GiB), wait=13.46s uring_io=13.46s, rec_home=35 stolen_new=0 evict_same=1977, replay(miss=2454 rec=1 stN=0 evS=914 uring=9048.0ms)

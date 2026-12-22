@@ -1,0 +1,191 @@
+{
+  "arm": "B2_cap10_def",
+  "config": "B_cap10_def",
+  "binary": "gufo.step50-candidate",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "10"
+  },
+  "nvme_start_c": 46.85,
+  "mem_start_gib": 12.9,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65576,
+    "ttft_ms": 64225.2,
+    "prefill_tps": 1021.0,
+    "decode_tps": 20.65,
+    "tel": {
+      "gpu_mean": 74.3,
+      "nvme_mean_mb_s": 2315.7,
+      "nvme_peak_mb_s": 3616.4,
+      "nvme_read_gib": 161.26,
+      "temp_max_c": 47.9,
+      "gtt_max_gib": 100.92,
+      "mem_min_gib": 8.74
+    }
+  },
+  "c100k": {
+    "ptok": 100001,
+    "ttft_ms": 83807.2,
+    "prefill_tps": 1193.2,
+    "decode_tps": 22.43,
+    "tel": {
+      "gpu_mean": 82.3,
+      "nvme_mean_mb_s": 1804.6,
+      "nvme_peak_mb_s": 3573.2,
+      "nvme_read_gib": 159.48,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.37
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 7.17,
+    "dec2_tps": 6.97,
+    "dec_agg_tps": 14.14,
+    "p95_ms": 475.7,
+    "p99_ms": 1984.5,
+    "max_stall_ms": 2635.2,
+    "stalls_top5": [
+      2635.0,
+      2283.9,
+      1984.5,
+      1648.3,
+      1555.3
+    ],
+    "prefill_tps": 268.5,
+    "ttft_ms": 30660.2,
+    "ptok": 8233,
+    "tel": {
+      "gpu_mean": 57.9,
+      "nvme_mean_mb_s": 2510.5,
+      "nvme_peak_mb_s": 3708.5,
+      "nvme_read_gib": 128.03,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 11.91
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.21,
+    "dec2_tps": 6.79,
+    "dec_agg_tps": 14.0,
+    "p95_ms": 416.9,
+    "p99_ms": 2099.7,
+    "max_stall_ms": 3056.5,
+    "stalls_top5": [
+      3056.2,
+      2625.8,
+      2102.9,
+      2099.7,
+      1757.1
+    ],
+    "prefill_tps": 497.7,
+    "ttft_ms": 32935.2,
+    "ptok": 16393,
+    "tel": {
+      "gpu_mean": 67.2,
+      "nvme_mean_mb_s": 2285.1,
+      "nvme_peak_mb_s": 3682.2,
+      "nvme_read_gib": 130.27,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 11.83
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 11.95,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [
+      {
+        "class": 0,
+        "mib": 8.7,
+        "layers": 3,
+        "hits_pct": 97.64,
+        "hits": 3387392,
+        "uses": 3469122,
+        "slots": 560,
+        "own": 560,
+        "stolen": 0
+      },
+      {
+        "class": 1,
+        "mib": 10.11,
+        "layers": 10,
+        "hits_pct": 96.87,
+        "hits": 11201496,
+        "uses": 11563740,
+        "slots": 1908,
+        "own": 1896,
+        "stolen": 12
+      },
+      {
+        "class": 2,
+        "mib": 12.04,
+        "layers": 5,
+        "hits_pct": 91.3,
+        "hits": 84521,
+        "uses": 92580,
+        "slots": 770,
+        "own": 698,
+        "stolen": 72
+      },
+      {
+        "class": 3,
+        "mib": 12.48,
+        "layers": 2,
+        "hits_pct": 97.76,
+        "hits": 2260858,
+        "uses": 2312748,
+        "slots": 440,
+        "own": 413,
+        "stolen": 27
+      },
+      {
+        "class": 4,
+        "mib": 12.92,
+        "layers": 10,
+        "hits_pct": 91.79,
+        "hits": 165920,
+        "uses": 180756,
+        "slots": 1559,
+        "own": 1404,
+        "stolen": 155
+      },
+      {
+        "class": 5,
+        "mib": 13.18,
+        "layers": 5,
+        "hits_pct": 97.05,
+        "hits": 5611209,
+        "uses": 5781870,
+        "slots": 1008,
+        "own": 993,
+        "stolen": 15
+      },
+      {
+        "class": 6,
+        "mib": 13.45,
+        "layers": 5,
+        "hits_pct": 89.62,
+        "hits": 82973,
+        "uses": 92580,
+        "slots": 711,
+        "own": 554,
+        "stolen": 157
+      }
+    ],
+    "hits_pct": 97.0,
+    "mib_tok": 3.22,
+    "wait_ms": 1.43,
+    "routes_ms": 0.55,
+    "reads_ms": 0.87,
+    "alloc_gib": 79.99,
+    "pf_gib": 153.71,
+    "drop_gib": 0.7,
+    "direct_reads": 895004,
+    "buffered_reads": 0
+  }
+}

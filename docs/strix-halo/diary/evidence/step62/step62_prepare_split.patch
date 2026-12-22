@@ -1,0 +1,298 @@
+diff --git a/src/runtime/hip/expert_stream/store.cpp b/src/runtime/hip/expert_stream/store.cpp
+index aec4eb2..e0d701e 100644
+--- a/src/runtime/hip/expert_stream/store.cpp
++++ b/src/runtime/hip/expert_stream/store.cpp
+@@ -14,6 +14,7 @@
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
++#include <ctime>
+ #include <filesystem>
+ #include <fstream>
+ #include <functional>
+@@ -675,6 +676,13 @@ public:
+           ++uring_wake_;
+         }
+         uring_start_.notify_one();
++        if (split_armed_.load(std::memory_order_relaxed)) {
++          timespec ts{};
++          clock_gettime(CLOCK_MONOTONIC, &ts);
++          split_notify_ns_.store(static_cast<uint64_t>(ts.tv_sec) * 1000000000ull +
++                                     static_cast<uint64_t>(ts.tv_nsec),
++                                 std::memory_order_relaxed);
++        }
+       } else {
+         std::unique_lock lock(mutex_);
+         if (uring_pf_enabled_ && pf_inflight_ > 0)
+@@ -783,6 +791,33 @@ public:
+ 
+   /* Time the last phase blocked on its reads after the overlapped work. */
+   uint64_t last_wait_ns() const { return last_wait_ns_; }
++  void split_reset() {
++    split_armed_.store(false, std::memory_order_relaxed);
++    split_ready_ns_.store(0, std::memory_order_relaxed);
++    split_notify_ns_.store(0, std::memory_order_relaxed);
++    split_wake_ns_.store(0, std::memory_order_relaxed);
++    split_enter_ns_.store(0, std::memory_order_relaxed);
++  }
++  void split_arm(uint64_t ready_ns) {
++    split_ready_ns_.store(ready_ns, std::memory_order_relaxed);
++    split_notify_ns_.store(0, std::memory_order_relaxed);
++    split_wake_ns_.store(0, std::memory_order_relaxed);
++    split_enter_ns_.store(0, std::memory_order_relaxed);
++    split_armed_.store(true, std::memory_order_relaxed);
++  }
++  void split_disarm() { split_armed_.store(false, std::memory_order_relaxed); }
++  uint64_t split_ready_ns() const {
++    return split_ready_ns_.load(std::memory_order_relaxed);
++  }
++  uint64_t split_notify_ns() const {
++    return split_notify_ns_.load(std::memory_order_relaxed);
++  }
++  uint64_t split_wake_ns() const {
++    return split_wake_ns_.load(std::memory_order_relaxed);
++  }
++  uint64_t split_enter_ns() const {
++    return split_enter_ns_.load(std::memory_order_relaxed);
++  }
+ 
+   /* `expected` is the prediction window of the next prepare. Checked under
+    * the lock a prepare's Resolve takes after advancing it, so a job that an
+@@ -1202,6 +1237,14 @@ private:
+               ? 1u
+               : 0u;
+       if (to_submit > 0 || min_complete > 0) {
++        if (to_submit > 0 && split_armed_.load(std::memory_order_relaxed) &&
++            split_enter_ns_.load(std::memory_order_relaxed) == 0) {
++          timespec ts{};
++          clock_gettime(CLOCK_MONOTONIC, &ts);
++          split_enter_ns_.store(static_cast<uint64_t>(ts.tv_sec) * 1000000000ull +
++                                    static_cast<uint64_t>(ts.tv_nsec),
++                                std::memory_order_relaxed);
++        }
+         const unsigned flags = min_complete > 0 ? IORING_ENTER_GETEVENTS : 0u;
+         long r;
+         do {
+@@ -1465,6 +1508,13 @@ private:
+         }
+       }
+       if (demand_tasks) {
++        if (split_armed_.load(std::memory_order_relaxed)) {
++          timespec ts{};
++          clock_gettime(CLOCK_MONOTONIC, &ts);
++          split_wake_ns_.store(static_cast<uint64_t>(ts.tv_sec) * 1000000000ull +
++                                   static_cast<uint64_t>(ts.tv_nsec),
++                               std::memory_order_relaxed);
++        }
+         const bool ok = UringExecutePhase(*demand_tasks, device_ok);
+         {
+           std::lock_guard lock(mutex_);
+@@ -1510,6 +1560,11 @@ private:
+   uint64_t last_wait_ns_ = 0;
+   uint64_t wake_ = 0;
+   bool stopping_ = false;
++  std::atomic<bool> split_armed_{false};
++  std::atomic<uint64_t> split_ready_ns_{0};
++  std::atomic<uint64_t> split_notify_ns_{0};
++  std::atomic<uint64_t> split_wake_ns_{0};
++  std::atomic<uint64_t> split_enter_ns_{0};
+   std::atomic<uint64_t> direct_reads_{0}, buffered_reads_{0};
+ #if defined(__linux__)
+   UringDirect uring_;
+@@ -3246,6 +3301,36 @@ void trace_snapshot(Store::Impl* store) {
+     }
+ }
+ 
++uint64_t split_now_ns() {
++  timespec ts{};
++  clock_gettime(CLOCK_MONOTONIC, &ts);
++  return static_cast<uint64_t>(ts.tv_sec) * 1000000000ull +
++         static_cast<uint64_t>(ts.tv_nsec);
++}
++
++bool prepare_split_on() {
++  static const int on = [] {
++    const char* path = std::getenv("DS41_PREPARE_SPLIT");
++    return (path && *path) ? 1 : 0;
++  }();
++  return on != 0;
++}
++
++std::FILE* prepare_split_file() {
++  static std::FILE* file = nullptr;
++  static bool tried = false;
++  if (!tried) {
++    tried = true;
++    if (const char* path = std::getenv("DS41_PREPARE_SPLIT"); path && *path)
++      file = std::fopen(path, "a");
++  }
++  return file;
++}
++
++double split_ms(uint64_t begin, uint64_t end) {
++  return end > begin ? static_cast<double>(end - begin) / 1e6 : 0.0;
++}
++
+ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+              uint32_t n_tokens, const void** tables,
+              bool (*overlap)(void*, const Overlap*), void* overlap_context,
+@@ -3261,6 +3346,15 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+       width < top_k)
+     return false;
+   const auto start = std::chrono::steady_clock::now();
++  const bool split = prepare_split_on() && n_tokens >= 512;
++  uint64_t t_enter = 0, t_d2h = 0, t_counts = 0, t_residency = 0, t_misses = 0;
++  uint64_t t_resolve = 0, t_demand = 0, t_stage = 0, t_tables = 0, t_h2d = 0;
++  uint64_t t_tasks = 0;
++  uint64_t t_ready = 0, t_phase = 0;
++  if (split) {
++    store->readers->split_reset();
++    t_enter = split_now_ns();
++  }
+   std::FILE* const trace = store->trace;
+   const uint64_t trace_start = trace ? trace_now() : 0;
+   if (trace && !store->trace_started) {
+@@ -3349,6 +3443,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+       std::chrono::duration_cast<std::chrono::nanoseconds>(
+           std::chrono::steady_clock::now() - start)
+           .count();
++  if (split)
++    t_d2h = split_now_ns();
+   const uint64_t trace_routes = trace ? trace_now() : 0;
+   /* Ranks past top_k only restart their experts' ages, in passes of at most
+    * recent_rows tokens; the routes become the first top_k of each row. */
+@@ -3386,6 +3482,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     if (i >= (n_tokens - std::min(n_tokens, policy.recent_rows)) * top_k)
+       ++recent[id];
+   }
++  if (split)
++    t_counts = split_now_ns();
+   ++store->tick;
+   if (store->auto_hist_enabled && n_tokens <= policy.recent_rows) {
+     uint64_t* lc = store->live_counts.data() +
+@@ -3440,11 +3538,15 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     entry.used_at = now;
+     entry.last = store->tick;
+   }
++  if (split)
++    t_residency = split_now_ns();
+   /* Resolve the background job before planning the phase: the table and the
+    * demand reads both need its compact row assignment. */
+   uint32_t misses = 0;
+   for (uint32_t e = 0; e < n_expert; ++e)
+     misses += missing[e] ? 1u : 0u;
++  if (split)
++    t_misses = split_now_ns();
+   /* From here predictions may target only the next window, whose half no
+    * running kernel reads: this call's kernels read only the half of its own
+    * window, and the earlier calls' kernels ran before these routes existed.
+@@ -3475,6 +3577,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+         window, next_window, n_tokens >= policy.sweep_tokens, &dropped);
+   store->stats.bytes_read += dropped;
+   store->stats.prefetch_dropped_bytes += dropped;
++  if (split)
++    t_resolve = split_now_ns();
+   /* The slots lent to the previous call are free of readers now: every
+    * kernel of that call ran before this call's routes existed. */
+   for (uint32_t slot_id : store->borrowed)
+@@ -3499,6 +3603,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     demand[e] = missing[e] && !(adopted && adopted->task_count[e]);
+     demands += demand[e] ? 1u : 0u;
+   }
++  if (split)
++    t_demand = split_now_ns();
+   std::vector<uint32_t> claimed;  // slots this call's reads fill
+   const auto take = [&](uint32_t e, bool evict) {
+     const uint32_t slot_id = store->acquire(layer, evict, hits);
+@@ -3559,6 +3665,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     }
+     direct[e] = store->emergency_rows[emergency_used++];
+   }
++  if (split)
++    t_stage = split_now_ns();
+   /* Map every expert of the layer to its weights: the cache slot when
+    * resident, the adopted job's compact stage row when it stages one, else
+    * the demand stage row or slot the phase's reads fill. The kernels index
+@@ -3592,6 +3700,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+       staged += src[p].bytes;
+     }
+   }
++  if (split)
++    t_tables = split_now_ns();
+   for (uint32_t p = 0; p < n_pieces; ++p)
+     if (changed[p] &&
+         hipMemcpyAsync(device_table[p], mirror[p],
+@@ -3631,6 +3741,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+         return abandon();
+     }
+   }
++  if (split)
++    t_h2d = split_now_ns();
+   if (phase) {
+     // Demand reads of the misses no adopted job row covers; the job's
+     // un-run tasks for the experts this batch routes join them.
+@@ -3652,6 +3764,11 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+           tasks.push_back(adopted->tasks[i]);
+       }
+     }
++    if (split) {
++      t_tasks = split_now_ns();
++      t_ready = t_tasks;
++      store->readers->split_arm(t_ready);
++    }
+     if (!store->readers->RunPhase(next_window, tasks, overlap, overlap_context,
+                                   info)) {
+       gufo::server::Logger::LogFormatted(
+@@ -3659,6 +3776,10 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+           "failed to stage experts or run overlapped work");
+       return abandon();
+     }
++    if (split) {
++      t_phase = split_now_ns();
++      store->readers->split_disarm();
++    }
+     store->stats.read_wait_ns += store->readers->last_wait_ns();
+     const bool narrow =
+         n_tokens > policy.recent_rows && n_tokens <= policy.narrow_rows;
+@@ -3745,6 +3866,41 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+       }
+     }
+   }
++  if (split) {
++    if (std::FILE* lf = prepare_split_file()) {
++      const uint64_t ready = store->readers->split_ready_ns();
++      const uint64_t notify = store->readers->split_notify_ns();
++      const uint64_t wake = store->readers->split_wake_ns();
++      const uint64_t enter = store->readers->split_enter_ns();
++      const uint64_t plan_end = t_ready ? t_ready : t_h2d;
++      std::fprintf(
++          lf,
++          "layer=%u tokens=%u misses=%u demands=%u phase=%d "
++          "d2h_ms=%.3f counts_ms=%.3f residency_ms=%.3f misses_ms=%.3f "
++          "resolve_ms=%.3f demand_ms=%.3f stage_ms=%.3f tables_ms=%.3f "
++          "h2d_ms=%.3f tasks_ms=%.3f plan_ms=%.3f ready_to_notify_ms=%.3f "
++          "notify_to_wake_ms=%.3f wake_to_enter_ms=%.3f "
++          "ready_to_enter_ms=%.3f bubble_host_ms=%.3f "
++          "read_wait_ms=%.3f t_ready_ns=%llu t_notify_ns=%llu "
++          "t_wake_ns=%llu t_enter_ns=%llu\n",
++          layer, n_tokens, misses, demands, phase ? 1 : 0,
++          split_ms(t_enter, t_d2h), split_ms(t_d2h, t_counts),
++          split_ms(t_counts, t_residency), split_ms(t_residency, t_misses),
++          split_ms(t_misses, t_resolve), split_ms(t_resolve, t_demand),
++          split_ms(t_demand, t_stage), split_ms(t_stage, t_tables),
++          split_ms(t_tables, t_h2d),
++          split_ms(t_h2d, t_tasks), split_ms(t_d2h, plan_end),
++          split_ms(ready, notify), split_ms(notify, wake),
++          split_ms(wake, enter), split_ms(ready, enter),
++          split_ms(t_enter, t_phase ? t_phase : split_now_ns()),
++          (phase ? store->readers->last_wait_ns() : 0) / 1e6,
++          static_cast<unsigned long long>(ready),
++          static_cast<unsigned long long>(notify),
++          static_cast<unsigned long long>(wake),
++          static_cast<unsigned long long>(enter));
++      std::fflush(lf);
++    }
++  }
+   if (layer == store->n_layer - 1 &&
+       store->stats.tokens >= store->logged_tokens + 64) {
+     const Stats s = store->stats;

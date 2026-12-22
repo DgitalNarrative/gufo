@@ -1,0 +1,154 @@
+{
+  "units": {
+    "step53_reclaim_unit_test": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [
+        "PASS: disabled (unset) at n_tokens=131 evicts native (-20 < -16)",
+        "PASS: soft at n_tokens=8192 (wide prefill) does NOT activate reclaim",
+        "PASS: hard at n_tokens=8192 (wide prefill) does NOT activate reclaim",
+        "PASS: soft at n_tokens=257 (>256) does NOT activate reclaim",
+        "PASS: hard at n_tokens=257 (>256) does NOT activate reclaim",
+        "PASS: soft at n_tokens=17 activates byte-weighted reclaim (-16*1.5=-24 < -20)",
+        "PASS: soft at n_tokens=131 activates byte-weighted reclaim (-16*1.5=-24 < -20)",
+        "PASS: soft at n_tokens=256 activates byte-weighted reclaim (-16*1.5=-24 < -20)",
+        "PASS: soft at n_tokens=131 PROTECTS hot foreign (-16*1.5=-24 > cold native -64)",
+        "PASS: hard at n_tokens=131 unconditionally evicts hot foreign ahead of cold native -64",
+        "PASS: decode n_tokens=16 (unset) preserves existing byte-weighted reclaim (-24 < -20)",
+        "PASS: decode n_tokens=16 (unset) preserves protection of hot foreign (-24 > -64)",
+        "PASS: VictimList invalidates on 8192->131 scope change (reclaims L1:e3, keeps L0:e2)"
+      ],
+      "tail": [
+        "2026-12-22 01:09:29 [INFO] [step53_unit] expert seed (unit): cached 5 of 5 experts (5 ranked) from 0.00 GiB in 0.00 s (map=0.00s read=0.00s)",
+        "2026-12-22 01:09:29 [INFO] [step53_unit] expert cache interval: 45.7% route hits, 0.00 MiB read/token (0.0% prefetched), 0.01 ms host wait/token (0.01 routes, 0.00 reads), 0.00 GiB allocated, 110 tokens",
+        "2026-12-22 01:09:29 [INFO] [step53_unit] expert cache interval: 0.0% route hits, 0.00 MiB read/token (0.0% prefetched), 0.00 ms host wait/token (0.00 routes, 0.00 reads), 0.00 GiB allocated, 8192 tokens"
+      ]
+    },
+    "expert_stream_default": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "2026-12-22 01:09:31 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:31 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:31 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap10": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "2026-12-22 01:09:34 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:34 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:34 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap10_soft": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "2026-12-22 01:09:37 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:37 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:37 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap10_hard": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "2026-12-22 01:09:40 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:40 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:40 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_A50_soft": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "2026-12-22 01:09:42 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:42 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-22 01:09:42 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "ds41_attention_test": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": [
+        "attention oob index n=2048 qrope=1 rc=0 synced=1 rows=16",
+        "fp4 row format mismatches 0",
+        "PASS"
+      ]
+    },
+    "sched_policy_test": {
+      "rc": 0,
+      "expect_rc": 0,
+      "pass_lines": [],
+      "tail": []
+    }
+  },
+  "bit_exact": {
+    "E0_A20": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E1_A20_SH": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E2_A20_SS": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    }
+  },
+  "quality_needle": {
+    "bat_ok": true,
+    "notebooks_ok": true,
+    "mul18_ok": true,
+    "needles": {
+      "quality-8192": {
+        "ptok": 8238,
+        "prefill_tps": 453.4,
+        "decode_tps": 23.77,
+        "first_line": "KX-44821",
+        "id_ok": true,
+        "distractors_absent": true,
+        "tests_pass": 5,
+        "error": "",
+        "cjk": false,
+        "pass": true
+      },
+      "quality-32768": {
+        "ptok": 32790,
+        "prefill_tps": 942.9,
+        "decode_tps": 27.44,
+        "first_line": "KX-44821",
+        "id_ok": true,
+        "distractors_absent": true,
+        "tests_pass": 5,
+        "error": "",
+        "cjk": false,
+        "pass": true
+      }
+    }
+  }
+}

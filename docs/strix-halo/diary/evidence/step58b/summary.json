@@ -1,0 +1,317 @@
+{
+  "protocol_equal": "live :8001 Step 48 84a4f4ab; CODE_T0; T=0; seed 7; 220 tok; reasoning_effort=none; chat_template_kwargs.thinking=false; non-stream",
+  "protocol_step58_shape": "same live server; chat_template_kwargs.thinking=false only; stream",
+  "equal_warm_tps": [
+    39.0,
+    43.0,
+    41.8,
+    41.5,
+    43.0
+  ],
+  "equal_warm_accept": [
+    85.5,
+    87.3,
+    81.1,
+    79.3,
+    85.6
+  ],
+  "equal_warm_rounds": [
+    51,
+    52,
+    54,
+    53,
+    52
+  ],
+  "thinking_on_after_switch": {
+    "tps": [
+      22.2,
+      24.9,
+      37.0,
+      37.1
+    ],
+    "accept": [
+      69.3,
+      65.8,
+      82.7,
+      76.7
+    ],
+    "rounds": [
+      81,
+      90,
+      57,
+      61
+    ],
+    "content_len": 0,
+    "reasoning_only": true
+  },
+  "log_rows": [
+    {
+      "name": "a1",
+      "request": "r18",
+      "ptok": 31,
+      "tps": 26.9,
+      "accept": 80.6,
+      "accepted": 162,
+      "proposed": 201,
+      "rounds": 54,
+      "reuse": "live"
+    },
+    {
+      "name": "a2",
+      "request": "r19",
+      "ptok": 31,
+      "tps": 39.0,
+      "accept": 85.5,
+      "accepted": 165,
+      "proposed": 193,
+      "rounds": 51,
+      "reuse": "ram"
+    },
+    {
+      "name": "a3",
+      "request": "r20",
+      "ptok": 31,
+      "tps": 43.0,
+      "accept": 87.3,
+      "accepted": 165,
+      "proposed": 189,
+      "rounds": 52,
+      "reuse": "ram"
+    },
+    {
+      "name": "a4",
+      "request": "r21",
+      "ptok": 31,
+      "tps": 41.8,
+      "accept": 81.1,
+      "accepted": 163,
+      "proposed": 201,
+      "rounds": 54,
+      "reuse": "ram"
+    },
+    {
+      "name": "a5",
+      "request": "r22",
+      "ptok": 31,
+      "tps": 41.5,
+      "accept": 79.3,
+      "accepted": 165,
+      "proposed": 208,
+      "rounds": 53,
+      "reuse": "ram"
+    },
+    {
+      "name": "b1",
+      "request": "r23",
+      "ptok": 57,
+      "tps": 22.2,
+      "accept": 69.3,
+      "accepted": 131,
+      "proposed": 189,
+      "rounds": 81,
+      "reuse": "ram"
+    },
+    {
+      "name": "b2",
+      "request": "r24",
+      "ptok": 57,
+      "tps": 24.9,
+      "accept": 65.8,
+      "accepted": 125,
+      "proposed": 190,
+      "rounds": 90,
+      "reuse": "ram"
+    },
+    {
+      "name": "b3",
+      "request": "r25",
+      "ptok": 57,
+      "tps": 37.0,
+      "accept": 82.7,
+      "accepted": 162,
+      "proposed": 196,
+      "rounds": 57,
+      "reuse": "ram"
+    },
+    {
+      "name": "b4",
+      "request": "r26",
+      "ptok": 57,
+      "tps": 37.1,
+      "accept": 76.7,
+      "accepted": 158,
+      "proposed": 206,
+      "rounds": 61,
+      "reuse": "ram"
+    },
+    {
+      "name": "a6",
+      "request": "r28",
+      "ptok": 31,
+      "tps": 43.0,
+      "accept": 85.6,
+      "accepted": 166,
+      "proposed": 194,
+      "rounds": 52,
+      "reuse": "ram"
+    }
+  ],
+  "client_rows": [
+    {
+      "wall_s": 8.191,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 26.882989347279548,
+      "ttft_ms": 0.869559,
+      "content_len": 839,
+      "reasoning_len": 0,
+      "content_sha256": "d5415f5478cbc83003333dca6c4cc46dd1719e396f5ea3559303081a09da4f77",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a1",
+      "protocol": "step32_live_nonstream"
+    },
+    {
+      "wall_s": 5.648,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 38.979049889128085,
+      "ttft_ms": 1.802948,
+      "content_len": 805,
+      "reasoning_len": 0,
+      "content_sha256": "31a7d9a860be61f308b09d0e9b568fb94615745f840d0443b2b2459dca4261e3",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a2",
+      "protocol": "step32_live_nonstream"
+    },
+    {
+      "wall_s": 5.115,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 43.04425967793806,
+      "ttft_ms": 1.690126,
+      "content_len": 805,
+      "reasoning_len": 0,
+      "content_sha256": "31a7d9a860be61f308b09d0e9b568fb94615745f840d0443b2b2459dca4261e3",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a3",
+      "protocol": "step32_live_nonstream"
+    },
+    {
+      "wall_s": 5.269,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 41.78148298112795,
+      "ttft_ms": 1.588033,
+      "content_len": 805,
+      "reasoning_len": 0,
+      "content_sha256": "31a7d9a860be61f308b09d0e9b568fb94615745f840d0443b2b2459dca4261e3",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a4",
+      "protocol": "step32_live_nonstream"
+    },
+    {
+      "wall_s": 5.324,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 41.456318656275734,
+      "ttft_ms": 14.976271,
+      "content_len": 832,
+      "reasoning_len": 0,
+      "content_sha256": "9caeab29ba90a0af1631360c696ca5d1be7aa6d43cb66bd5e38d224dbbc88f96",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a5",
+      "protocol": "step32_live_nonstream"
+    },
+    {
+      "wall_s": 9.902,
+      "prompt_tokens": 57,
+      "completion_tokens": 220,
+      "decode_tps": 22.227503351287154,
+      "ttft_ms": 2.06917,
+      "content_len": 0,
+      "reasoning_len": 871,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_head": "",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "b1",
+      "protocol": "step58_shape_stream"
+    },
+    {
+      "wall_s": 8.832,
+      "prompt_tokens": 57,
+      "completion_tokens": 220,
+      "decode_tps": 24.922032034502667,
+      "ttft_ms": 2.038292,
+      "content_len": 0,
+      "reasoning_len": 909,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_head": "",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "b2",
+      "protocol": "step58_shape_stream"
+    },
+    {
+      "wall_s": 5.951,
+      "prompt_tokens": 57,
+      "completion_tokens": 220,
+      "decode_tps": 36.99088938304061,
+      "ttft_ms": 1.654108,
+      "content_len": 0,
+      "reasoning_len": 818,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_head": "",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "b3",
+      "protocol": "step58_shape_stream"
+    },
+    {
+      "wall_s": 5.935,
+      "prompt_tokens": 57,
+      "completion_tokens": 220,
+      "decode_tps": 37.09431326706195,
+      "ttft_ms": 2.153399,
+      "content_len": 0,
+      "reasoning_len": 818,
+      "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_head": "",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "b4",
+      "protocol": "step58_shape_stream"
+    },
+    {
+      "wall_s": 5.12,
+      "prompt_tokens": 31,
+      "completion_tokens": 220,
+      "decode_tps": 42.997491925415986,
+      "ttft_ms": 1.392004,
+      "content_len": 808,
+      "reasoning_len": 0,
+      "content_sha256": "a98d5dec1dfd684940a66f2d22c4abf4edff58f18af38d565d95df542deb40be",
+      "content_head": "```cpp\n#include <atomic>\n#include <cstddef>\n#include <cstdint>\n#include <memory>\n#include <new>\n#include <type_traits>\n#",
+      "has_think_tag": false,
+      "finish_reason": "length",
+      "name": "a6_after_b",
+      "protocol": "step32_live_nonstream"
+    }
+  ],
+  "production": {
+    "http": 200,
+    "binary": "84a4f4ab",
+    "launcher": "c08fdc74",
+    "service": "active"
+  }
+}

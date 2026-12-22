@@ -1,0 +1,88 @@
+
+================ PART 1: PROMOTION GATE ABBA (PROD BINARY + LAUNCHER) ================
+
+==================== G1_prod_cap3 (P_cap3) ====================
+[G1_prod_cap3] ready in 35.0s | bin=prod-launcher(84a4f4ab) | nvme=37.9C | gtt=97.44G | mem=12.42G
+  [G1_prod_cap3] 64k: pref=1009.1 dec=19.02 | tel={'gpu_mean': 73.1, 'nvme_mean_mb_s': 2238.0, 'nvme_peak_mb_s': 3592.4, 'nvme_read_gib': 160.21, 'temp_max_c': 42.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.09}
+  [G1_prod_cap3] 100k: pref=1160.5 dec=20.27 | tel={'gpu_mean': 80.4, 'nvme_mean_mb_s': 1829.9, 'nvme_peak_mb_s': 3545.3, 'nvme_read_gib': 167.26, 'temp_max_c': 42.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.19}
+  [G1_prod_cap3] mix8k: stall=3301.7ms p99=1850.2ms p95=425.7ms dec=13.74 pref=260.2 tel={'gpu_mean': 56.9, 'nvme_mean_mb_s': 2622.4, 'nvme_peak_mb_s': 3625.8, 'nvme_read_gib': 133.84, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.95}
+  [G1_prod_cap3] mix16k: stall=2629.6ms p99=2115.3ms p95=399.7ms dec=13.9 pref=483.5 tel={'gpu_mean': 66.6, 'nvme_mean_mb_s': 2344.9, 'nvme_peak_mb_s': 3581.4, 'nvme_read_gib': 133.27, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.82}
+
+==================== G2_prod_cap10 (P_cap10) ====================
+[G2_prod_cap10] ready in 34.0s | bin=prod-launcher(84a4f4ab) | nvme=47.9C | gtt=97.43G | mem=12.73G
+  [G2_prod_cap10] 64k: pref=1009.3 dec=20.39 | tel={'gpu_mean': 73.4, 'nvme_mean_mb_s': 2287.1, 'nvme_peak_mb_s': 3610.5, 'nvme_read_gib': 161.81, 'temp_max_c': 48.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.36}
+  [G2_prod_cap10] 100k: pref=1204.4 dec=21.26 | tel={'gpu_mean': 82.5, 'nvme_mean_mb_s': 1790.8, 'nvme_peak_mb_s': 3676.2, 'nvme_read_gib': 158.21, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.39}
+  [G2_prod_cap10] mix8k: stall=2639.3ms p99=2133.5ms p95=483.5ms dec=13.95 pref=270.8 tel={'gpu_mean': 57.2, 'nvme_mean_mb_s': 2547.2, 'nvme_peak_mb_s': 3619.5, 'nvme_read_gib': 131.03, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.83}
+  [G2_prod_cap10] mix16k: stall=3035.5ms p99=2042.7ms p95=505.1ms dec=14.53 pref=514.5 tel={'gpu_mean': 68.5, 'nvme_mean_mb_s': 2294.3, 'nvme_peak_mb_s': 3707.8, 'nvme_read_gib': 124.19, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.89}
+
+==================== G3_prod_cap10 (P_cap10) ====================
+[G3_prod_cap10] ready in 35.0s | bin=prod-launcher(84a4f4ab) | nvme=46.9C | gtt=97.43G | mem=12.51G
+  [G3_prod_cap10] 64k: pref=1081.1 dec=18.19 | tel={'gpu_mean': 77.8, 'nvme_mean_mb_s': 2365.4, 'nvme_peak_mb_s': 3571.5, 'nvme_read_gib': 160.11, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.38}
+  [G3_prod_cap10] 100k: pref=1217.4 dec=21.09 | tel={'gpu_mean': 83.1, 'nvme_mean_mb_s': 1772.6, 'nvme_peak_mb_s': 3676.8, 'nvme_read_gib': 154.91, 'temp_max_c': 42.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.2}
+  [G3_prod_cap10] mix8k: stall=2765.4ms p99=2054.2ms p95=463.5ms dec=13.99 pref=271.3 tel={'gpu_mean': 57.6, 'nvme_mean_mb_s': 2539.8, 'nvme_peak_mb_s': 3661.6, 'nvme_read_gib': 129.38, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.01}
+  [G3_prod_cap10] mix16k: stall=2834.6ms p99=2072.4ms p95=482.5ms dec=14.66 pref=527.3 tel={'gpu_mean': 68.8, 'nvme_mean_mb_s': 2239.9, 'nvme_peak_mb_s': 3683.8, 'nvme_read_gib': 121.46, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.9}
+
+==================== G4_prod_cap3 (P_cap3) ====================
+[G4_prod_cap3] ready in 35.0s | bin=prod-launcher(84a4f4ab) | nvme=46.9C | gtt=97.43G | mem=12.77G
+  [G4_prod_cap3] 64k: pref=1058.0 dec=19.31 | tel={'gpu_mean': 76.2, 'nvme_mean_mb_s': 2320.7, 'nvme_peak_mb_s': 3554.5, 'nvme_read_gib': 159.14, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.26}
+  [G4_prod_cap3] 100k: pref=1190.0 dec=21.63 | tel={'gpu_mean': 82.3, 'nvme_mean_mb_s': 1835.7, 'nvme_peak_mb_s': 3611.7, 'nvme_read_gib': 163.72, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.3}
+  [G4_prod_cap3] mix8k: stall=3261.6ms p99=1760.4ms p95=396.7ms dec=13.97 pref=261.3 tel={'gpu_mean': 58.5, 'nvme_mean_mb_s': 2557.7, 'nvme_peak_mb_s': 3626.8, 'nvme_read_gib': 131.66, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.9}
+  [G4_prod_cap3] mix16k: stall=2537.3ms p99=2156.4ms p95=473.7ms dec=14.38 pref=491.9 tel={'gpu_mean': 66.5, 'nvme_mean_mb_s': 2381.6, 'nvme_peak_mb_s': 3667.8, 'nvme_read_gib': 128.84, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.82}
+
+================ PART 2: MIX16K STALL DIAGNOSTIC TRACE (cap=3 vs cap=10) ================
+
+==================== DIAG_cap3 (D_cap3) ====================
+[DIAG_cap3] ready in 35.0s | bin=gufo.step51-diag | nvme=46.9C | gtt=97.43G | mem=12.63G
+  [DIAG_cap3] 64k: pref=1011.3 dec=21.48 | tel={'gpu_mean': 73.9, 'nvme_mean_mb_s': 2255.3, 'nvme_peak_mb_s': 3619.0, 'nvme_read_gib': 159.11, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.28}
+  [DIAG_cap3] 100k: pref=1195.1 dec=19.78 | tel={'gpu_mean': 81.9, 'nvme_mean_mb_s': 1846.6, 'nvme_peak_mb_s': 3561.1, 'nvme_read_gib': 164.97, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.21}
+  [DIAG_cap3] mix8k: stall=3316.0ms p99=1742.9ms p95=451.1ms dec=13.54 pref=253.4 tel={'gpu_mean': 56.3, 'nvme_mean_mb_s': 2665.7, 'nvme_peak_mb_s': 3613.8, 'nvme_read_gib': 138.91, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.88}
+  [DIAG_cap3] mix16k: stall=2644.8ms p99=2316.0ms p95=406.2ms dec=13.47 pref=468.3 tel={'gpu_mean': 66.2, 'nvme_mean_mb_s': 2411.2, 'nvme_peak_mb_s': 3669.9, 'nvme_read_gib': 139.48, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.76}
+
+==================== DIAG_cap10 (D_cap10) ====================
+[DIAG_cap10] ready in 35.0s | bin=gufo.step51-diag | nvme=46.9C | gtt=97.43G | mem=12.69G
+  [DIAG_cap10] 64k: pref=991.1 dec=17.69 | tel={'gpu_mean': 73.1, 'nvme_mean_mb_s': 2182.0, 'nvme_peak_mb_s': 3577.7, 'nvme_read_gib': 159.07, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.24}
+  [DIAG_cap10] 100k: pref=1178.4 dec=19.66 | tel={'gpu_mean': 80.9, 'nvme_mean_mb_s': 1776.3, 'nvme_peak_mb_s': 3015.9, 'nvme_read_gib': 160.51, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.15}
+  [DIAG_cap10] mix8k: stall=3190.5ms p99=2004.3ms p95=484.7ms dec=13.57 pref=241.0 tel={'gpu_mean': 54.2, 'nvme_mean_mb_s': 2391.2, 'nvme_peak_mb_s': 3715.7, 'nvme_read_gib': 131.24, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.96}
+  [DIAG_cap10] mix16k: stall=3001.5ms p99=2150.3ms p95=456.4ms dec=14.34 pref=497.5 tel={'gpu_mean': 67.6, 'nvme_mean_mb_s': 2279.1, 'nvme_peak_mb_s': 3685.5, 'nvme_read_gib': 128.41, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.85}
+
+================ PART 3: SYMMETRIC YIELD 4,9,14,19,24,29,34 ================
+[E_sym8_cap10] ready in 34.2s | bin=gufo.step50-candidate | nvme=46.9C | gtt=97.43G | mem=12.63G
+[exact:E_sym8_cap10] {'bat': '478dc95208528a14', 'code': 'f43f87e9e27e6111', 'p2k': '5bca02c55bbfff80', 'mix_p4k': '6a6b202779662470', 'mix_d1': 'ecbfa67bd3826b15', 'mix_d2': '501f65cdda08d618', 'bat_ok': True}
+[bit_exact] SYMMETRIC 4,9,14,19,24,29,34 100% BIT-EXACT vs Step 50 reference!
+
+==================== S1_def_cap10 (def_cap10) ====================
+[S1_def_cap10] ready in 35.0s | bin=gufo.step50-candidate | nvme=50.9C | gtt=97.43G | mem=12.30G
+  [S1_def_cap10] 64k: pref=994.2 dec=18.17 | tel={'gpu_mean': 73.2, 'nvme_mean_mb_s': 2221.5, 'nvme_peak_mb_s': 3572.1, 'nvme_read_gib': 161.53, 'temp_max_c': 50.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 7.86}
+  [S1_def_cap10] 100k: pref=1183.3 dec=22.76 | tel={'gpu_mean': 81.7, 'nvme_mean_mb_s': 1859.5, 'nvme_peak_mb_s': 3634.9, 'nvme_read_gib': 166.0, 'temp_max_c': 44.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.01}
+  [S1_def_cap10] mix8k: stall=2798.5ms p99=2017.9ms p95=503.0ms dec=13.48 pref=263.6 tel={'gpu_mean': 56.7, 'nvme_mean_mb_s': 2599.9, 'nvme_peak_mb_s': 3638.5, 'nvme_read_gib': 135.38, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.77}
+  [S1_def_cap10] mix16k: stall=2933.3ms p99=2119.8ms p95=493.3ms dec=14.08 pref=502.0 tel={'gpu_mean': 67.4, 'nvme_mean_mb_s': 2369.9, 'nvme_peak_mb_s': 3665.1, 'nvme_read_gib': 130.92, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.73}
+
+==================== S1_sym8_cap10 (sym8_cap10) ====================
+[S1_sym8_cap10] ready in 35.0s | bin=gufo.step50-candidate | nvme=46.9C | gtt=97.43G | mem=12.54G
+  [S1_sym8_cap10] 64k: pref=1044.0 dec=20.03 | tel={'gpu_mean': 75.5, 'nvme_mean_mb_s': 2336.7, 'nvme_peak_mb_s': 3581.7, 'nvme_read_gib': 160.68, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.23}
+  [S1_sym8_cap10] 100k: pref=1205.1 dec=22.5 | tel={'gpu_mean': 83.0, 'nvme_mean_mb_s': 1820.7, 'nvme_peak_mb_s': 3646.7, 'nvme_read_gib': 159.17, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.5}
+  [S1_sym8_cap10] mix8k: stall=2685.3ms p99=1757.0ms p95=839.6ms dec=13.36 pref=232.0 tel={'gpu_mean': 55.9, 'nvme_mean_mb_s': 2632.6, 'nvme_peak_mb_s': 3712.9, 'nvme_read_gib': 140.09, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.06}
+  [S1_sym8_cap10] mix16k: stall=2022.6ms p99=1360.4ms p95=863.6ms dec=13.91 pref=442.7 tel={'gpu_mean': 67.0, 'nvme_mean_mb_s': 2314.1, 'nvme_peak_mb_s': 3609.2, 'nvme_read_gib': 132.02, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.05}
+
+==================== S1_sym8_cap3 (sym8_cap3) ====================
+[S1_sym8_cap3] ready in 35.0s | bin=gufo.step50-candidate | nvme=46.9C | gtt=97.43G | mem=12.86G
+  [S1_sym8_cap3] 64k: pref=1052.4 dec=19.06 | tel={'gpu_mean': 75.8, 'nvme_mean_mb_s': 2352.7, 'nvme_peak_mb_s': 3563.2, 'nvme_read_gib': 161.61, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.41}
+  [S1_sym8_cap3] 100k: pref=1172.1 dec=20.5 | tel={'gpu_mean': 81.1, 'nvme_mean_mb_s': 1837.8, 'nvme_peak_mb_s': 3487.8, 'nvme_read_gib': 166.41, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.21}
+  [S1_sym8_cap3] mix8k: stall=3346.9ms p99=1296.4ms p95=975.8ms dec=12.83 pref=227.4 tel={'gpu_mean': 56.2, 'nvme_mean_mb_s': 2663.9, 'nvme_peak_mb_s': 3602.1, 'nvme_read_gib': 143.57, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.96}
+  [S1_sym8_cap3] mix16k: stall=1795.3ms p99=1439.3ms p95=974.5ms dec=13.65 pref=424.9 tel={'gpu_mean': 66.2, 'nvme_mean_mb_s': 2377.6, 'nvme_peak_mb_s': 3658.1, 'nvme_read_gib': 139.82, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.87}
+
+==================== S2_sym8_cap10 (sym8_cap10) ====================
+[S2_sym8_cap10] ready in 35.0s | bin=gufo.step50-candidate | nvme=39.9C | gtt=97.43G | mem=12.92G
+  [S2_sym8_cap10] 64k: pref=999.1 dec=19.83 | tel={'gpu_mean': 72.9, 'nvme_mean_mb_s': 2221.0, 'nvme_peak_mb_s': 3569.4, 'nvme_read_gib': 159.23, 'temp_max_c': 43.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.56}
+  [S2_sym8_cap10] 100k: pref=1193.6 dec=25.2 | tel={'gpu_mean': 82.1, 'nvme_mean_mb_s': 1809.6, 'nvme_peak_mb_s': 3596.5, 'nvme_read_gib': 158.37, 'temp_max_c': 42.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.51}
+  [S2_sym8_cap10] mix8k: stall=2653.1ms p99=1614.5ms p95=786.2ms dec=13.46 pref=238.4 tel={'gpu_mean': 56.3, 'nvme_mean_mb_s': 2586.4, 'nvme_peak_mb_s': 3753.4, 'nvme_read_gib': 135.28, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.1}
+  [S2_sym8_cap10] mix16k: stall=2071.1ms p99=1464.5ms p95=835.5ms dec=13.82 pref=441.0 tel={'gpu_mean': 66.5, 'nvme_mean_mb_s': 2333.8, 'nvme_peak_mb_s': 3618.8, 'nvme_read_gib': 133.66, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.06}
+
+==================== S2_def_cap10 (def_cap10) ====================
+[S2_def_cap10] ready in 35.0s | bin=gufo.step50-candidate | nvme=46.9C | gtt=97.43G | mem=12.96G
+  [S2_def_cap10] 64k: pref=1025.0 dec=18.45 | tel={'gpu_mean': 74.7, 'nvme_mean_mb_s': 2277.8, 'nvme_peak_mb_s': 3594.3, 'nvme_read_gib': 160.98, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.58}
+  [S2_def_cap10] 100k: pref=1203.5 dec=21.67 | tel={'gpu_mean': 83.0, 'nvme_mean_mb_s': 1774.5, 'nvme_peak_mb_s': 3637.6, 'nvme_read_gib': 156.55, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.46}
+  [S2_def_cap10] mix8k: stall=2576.4ms p99=2256.7ms p95=501.7ms dec=13.94 pref=264.7 tel={'gpu_mean': 56.9, 'nvme_mean_mb_s': 2560.7, 'nvme_peak_mb_s': 3742.4, 'nvme_read_gib': 131.25, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.99}
+  [S2_def_cap10] mix16k: stall=3120.8ms p99=2111.7ms p95=449.9ms dec=14.07 pref=497.2 tel={'gpu_mean': 68.1, 'nvme_mean_mb_s': 2291.4, 'nvme_peak_mb_s': 3677.4, 'nvme_read_gib': 128.35, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.84}
+
+=== STEP 51 FULL SUITE COMPLETE ===

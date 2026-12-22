@@ -1,0 +1,124 @@
+2026-12-22 10:18:00 [INFO] [gpu] event=queue_budget kind=llm observed=0 budget=8 expected_max=3 cap=2
+2026-12-22 10:18:00 [INFO] [loader] event=load_started kind=text artifact=<model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf rss_mib=175 host_available_mib=115261
+2026-12-22 10:18:00 [INFO] [ds41] DeepSeek V4.1 Flash: 6 backbone shard(s), 185.25 GiB device-eligible weights; Engram <model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00007-of-00007.gguf (125.89 GiB, 176 B rows, read from disk)
+2026-12-22 10:18:00 [INFO] [ds41] backend initialized on AMD Radeon 8060S Graphics (gfx1151)
+2026-12-22 10:18:00 [INFO] [ds41] native MMQ enabled
+2026-12-22 10:18:00 [INFO] [ds41] streaming routed experts: 7.09 GiB dense weights, 111.88 GiB available unified memory
+2026-12-22 10:18:00 [INFO] [ds41] loading model tensors into device cache
+2026-12-22 10:18:03 [INFO] [ds41] ROCm startup model cache prepared 6.95 GiB of tensor spans in 2.900s
+2026-12-22 10:18:07 [INFO] [ds41] DSpark drafter <model-root>/DeepSeek-V4.1-Flash-1214/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf: 4.72 GiB resident
+2026-12-22 10:18:07 [INFO] [ds41] expert_stream: io_uring O_DIRECT + IORING_REGISTER_BUFFERS (32 x 1028 KiB, prefetch=uring) active
+2026-12-22 10:18:07 [INFO] [loader] event=vision_prepared resident_bytes=970985472 identity_ms=555.350250 upload_ms=114.368132 device_heap_free_bytes=111169691648 rss_mib=2060 host_available_mib=100243
+2026-12-22 10:18:07 [INFO] [cache] deepseek41 prompt-cache share per session: 357913942 bytes (165643834 for a 131072-token checkpoint, one in all with the disk cache, at least 1 GiB in all)
+2026-12-22 10:18:07 [INFO] [loader] event=load_phase phase=sessions rss_mib=2068 host_available_mib=100236
+2026-12-22 10:18:07 [INFO] [cache] schema=component-cache-v1 event=transfer_resources native_streams=19 event_leases=19 allocation=eager restore_engine=sdma
+2026-12-22 10:18:07 [INFO] [cache] schema=component-cache-v1 event=row_storage mode=backing
+2026-12-22 10:18:07 [INFO] [cache] schema=component-cache-v1 event=device_identity device_arch=gfx1151
+ds41: batch scratch 2048 rows, 8192 for long prompts (4040 MiB while they run)
+2026-12-22 10:18:08 [INFO] [cache] schema=component-cache-v1 event=ram_admission requested_bytes=1073741826 host_ceiling_bytes=91782103040 host_available_bytes=102519521280 cma_free_bytes=0 outstanding_state_bytes=0 host_reserve_bytes=10737418240 host_term_bytes=91782103040 owned_manifest_bytes=0 slot_pinned_bytes=0 staging_capacity_bytes=8388608 ledger_ram_bytes=28881 borrowable_bytes=0 proposed_grant_bytes=1073741826 additional_bytes=1082130434
+2026-12-22 10:18:08 [INFO] [cache] schema=component-cache-v1 event=backing_prepared committed_bytes=947716096 long_term_pinned_bytes=947716096 capacity_bytes=947716096 backing=host_pages prepare_ms=142
+2026-12-22 10:18:08 [INFO] [cache] schema=component-cache-v1 event=expert_cache_grant cached_bytes=0 available_bytes=101603246080 headroom_bytes=2147483648 prompt_cache_budget_bytes=1073741826 prompt_cache_committed_bytes=947716096 prompt_cache_pending_bytes=0 grant_bytes=99455762432
+2026-12-22 10:18:35 [INFO] [ds41] expert seed (<model-root>/DeepSeek-V4.1-Flash-1214/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf.expert-histogram): cached 6929 of 6952 experts (6952 ranked) from 79.70 GiB in 27.12 s (map=3.09s read=24.02s)
+2026-12-22 10:18:35 [INFO] [cache] schema=component-cache-v1 event=configured sessions=3 snapshot_entries=128 capacity_bytes=1073741826 staging_capacity_bytes=8388608 automatic_bytes=1073741826 max_bytes=91773714432 disk_capacity_bytes=8589934592 disk_metadata_allowance_bytes=33554432 slot_pinned_bytes=0 owned_manifest_bytes=0 ram_cache=on disk_backing_bytes=0 borrowable_bytes=0 own_grant_bytes=1073741826
+2026-12-22 10:18:35 [INFO] [loader] event=structured_output_prepared vocabulary_tokens=129280 prepare_ms=28.7 rss_delta_kib=5508 rss_mib=3076 host_available_mib=13285
+2026-12-22 10:18:35 [INFO] [sampling] event=defaults thinking=on temperature=1 top_k=0 top_p=1 min_p=0 min_keep=0 seed=-1 repeat_penalty=1 repeat_last_n=64 frequency_penalty=0 presence_penalty=0
+2026-12-22 10:18:35 [INFO] [loader] event=load_completed kind=text elapsed_ms=35191 monotonic_us=293194236029 model=DeepSeek-V4.1-Flash-1214 sessions=3 context_tokens=131072 speculative=dspark draft_limit=7 disk_cache=enabled rss_mib=3064 host_available_mib=13285 gpu_device_used_mib=100870 gpu_device_total_mib=120446
+2026-12-22 10:18:35 [INFO] [server] event=listening monotonic_us=293194236231 address=http://127.0.0.1:8011 max_connections=16 max_body_bytes=134217728
+2026-12-22 10:18:36 [INFO] [http] request=r2 event=received method=POST path=/tokenize body_bytes=252387
+2026-12-22 10:18:36 [INFO] [http] request=r2 event=completed method=POST path=/tokenize status=200 duration_ms=14.5 outcome=completed rss_mib=3087 host_available_mib=13260
+2026-12-22 10:18:36 [INFO] [http] request=r3 event=received method=POST path=/tokenize body_bytes=126217
+2026-12-22 10:18:36 [INFO] [http] request=r3 event=completed method=POST path=/tokenize status=200 duration_ms=6.7 outcome=completed rss_mib=3077 host_available_mib=13256
+2026-12-22 10:18:36 [INFO] [http] request=r4 event=received method=POST path=/tokenize body_bytes=189303
+2026-12-22 10:18:36 [INFO] [http] request=r4 event=completed method=POST path=/tokenize status=200 duration_ms=8.9 outcome=completed rss_mib=3085 host_available_mib=13240
+2026-12-22 10:18:36 [INFO] [http] request=r5 event=received method=POST path=/tokenize body_bytes=157699
+2026-12-22 10:18:36 [INFO] [http] request=r5 event=completed method=POST path=/tokenize status=200 duration_ms=6.1 outcome=completed rss_mib=3085 host_available_mib=13239
+2026-12-22 10:18:36 [INFO] [http] request=r6 event=received method=POST path=/tokenize body_bytes=173445
+2026-12-22 10:18:36 [INFO] [http] request=r6 event=completed method=POST path=/tokenize status=200 duration_ms=6.3 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r7 event=received method=POST path=/tokenize body_bytes=181313
+2026-12-22 10:18:36 [INFO] [http] request=r7 event=completed method=POST path=/tokenize status=200 duration_ms=6.6 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r8 event=received method=POST path=/tokenize body_bytes=185248
+2026-12-22 10:18:36 [INFO] [http] request=r8 event=completed method=POST path=/tokenize status=200 duration_ms=6.9 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r9 event=received method=POST path=/tokenize body_bytes=183285
+2026-12-22 10:18:36 [INFO] [http] request=r9 event=completed method=POST path=/tokenize status=200 duration_ms=7.0 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r10 event=received method=POST path=/tokenize body_bytes=182241
+2026-12-22 10:18:36 [INFO] [http] request=r10 event=completed method=POST path=/tokenize status=200 duration_ms=7.1 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r11 event=received method=POST path=/tokenize body_bytes=182705
+2026-12-22 10:18:36 [INFO] [http] request=r11 event=completed method=POST path=/tokenize status=200 duration_ms=7.1 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r12 event=received method=POST path=/tokenize body_bytes=182473
+2026-12-22 10:18:36 [INFO] [http] request=r12 event=completed method=POST path=/tokenize status=200 duration_ms=8.2 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r13 event=received method=POST path=/tokenize body_bytes=182357
+2026-12-22 10:18:36 [INFO] [http] request=r13 event=completed method=POST path=/tokenize status=200 duration_ms=7.0 outcome=completed rss_mib=3085 host_available_mib=13238
+2026-12-22 10:18:36 [INFO] [http] request=r14 event=received method=POST path=/tokenize body_bytes=388721
+2026-12-22 10:18:36 [INFO] [http] request=r14 event=completed method=POST path=/tokenize status=200 duration_ms=19.0 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r15 event=received method=POST path=/tokenize body_bytes=194336
+2026-12-22 10:18:36 [INFO] [http] request=r15 event=completed method=POST path=/tokenize status=200 duration_ms=8.2 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r16 event=received method=POST path=/tokenize body_bytes=291470
+2026-12-22 10:18:36 [INFO] [http] request=r16 event=completed method=POST path=/tokenize status=200 duration_ms=10.2 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r17 event=received method=POST path=/tokenize body_bytes=242899
+2026-12-22 10:18:36 [INFO] [http] request=r17 event=completed method=POST path=/tokenize status=200 duration_ms=9.8 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r18 event=received method=POST path=/tokenize body_bytes=267184
+2026-12-22 10:18:36 [INFO] [http] request=r18 event=completed method=POST path=/tokenize status=200 duration_ms=9.7 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r19 event=received method=POST path=/tokenize body_bytes=279331
+2026-12-22 10:18:36 [INFO] [http] request=r19 event=completed method=POST path=/tokenize status=200 duration_ms=10.4 outcome=completed rss_mib=3092 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r20 event=received method=POST path=/tokenize body_bytes=285396
+2026-12-22 10:18:36 [INFO] [http] request=r20 event=completed method=POST path=/tokenize status=200 duration_ms=10.8 outcome=completed rss_mib=3093 host_available_mib=13223
+2026-12-22 10:18:36 [INFO] [http] request=r21 event=received method=POST path=/tokenize body_bytes=282364
+2026-12-22 10:18:36 [INFO] [http] request=r21 event=completed method=POST path=/tokenize status=200 duration_ms=10.7 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r22 event=received method=POST path=/tokenize body_bytes=280843
+2026-12-22 10:18:36 [INFO] [http] request=r22 event=completed method=POST path=/tokenize status=200 duration_ms=10.2 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r23 event=received method=POST path=/tokenize body_bytes=280027
+2026-12-22 10:18:36 [INFO] [http] request=r23 event=completed method=POST path=/tokenize status=200 duration_ms=12.0 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r24 event=received method=POST path=/tokenize body_bytes=279679
+2026-12-22 10:18:36 [INFO] [http] request=r24 event=completed method=POST path=/tokenize status=200 duration_ms=11.2 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r25 event=received method=POST path=/tokenize body_bytes=279447
+2026-12-22 10:18:36 [INFO] [http] request=r25 event=completed method=POST path=/tokenize status=200 duration_ms=10.4 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r26 event=received method=POST path=/tokenize body_bytes=32470
+2026-12-22 10:18:36 [INFO] [http] request=r26 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r27 event=received method=POST path=/tokenize body_bytes=16705
+2026-12-22 10:18:36 [INFO] [http] request=r27 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r28 event=received method=POST path=/tokenize body_bytes=24524
+2026-12-22 10:18:36 [INFO] [http] request=r28 event=completed method=POST path=/tokenize status=200 duration_ms=1.0 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r29 event=received method=POST path=/tokenize body_bytes=20556
+2026-12-22 10:18:36 [INFO] [http] request=r29 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r30 event=received method=POST path=/tokenize body_bytes=22545
+2026-12-22 10:18:36 [INFO] [http] request=r30 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r31 event=received method=POST path=/tokenize body_bytes=23480
+2026-12-22 10:18:36 [INFO] [http] request=r31 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r32 event=received method=POST path=/tokenize body_bytes=23013
+2026-12-22 10:18:36 [INFO] [http] request=r32 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r33 event=received method=POST path=/tokenize body_bytes=22779
+2026-12-22 10:18:36 [INFO] [http] request=r33 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r34 event=received method=POST path=/tokenize body_bytes=22662
+2026-12-22 10:18:36 [INFO] [http] request=r34 event=completed method=POST path=/tokenize status=200 duration_ms=0.9 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r35 event=received method=POST path=/tokenize body_bytes=22662
+2026-12-22 10:18:36 [INFO] [http] request=r35 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r36 event=received method=POST path=/tokenize body_bytes=22662
+2026-12-22 10:18:36 [INFO] [http] request=r36 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r37 event=received method=POST path=/tokenize body_bytes=22662
+2026-12-22 10:18:36 [INFO] [http] request=r37 event=completed method=POST path=/tokenize status=200 duration_ms=0.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r38 event=received method=POST path=/tokenize body_bytes=64894
+2026-12-22 10:18:36 [INFO] [http] request=r38 event=completed method=POST path=/tokenize status=200 duration_ms=2.5 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r39 event=received method=POST path=/tokenize body_bytes=32986
+2026-12-22 10:18:36 [INFO] [http] request=r39 event=completed method=POST path=/tokenize status=200 duration_ms=1.2 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r40 event=received method=POST path=/tokenize body_bytes=48876
+2026-12-22 10:18:36 [INFO] [http] request=r40 event=completed method=POST path=/tokenize status=200 duration_ms=1.8 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r41 event=received method=POST path=/tokenize body_bytes=40872
+2026-12-22 10:18:36 [INFO] [http] request=r41 event=completed method=POST path=/tokenize status=200 duration_ms=1.4 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r42 event=received method=POST path=/tokenize body_bytes=44874
+2026-12-22 10:18:36 [INFO] [http] request=r42 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r43 event=received method=POST path=/tokenize body_bytes=46880
+2026-12-22 10:18:36 [INFO] [http] request=r43 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r44 event=received method=POST path=/tokenize body_bytes=45818
+2026-12-22 10:18:36 [INFO] [http] request=r44 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r45 event=received method=POST path=/tokenize body_bytes=46290
+2026-12-22 10:18:36 [INFO] [http] request=r45 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r46 event=received method=POST path=/tokenize body_bytes=46054
+2026-12-22 10:18:36 [INFO] [http] request=r46 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r47 event=received method=POST path=/tokenize body_bytes=45936
+2026-12-22 10:18:36 [INFO] [http] request=r47 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r48 event=received method=POST path=/tokenize body_bytes=45818
+2026-12-22 10:18:36 [INFO] [http] request=r48 event=completed method=POST path=/tokenize status=200 duration_ms=1.7 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [http] request=r49 event=received method=POST path=/tokenize body_bytes=45818
+2026-12-22 10:18:36 [INFO] [http] request=r49 event=completed method=POST path=/tokenize status=200 duration_ms=1.6 outcome=completed rss_mib=3093 host_available_mib=13222
+2026-12-22 10:18:36 [INFO] [server] event=shutdown_requested signal=2
+2026-12-22 10:18:36 [INFO] [cache] schema=component-cache-v1 event=state_lending sheds=0

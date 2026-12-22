@@ -1,0 +1,76 @@
+{
+  "arm": "Y1_5grp",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "3",
+    "DS41_YIELD_BOUNDARIES": "9,14,19,29"
+  },
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "seed16k": {
+    "prefill_tps": 695.4,
+    "decode_tps": 22.27
+  },
+  "mix8k": {
+    "dec1_tps": 7.45,
+    "dec2_tps": 6.9,
+    "dec_agg_tps": 14.35,
+    "p95_ms": 466.8,
+    "p99_ms": 1747.4,
+    "max_stall_ms": 3424.0,
+    "stalls_gt_500_cnt": 15,
+    "stalls_top3": [
+      3423.8,
+      2177.9,
+      1916.6,
+      1747.4,
+      1547.4
+    ],
+    "prefill_tps": 235.7,
+    "ttft_ms": 34944.1,
+    "ptok": 8238,
+    "tel": {
+      "gpu_mean": 58.1,
+      "nvme_mean": 2564.3,
+      "nvme_read_gib": 143.46,
+      "temp_max": 49.9,
+      "gtt_max": 97.91,
+      "mem_min": 12.47
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.63,
+    "dec2_tps": 7.37,
+    "dec_agg_tps": 15.0,
+    "p95_ms": 921.0,
+    "p99_ms": 1595.9,
+    "max_stall_ms": 2688.4,
+    "stalls_gt_500_cnt": 26,
+    "stalls_top3": [
+      2687.8,
+      2470.1,
+      2436.4,
+      1827.0,
+      1595.9
+    ],
+    "prefill_tps": 425.4,
+    "ttft_ms": 38557.2,
+    "ptok": 16402,
+    "tel": {
+      "gpu_mean": 66.6,
+      "nvme_mean": 2353.3,
+      "nvme_read_gib": 148.4,
+      "temp_max": 48.9,
+      "gtt_max": 97.9,
+      "mem_min": 12.38
+    }
+  },
+  "cache_totals": {
+    "hits_pct": 89.8,
+    "mib_tok": 9.05,
+    "wait_ms": 3.51,
+    "routes_ms": 1.09,
+    "reads_ms": 2.35,
+    "pf_gib": 142.07,
+    "drop_gib": 1.96
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "unit_tests": {
+    "default": {
+      "rc": 0,
+      "s": 2.77,
+      "tail": [
+        "large chunks: regrown 240.0 MiB",
+        "2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "cap_3gib": {
+      "rc": 0,
+      "s": 2.74,
+      "tail": [
+        "large chunks: regrown 240.0 MiB",
+        "2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "cap_tiny_clamp": {
+      "rc": 0,
+      "s": 2.73,
+      "tail": [
+        "large chunks: regrown 240.0 MiB",
+        "2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    }
+  },
+  "bit_exact": {
+    "exact_cap0": {
+      "bat": {
+        "sha": "478dc95208528a14",
+        "tps": 6.75,
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar a"
+      },
+      "code": {
+        "sha": "c2a42f365ea850a9",
+        "tps": 8.73
+      },
+      "p2k": {
+        "sha": "4e3d765154973580",
+        "tps": 8.52,
+        "head": "We need answer in Portuguese likely. Need audit? User asks \"Audit rollout-exact-"
+      }
+    },
+    "exact_cap3": {
+      "bat": {
+        "sha": "478dc95208528a14",
+        "tps": 6.86,
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar a"
+      },
+      "code": {
+        "sha": "c2a42f365ea850a9",
+        "tps": 8.6
+      },
+      "p2k": {
+        "sha": "4e3d765154973580",
+        "tps": 8.16,
+        "head": "We need answer in Portuguese likely. Need audit? User asks \"Audit rollout-exact-"
+      }
+    }
+  },
+  "prod_parity": {
+    "bat_ok": true,
+    "bat_head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need co",
+    "mod97_ok": true,
+    "mod97_tail": "d97. 97*84=8148. remainder72. Check 97*85=8245 too high. Answer 72. Need maybe just exact integer.72",
+    "code_tps": [
+      16.14,
+      26.4,
+      25.23
+    ],
+    "gtt_gib": 97.66,
+    "mem_avail_gib": 13.81
+  }
+}

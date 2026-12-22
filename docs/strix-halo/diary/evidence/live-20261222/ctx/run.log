@@ -1,0 +1,40 @@
+15:37:44 model=DeepSeek-V4.1-Flash-1214 context=131072
+15:37:44 built speed-2048 tokens=2062
+15:37:44 built speed-8192 tokens=8178
+15:37:45 built speed-32768 tokens=32774
+15:37:45 built speed-65536 tokens=65548
+15:37:45 built speed-100000 tokens=100018
+15:37:46 built speed-120000 tokens=119998
+15:37:46 built quality-8192 tokens=8209
+15:37:46 built quality-32768 tokens=32761
+15:37:47 built quality-65536 tokens=65527
+15:37:47 built quality-100000 tokens=99997
+15:37:51 idle: no established :8001 connections
+15:37:59 crt prompt=35 cached=0 prefill=9.5 decode=19.2 ttft_ms=3682.0 bw=1 disk_read=16422.5MiB peak=3688.9MB/s util=59.0% mem=12.41GiB
+15:38:04 idle: no established :8001 connections
+15:38:05 calc prompt=19 cached=0 prefill=48.4 decode=24.2 ttft_ms=395.9 bw=1 disk_read=NoneMiB peak=NoneMB/s util=None% mem=NoneGiB
+15:38:09 idle: no established :8001 connections
+15:38:23 speed-2048 prompt=2066 cached=0 prefill=187.0 decode=20.3 ttft_ms=11051.7 bw=1 disk_read=32909.8MiB peak=3168.5MB/s util=74.5% mem=12.64GiB
+15:38:27 idle: no established :8001 connections
+15:38:41 speed-8192 prompt=8182 cached=0 prefill=738.8 decode=28.1 ttft_ms=11078.4 bw=1 disk_read=34106.6MiB peak=3746.3MB/s util=67.7% mem=8.6GiB
+15:38:45 idle: no established :8001 connections
+15:39:15 speed-32768 prompt=32778 cached=0 prefill=1166.5 decode=28.2 ttft_ms=28107.2 bw=1 disk_read=75586.8MiB peak=3651.8MB/s util=68.0% mem=8.74GiB
+15:39:19 idle: no established :8001 connections
+15:40:17 speed-65536 prompt=65552 cached=0 prefill=1192.6 decode=25.3 ttft_ms=54986.7 bw=1 disk_read=117160.2MiB peak=3651.5MB/s util=55.7% mem=8.59GiB
+15:40:21 idle: no established :8001 connections
+15:41:48 speed-100000 prompt=100022 cached=0 prefill=1191.5 decode=24.7 ttft_ms=83978.7 bw=1 disk_read=165364.9MiB peak=3721.3MB/s util=51.2% mem=8.09GiB
+15:41:52 idle: no established :8001 connections
+15:43:34 speed-120000 prompt=120002 cached=0 prefill=1218.1 decode=26.2 ttft_ms=98527.2 bw=1 disk_read=179728.8MiB peak=3592.3MB/s util=47.0% mem=8.0GiB
+15:43:38 idle: no established :8001 connections
+15:43:57 quality-8192 prompt=8213 cached=0 prefill=530.4 decode=20.6 ttft_ms=15490.9 bw=1 disk_read=46617.0MiB peak=3745.4MB/s util=65.0% mem=8.53GiB
+15:43:57 quality-8192 pass=True id='KX-44821' tests=5/5 err=''
+15:44:01 idle: no established :8001 connections
+15:44:38 quality-32768 prompt=32765 cached=0 prefill=970.9 decode=33.2 ttft_ms=33752.9 bw=1 disk_read=88873.9MiB peak=3602.8MB/s util=62.1% mem=8.56GiB
+15:44:38 quality-32768 pass=True id='KX-44821' tests=5/5 err=''
+15:44:42 idle: no established :8001 connections
+15:45:44 quality-65536 prompt=65531 cached=0 prefill=1107.4 decode=32.4 ttft_ms=59191.9 bw=1 disk_read=137351.5MiB peak=3766.8MB/s util=56.2% mem=8.51GiB
+15:45:44 quality-65536 pass=True id='KX-44821' tests=5/5 err=''
+15:45:48 idle: no established :8001 connections
+15:47:21 quality-100000 prompt=100001 cached=0 prefill=1118.5 decode=27.7 ttft_ms=89420.1 bw=1 disk_read=195623.8MiB peak=3730.3MB/s util=53.3% mem=7.96GiB
+15:47:21 quality-100000 pass=True id='KX-44821' tests=5/5 err=''
+15:47:21 done

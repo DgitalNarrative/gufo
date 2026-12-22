@@ -1,0 +1,70 @@
+{
+  "name": "speed-65536",
+  "wall_s": 57.03,
+  "prompt_tokens": 65552,
+  "completion_tokens": 49,
+  "content": "O caderno tem 1478 registos (00000 a 01477) em que cada lote n ficou na prateleira n mod 40 do armazem norte, sem precos nem nomes de produto.",
+  "reasoning_chars": 0,
+  "finish": "stop",
+  "completions": 1,
+  "contaminated": false,
+  "log": {
+    "prompt_tokens": "65552",
+    "cached_tokens": "0",
+    "prefill_tokens": "65552",
+    "generated_tokens": "49",
+    "prefill_tps": "1192.6",
+    "decode_tps": "25.3",
+    "ttft_ms": "54986.7",
+    "batch_width": "1",
+    "acceptance_pct": "77.3",
+    "cache_reuse": "none",
+    "host_available_mib": "12788"
+  },
+  "disk": {
+    "all": {
+      "seconds": 56.03,
+      "read_mib": 117160.2,
+      "write_mib": 79.7,
+      "read_mbs": 2192.6,
+      "peak_read_mbs": 3651.5,
+      "reads": 408388,
+      "util_pct": 55.7,
+      "peak_util_pct": 81.2,
+      "await_ms": 4.76,
+      "min_mem_available_gib": 8.59,
+      "max_io_psi_full": 17.75
+    },
+    "prefill": {
+      "seconds": 54.03,
+      "read_mib": 113909.7,
+      "write_mib": 14.4,
+      "read_mbs": 2210.7,
+      "peak_read_mbs": 3651.5,
+      "reads": 399423,
+      "util_pct": 55.9,
+      "peak_util_pct": 81.2,
+      "await_ms": 4.79,
+      "min_mem_available_gib": 8.59,
+      "max_io_psi_full": 17.75
+    },
+    "decode": {
+      "seconds": 1.0,
+      "read_mib": 1002.0,
+      "write_mib": 64.0,
+      "read_mbs": 1049.9,
+      "peak_read_mbs": 1049.9,
+      "reads": 3685,
+      "util_pct": 42.3,
+      "peak_util_pct": 42.3,
+      "await_ms": 1.64,
+      "min_mem_available_gib": 12.49,
+      "max_io_psi_full": 12.42
+    }
+  },
+  "wide_prefill": [
+    "2026-12-22 15:39:20 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=65552 wide_bytes=4236378112 released_bytes=0 release_ms=0.080172 map_ms=400.578074 available_before_bytes=13486899200 available_after_release_bytes=13486899200",
+    "2026-12-22 15:40:14 [INFO] [prefill] event=wide_prefill_release unmap_ms=74.108078 restored_bytes=0"
+  ],
+  "log_line": "2026-12-22 15:40:16 [INFO] [http] request=r341 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=56924.7 outcome=completed prompt_tokens=65552 prefill_tokens=65552 generated_tokens=49 finish=stop cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=7.3 shared_prefix_wait_ms=0.0 ttft_ms=54986.7 prefill_tps=1192.6 decode_tps=25.3 batch_width=1 plan=serial-fallback draft_accepted=34 draft_proposed=44 draft_rounds=15 cache_schema=component-cache-v1 cache_reuse=none cache_captures=7 cache_captured_capacity_bytes=155910144 cache_global_ledger_bytes=998235888 acceptance_pct=77.3 cache_snapshot_bytes=144966100 cache_disk_queued_bytes=200032644 cache_miss_reason=no_compatible_boundary common_prefix_tokens=13 nearest_checkpoint_tokens=0 rss_mib=2819 host_available_mib=12788"
+}

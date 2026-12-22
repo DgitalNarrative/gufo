@@ -1,0 +1,14 @@
+[unit:default] rc=0 (2.81s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:08:08 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:08 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:08 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:08 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[unit:cap_3gib] rc=0 (2.8s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:08:11 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:11 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:11 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:11 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[unit:cap_tiny_clamp] rc=0 (2.76s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:08:13 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:13 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:13 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:08:13 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[exact_cap0] ready in 37.0s | gtt=97.43 GiB | mem=12.56 GiB
+[exact_cap0] bat=86670f4ac1755539 code=0d47c1397d9d4c38 p2k=e44f22dd380732d7
+[exact_cap3] ready in 43.0s | gtt=97.44 GiB | mem=12.76 GiB
+[exact_cap3] bat=86670f4ac1755539 code=c72413ba3280db42 p2k=2d24e79831d0acf9
+Traceback (most recent call last):
+  File "<work-root>/bench-ds41-steal3-rollout-20261221/validate_rollout.py", line 266, in <module>
+    main()
+    ~~~~^^
+  File "<work-root>/bench-ds41-steal3-rollout-20261221/validate_rollout.py", line 231, in main
+    raise RuntimeError(f"BIT-EXACT MISMATCH on {k}: cap0={h0} vs cap3={h3}")
+RuntimeError: BIT-EXACT MISMATCH on code: cap0=0d47c1397d9d4c38 vs cap3=c72413ba3280db42

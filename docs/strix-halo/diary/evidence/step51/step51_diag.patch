@@ -1,0 +1,476 @@
+diff --git a/src/runtime/hip/expert_stream/store.cpp b/src/runtime/hip/expert_stream/store.cpp
+index aec4eb2..951e544 100644
+--- a/src/runtime/hip/expert_stream/store.cpp
++++ b/src/runtime/hip/expert_stream/store.cpp
+@@ -683,6 +683,8 @@ public:
+         demand_ = &tasks;
+         uring_failed_.store(false);
+         uring_done_ = true;
++        last_uring_io_ns_ = 0;
++        last_uring_first_cqe_ns_ = 0;
+       }
+       const bool overlap_ok = !overlap || overlap(overlap_context, &info);
+       bool wake_uring_pf = false;
+@@ -783,6 +785,8 @@ public:
+ 
+   /* Time the last phase blocked on its reads after the overlapped work. */
+   uint64_t last_wait_ns() const { return last_wait_ns_; }
++  uint64_t last_uring_io_ns() const { return last_uring_io_ns_; }
++  uint64_t last_uring_first_cqe_ns() const { return last_uring_first_cqe_ns_; }
+ 
+   /* `expected` is the prediction window of the next prepare. Checked under
+    * the lock a prepare's Resolve takes after advancing it, so a job that an
+@@ -1108,6 +1112,9 @@ private:
+   bool UringExecutePhase(const std::vector<ReadTask>& tasks, bool device_ok) {
+     if (!device_ok)
+       return false;
++    const auto io_t0 = std::chrono::steady_clock::now();
++    bool got_first_cqe = false;
++    uint64_t first_cqe_ns = 0;
+     const size_t n = tasks.size();
+     size_t next_task = 0;
+     uint32_t free_mask = (kReadWorkers == 32)
+@@ -1219,6 +1226,13 @@ private:
+       const uint32_t cq_tail =
+           __atomic_load_n(uring_.cq_tail, __ATOMIC_ACQUIRE);
+       while (cq_head != cq_tail) {
++        if (!got_first_cqe) {
++          got_first_cqe = true;
++          first_cqe_ns = static_cast<uint64_t>(
++              std::chrono::duration_cast<std::chrono::nanoseconds>(
++                  std::chrono::steady_clock::now() - io_t0)
++                  .count());
++        }
+         const struct io_uring_cqe& cqe = uring_.cqes[cq_head & cq_mask];
+         const uint32_t s = static_cast<uint32_t>(cqe.user_data >> 32);
+         const size_t tidx = static_cast<size_t>(cqe.user_data & 0xFFFFFFFFu);
+@@ -1260,6 +1274,11 @@ private:
+         ok = false;
+       pending_dma &= ~(1u << s);
+     }
++    last_uring_first_cqe_ns_ = first_cqe_ns;
++    last_uring_io_ns_ = static_cast<uint64_t>(
++        std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now() - io_t0)
++            .count());
+     return ok;
+   }
+ 
+@@ -1508,6 +1527,8 @@ private:
+   size_t pf_next_ = 0;
+   uint32_t pf_inflight_ = 0;
+   uint64_t last_wait_ns_ = 0;
++  uint64_t last_uring_io_ns_ = 0;
++  uint64_t last_uring_first_cqe_ns_ = 0;
+   uint64_t wake_ = 0;
+   bool stopping_ = false;
+   std::atomic<uint64_t> direct_reads_{0}, buffered_reads_{0};
+@@ -1677,6 +1698,30 @@ struct Store::Impl {
+    * cache. A slot holds any expert up to its class's size. */
+   std::vector<uint64_t> class_bytes;
+   std::vector<uint32_t> layer_class;              // per layer
++  std::vector<uint64_t> class_uses;               // per class
++  std::vector<uint64_t> class_hits;               // per class
++  std::vector<uint64_t> class_direct_reads;       // per class
++  std::vector<uint64_t> class_read_bytes;         // per class
++  std::vector<uint64_t> class_read_wait_ns;       // per class
++  std::vector<uint64_t> class_uring_io_ns;        // per class
++  std::vector<uint64_t> class_recovered_home;     // per class
++  std::vector<uint64_t> class_stolen_new;         // per class
++  struct PrepDiag {
++    uint32_t free_spare = 0;
++    uint32_t recovered_home = 0;
++    uint32_t stolen_new = 0;
++    uint32_t evicted_same = 0;
++    std::array<uint32_t, 8> victim_cls_hist{};
++    std::array<uint32_t, 8> slot_cls_hist{};
++    void reset() {
++      free_spare = recovered_home = stolen_new = evicted_same = 0;
++      victim_cls_hist.fill(0);
++      slot_cls_hist.fill(0);
++    }
++  };
++  PrepDiag prep_diag;
++  std::FILE* class_trace_fp = nullptr;
++  bool class_trace_header = false;
+   std::vector<std::vector<uint32_t>> free_slots;  // per class
+   /* Slots lent to misses past the demand stage's rows that the batch does
+    * not admit: unoccupied, but outside free_slots, which any miss may fill.
+@@ -1853,6 +1898,8 @@ struct Store::Impl {
+     readers.reset();
+     if (trace)
+       (void)std::fclose(trace);
++    if (class_trace_fp)
++      (void)std::fclose(class_trace_fp);
+     for (platform::PlatformFile file : owned_files)
+       platform::CloseFile(file);
+     (void)hipDeviceSynchronize();
+@@ -2115,7 +2162,25 @@ struct Store::Impl {
+       }
+     };
+     scan(false);
+-    if (list.entries.empty() || !class_bound)
++    static const uint64_t steal_cap_bytes = []() -> uint64_t {
++      const char* v = std::getenv("DS41_STEAL_CAP_GIB");
++      if (!v || !v[0])
++        return 0;
++      const double gib = std::strtod(v, nullptr);
++      return gib > 0.0 ? static_cast<uint64_t>(gib * static_cast<double>(kGiB))
++                       : 0;
++    }();
++    bool allow_steal = list.entries.empty() || !class_bound;
++    if (allow_steal && !list.entries.empty() && steal_cap_bytes > 0) {
++      uint64_t stolen_bytes = 0;
++      for (const Slot& s : slots) {
++        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class)
++          stolen_bytes += class_bytes[s.size_class];
++      }
++      if (stolen_bytes >= steal_cap_bytes)
++        allow_steal = false;
++    }
++    if (allow_steal)
+       scan(true);
+     std::sort(list.entries.begin(), list.entries.end(), lower);
+   }
+@@ -2134,6 +2199,11 @@ struct Store::Impl {
+       if (!free_slots[c].empty()) {
+         const uint32_t slot = free_slots[c].back();
+         free_slots[c].pop_back();
++        ++prep_diag.free_spare;
++        if (c > own)
++          ++prep_diag.stolen_new;
++        if (c < prep_diag.slot_cls_hist.size())
++          ++prep_diag.slot_cls_hist[c];
+         return slot;
+       }
+     if (!allow_evict)
+@@ -2150,6 +2220,11 @@ struct Store::Impl {
+       if (!spare_slots[c].empty()) {
+         const uint32_t slot = spare_slots[c].back();
+         spare_slots[c].pop_back();
++        ++prep_diag.free_spare;
++        if (c > own)
++          ++prep_diag.stolen_new;
++        if (c < prep_diag.slot_cls_hist.size())
++          ++prep_diag.slot_cls_hist[c];
+         return slot;
+       }
+     bool rebuilt = false;
+@@ -2171,6 +2246,18 @@ struct Store::Impl {
+             entry(s.layer, s.expert).last != v.last ||
+             (s.layer == layer && hits[s.expert]))
+           continue;  // freed, reoccupied, used since the build, or protected
++        const uint32_t prev_cls = layer_class[s.layer];
++        const uint32_t slot_cls = s.size_class;
++        if (slot_cls == own && prev_cls < own)
++          ++prep_diag.recovered_home;
++        else if (slot_cls > own)
++          ++prep_diag.stolen_new;
++        else if (slot_cls == own && prev_cls == own)
++          ++prep_diag.evicted_same;
++        if (prev_cls < prep_diag.victim_cls_hist.size())
++          ++prep_diag.victim_cls_hist[prev_cls];
++        if (slot_cls < prep_diag.slot_cls_hist.size())
++          ++prep_diag.slot_cls_hist[slot_cls];
+         // The incoming expert was just used (age 0), so it outranks any victim.
+         set_slot(s.layer, s.expert, kNoSlot);
+         slots[victim].layer = slots[victim].expert = kNoSlot;
+@@ -2466,8 +2553,20 @@ std::unique_ptr<Store> Store::Create(const Layout& layout,
+                          combined) -
+         store->class_bytes.begin());
+   }
+-  store->free_slots.resize(store->class_bytes.size());
+-  store->ranges.resize(store->class_bytes.size());
++  const size_t n_cls = store->class_bytes.size();
++  store->free_slots.resize(n_cls);
++  store->class_uses.assign(n_cls, 0);
++  store->class_hits.assign(n_cls, 0);
++  store->class_direct_reads.assign(n_cls, 0);
++  store->class_read_bytes.assign(n_cls, 0);
++  store->class_read_wait_ns.assign(n_cls, 0);
++  store->class_uring_io_ns.assign(n_cls, 0);
++  store->class_recovered_home.assign(n_cls, 0);
++  store->class_stolen_new.assign(n_cls, 0);
++  if (const char* ct = std::getenv("DS41_CLASS_TRACE_LOG"); ct && *ct) {
++    store->class_trace_fp = std::fopen(ct, "w");
++  }
++  store->ranges.resize(n_cls);
+   store->spare_slots.resize(store->class_bytes.size());
+   store->victims.resize(store->class_bytes.size());
+   store->grow_failure.assign(store->class_bytes.size(), ~0ull);
+@@ -3345,10 +3444,11 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+                        hipMemcpyDeviceToHost) != hipSuccess) {
+     return false;
+   }
+-  store->stats.route_wait_ns +=
+-      std::chrono::duration_cast<std::chrono::nanoseconds>(
+-          std::chrono::steady_clock::now() - start)
+-          .count();
++  const auto t_routes = std::chrono::steady_clock::now();
++  const uint64_t route_ns = static_cast<uint64_t>(
++      std::chrono::duration_cast<std::chrono::nanoseconds>(t_routes - start)
++          .count());
++  store->stats.route_wait_ns += route_ns;
+   const uint64_t trace_routes = trace ? trace_now() : 0;
+   /* Ranks past top_k only restart their experts' ages, in passes of at most
+    * recent_rows tokens; the routes become the first top_k of each row. */
+@@ -3409,13 +3509,22 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+   std::vector<uint8_t>& hits = store->hits;
+   for (auto* v : {&missing, &admit, &hits})
+     std::fill(v->begin(), v->end(), uint8_t{0});
++  store->prep_diag.reset();
++  const uint32_t own_class = store->layer_class[layer];
++  uint64_t prep_uses = 0, prep_hits = 0;
++  uint32_t admit_cnt = 0;
+   for (uint32_t e = 0; e < n_expert; ++e) {
+     if (!counts[e])
+       continue;
+     Entry& entry = store->entry(layer, e);
+     store->stats.uses += counts[e];
+-    if (entry.slot != kNoSlot)
++    store->class_uses[own_class] += counts[e];
++    prep_uses += counts[e];
++    if (entry.slot != kNoSlot) {
+       store->stats.hits += counts[e];
++      store->class_hits[own_class] += counts[e];
++      prep_hits += counts[e];
++    }
+     missing[e] = entry.slot == kNoSlot;
+     hits[e] = !missing[e];
+     const double idle = static_cast<double>(now - entry.used_at);
+@@ -3429,6 +3538,8 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     admit[e] =
+         n_tokens <= policy.recent_rows || recent[e] ||
+         counts[e] >= std::max(4u, std::min(n_tokens, policy.narrow_rows) / 32);
++    if (missing[e] && admit[e])
++      ++admit_cnt;
+   }
+   for (const int32_t e : ranked) {
+     if (counts[e])
+@@ -3468,11 +3579,13 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+   uint64_t dropped = 0;
+   uint64_t trace_demand = 0, trace_adopted = 0, trace_read_wait = 0;
+   store->class_bound = n_tokens <= policy.recent_rows;
++  const auto t_resolve_start = std::chrono::steady_clock::now();
+   const bool phase = misses || !store->readers->Idle() ||
+                      store->readers->WideHoldActive();
+   if (phase)
+     adopted = store->readers->Resolve(
+         window, next_window, n_tokens >= policy.sweep_tokens, &dropped);
++  const auto t_admit_start = std::chrono::steady_clock::now();
+   store->stats.bytes_read += dropped;
+   store->stats.prefetch_dropped_bytes += dropped;
+   /* The slots lent to the previous call are free of readers now: every
+@@ -3631,6 +3744,10 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+         return abandon();
+     }
+   }
++  const auto t_io_start = std::chrono::steady_clock::now();
++  const uint64_t dr_before = store->readers->direct_reads();
++  uint32_t adopted_exp = 0, adopted_rem = 0;
++  uint64_t phase_uring_io_ns = 0, phase_first_cqe_ns = 0, phase_wait_ns = 0;
+   if (phase) {
+     // Demand reads of the misses no adopted job row covers; the job's
+     // un-run tasks for the experts this batch routes join them.
+@@ -3647,9 +3764,13 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+       for (uint32_t e : adopted->experts) {
+         if (!missing[e])
+           continue;
++        ++adopted_exp;
+         const uint32_t end = adopted->task_begin[e] + adopted->task_count[e];
+-        for (uint32_t i = std::max(adopted->task_begin[e], taken); i < end; ++i)
++        for (uint32_t i = std::max(adopted->task_begin[e], taken); i < end;
++             ++i) {
+           tasks.push_back(adopted->tasks[i]);
++          ++adopted_rem;
++        }
+       }
+     }
+     if (!store->readers->RunPhase(next_window, tasks, overlap, overlap_context,
+@@ -3659,15 +3780,18 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+           "failed to stage experts or run overlapped work");
+       return abandon();
+     }
+-    store->stats.read_wait_ns += store->readers->last_wait_ns();
++    phase_wait_ns = store->readers->last_wait_ns();
++    phase_uring_io_ns = store->readers->last_uring_io_ns();
++    phase_first_cqe_ns = store->readers->last_uring_first_cqe_ns();
++    store->stats.read_wait_ns += phase_wait_ns;
+     const bool narrow =
+         n_tokens > policy.recent_rows && n_tokens <= policy.narrow_rows;
+     if (narrow) {
+-      store->stats.narrow_read_wait_ns += store->readers->last_wait_ns();
++      store->stats.narrow_read_wait_ns += phase_wait_ns;
+       store->stats.narrow_bytes_read += demand_bytes;
+     }
+     store->stats.bytes_read += demand_bytes;
+-    trace_read_wait = store->readers->last_wait_ns();
++    trace_read_wait = phase_wait_ns;
+     trace_demand = demand_bytes;
+     if (adopted) {
+       const uint64_t bytes = adopted->bytes.load();
+@@ -3680,6 +3804,9 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+   } else if (overlap && !overlap(overlap_context, &info)) {
+     return abandon();
+   }
++  const auto t_io_end = std::chrono::steady_clock::now();
++  const uint64_t dr_delta = store->readers->direct_reads() - dr_before;
++  uint32_t claimed_post = 0;
+   for (uint32_t e = 0; e < n_expert; ++e) {
+     if (!missing[e] || placed[e])
+       continue;
+@@ -3688,6 +3815,7 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     const uint32_t slot_id = store->acquire(layer, admit[e], hits);
+     if (slot_id == kNoSlot)
+       continue;
++    ++claimed_post;
+     Slot& slot = store->slots[slot_id];
+     uint8_t* dst = slot.data;
+     for (uint32_t p = 0; p < n_pieces; ++p) {
+@@ -3702,6 +3830,104 @@ bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
+     slot.expert = e;
+     store->set_slot(layer, e, slot_id);
+   }
++  const auto t_post_admit = std::chrono::steady_clock::now();
++  store->class_direct_reads[own_class] += dr_delta;
++  store->class_read_bytes[own_class] += trace_demand + trace_adopted;
++  store->class_read_wait_ns[own_class] += phase_wait_ns;
++  store->class_uring_io_ns[own_class] += phase_uring_io_ns;
++  store->class_recovered_home[own_class] += store->prep_diag.recovered_home;
++  store->class_stolen_new[own_class] += store->prep_diag.stolen_new;
++  if (store->class_trace_fp) {
++    std::FILE* fp = store->class_trace_fp;
++    if (!store->class_trace_header) {
++      store->class_trace_header = true;
++      std::fprintf(fp, "#LAYERS");
++      for (uint32_t l = 0; l < store->n_layer; ++l)
++        std::fprintf(fp, " %u:%u", l, store->layer_class[l]);
++      std::fprintf(fp, "\n#CLASSES");
++      for (uint32_t c = 0; c < store->class_bytes.size(); ++c) {
++        uint32_t tot = 0;
++        for (const auto& sl : store->slots)
++          if (sl.size_class == c) ++tot;
++        std::fprintf(fp, " %u:%.2f:%u", c,
++                     static_cast<double>(store->class_bytes[c]) / (1u << 20),
++                     tot);
++      }
++      std::fprintf(
++          fp,
++          "\nepoch_ms,layer,cls,tokens,uses,hits,misses,demands,admit_cnt,"
++          "claimed_pre,claimed_post,stage_rows,borrowed,rec_home,stolen_new,"
++          "evict_same,free_spare,vic_hist,slot_hist,adopted_exp,adopted_tasks,"
++          "adopted_taken,adopted_rem,direct_reads,demand_mib,adopted_mib,"
++          "dropped_mib,route_ms,resolve_ms,plan_admit_ms,uring_io_ms,"
++          "first_cqe_ms,read_wait_ms,run_phase_ms,post_admit_ms,"
++          "admit_to_ready_ms,total_ms,own_snap,stolen_snap\n");
++    }
++    const double epoch_ms =
++        std::chrono::duration<double, std::milli>(
++            std::chrono::system_clock::now().time_since_epoch())
++            .count();
++    const auto ms_between = [](auto a, auto b) -> double {
++      return std::chrono::duration<double, std::milli>(b - a).count();
++    };
++    const auto& pd = store->prep_diag;
++    char vic_buf[64], slot_buf[64], own_buf[96], st_buf[96];
++    const size_t nc = std::min<size_t>(store->class_bytes.size(), 8);
++    int vp = 0, sp = 0;
++    for (size_t c = 0; c < nc; ++c) {
++      vp += std::snprintf(vic_buf + vp, sizeof(vic_buf) - vp, "%s%u",
++                          c ? ":" : "", pd.victim_cls_hist[c]);
++      sp += std::snprintf(slot_buf + sp, sizeof(slot_buf) - sp, "%s%u",
++                          c ? ":" : "", pd.slot_cls_hist[c]);
++    }
++    if (n_tokens >= 64 || layer == 0 || layer == 19 || layer == 39) {
++      std::array<uint32_t, 8> own_c{}, st_c{};
++      for (const auto& sl : store->slots) {
++        if (sl.size_class < nc && sl.layer != kNoSlot) {
++          if (store->layer_class[sl.layer] == sl.size_class)
++            ++own_c[sl.size_class];
++          else if (store->layer_class[sl.layer] < sl.size_class)
++            ++st_c[sl.size_class];
++        }
++      }
++      int op = 0, tp = 0;
++      for (size_t c = 0; c < nc; ++c) {
++        op += std::snprintf(own_buf + op, sizeof(own_buf) - op, "%s%u",
++                            c ? ":" : "", own_c[c]);
++        tp += std::snprintf(st_buf + tp, sizeof(st_buf) - tp, "%s%u",
++                            c ? ":" : "", st_c[c]);
++      }
++    } else {
++      std::snprintf(own_buf, sizeof(own_buf), "-");
++      std::snprintf(st_buf, sizeof(st_buf), "-");
++    }
++    const double admit_to_ready =
++        claimed_post > 0 ? ms_between(t_admit_start, t_post_admit)
++                         : ms_between(t_admit_start, t_io_end);
++    std::fprintf(
++        fp,
++        "%.2f,%u,%u,%u,%llu,%llu,%u,%u,%u,%zu,%u,%u,%zu,%u,%u,%u,%u,%s,%s,%u,"
++        "%zu,%zu,%u,%llu,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,"
++        "%.3f,%.3f,%.3f,%s,%s\n",
++        epoch_ms, layer, own_class, n_tokens,
++        static_cast<unsigned long long>(prep_uses),
++        static_cast<unsigned long long>(prep_hits), misses, demands, admit_cnt,
++        claimed.size(), claimed_post, rows_used, store->borrowed.size(),
++        pd.recovered_home, pd.stolen_new, pd.evicted_same, pd.free_spare,
++        vic_buf, slot_buf, adopted_exp, adopted ? adopted->tasks.size() : 0,
++        adopted ? adopted->taken : 0, adopted_rem,
++        static_cast<unsigned long long>(dr_delta),
++        static_cast<double>(trace_demand) / (1024.0 * 1024.0),
++        static_cast<double>(trace_adopted) / (1024.0 * 1024.0),
++        static_cast<double>(dropped + orphaned) / (1024.0 * 1024.0),
++        route_ns / 1e6, ms_between(t_resolve_start, t_admit_start),
++        ms_between(t_admit_start, t_io_start), phase_uring_io_ns / 1e6,
++        phase_first_cqe_ns / 1e6, phase_wait_ns / 1e6,
++        ms_between(t_io_start, t_io_end), ms_between(t_io_end, t_post_admit),
++        admit_to_ready, ms_between(start, t_post_admit), own_buf, st_buf);
++    if (n_tokens >= 64 || layer == 39)
++      std::fflush(fp);
++  }
+   for (uint32_t p = 0; p < n_pieces; ++p)
+     tables[p] = device_table[p];
+   if (trace) {
+@@ -4014,6 +4240,41 @@ void Store::Log() const {
+       "expert reads: %llu direct, %llu buffered",
+       static_cast<unsigned long long>(store->readers->direct_reads()),
+       static_cast<unsigned long long>(store->readers->buffered_reads()));
++  for (uint32_t c = 0; c < store->class_bytes.size(); ++c) {
++    uint32_t layers = 0, total_s = 0, own_s = 0, stolen_s = 0;
++    for (uint32_t l = 0; l < store->n_layer; ++l)
++      layers += (store->layer_class[l] == c) ? 1u : 0u;
++    for (const auto& sl : store->slots) {
++      if (sl.size_class != c)
++        continue;
++      ++total_s;
++      if (sl.layer != kNoSlot) {
++        if (store->layer_class[sl.layer] == c)
++          ++own_s;
++        else if (store->layer_class[sl.layer] < c)
++          ++stolen_s;
++      }
++    }
++    const double pct = store->class_uses[c]
++                           ? 100.0 * static_cast<double>(store->class_hits[c]) /
++                                 static_cast<double>(store->class_uses[c])
++                           : 0.0;
++    gufo::server::Logger::LogFormatted(
++        gufo::server::LogLevel::kInfo, tag,
++        "expert cache class %u (%.2f MiB, %uL): %.2f%% hits (%llu/%llu), "
++        "slots=%u own=%u stolen=%u, reads=%llu (%.2f GiB), wait=%.2fs "
++        "uring_io=%.2fs, rec_home=%llu stolen_new=%llu",
++        c, static_cast<double>(store->class_bytes[c]) / (1u << 20), layers, pct,
++        static_cast<unsigned long long>(store->class_hits[c]),
++        static_cast<unsigned long long>(store->class_uses[c]), total_s, own_s,
++        stolen_s,
++        static_cast<unsigned long long>(store->class_direct_reads[c]),
++        static_cast<double>(store->class_read_bytes[c]) / kGiB,
++        static_cast<double>(store->class_read_wait_ns[c]) / 1e9,
++        static_cast<double>(store->class_uring_io_ns[c]) / 1e9,
++        static_cast<unsigned long long>(store->class_recovered_home[c]),
++        static_cast<unsigned long long>(store->class_stolen_new[c]));
++  }
+ }
+ 
+ bool Store::Fit(uint64_t grant_bytes) {

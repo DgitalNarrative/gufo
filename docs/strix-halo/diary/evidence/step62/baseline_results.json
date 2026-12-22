@@ -1,0 +1,37 @@
+{
+  "arm": "baseline",
+  "binary": "<work-root>/bench-ds41-step62-20261222/gufo.step48-84a4f4ab",
+  "instrumented": false,
+  "runs": [
+    {
+      "label": "baseline_r1",
+      "ptok": 16438,
+      "ttft_ms": 61159.6,
+      "prefill_tps": 268.8,
+      "d1_max_ms": 5728.86,
+      "d2_max_ms": 5729.07,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_baseline_r1.log",
+      "split_log": null
+    },
+    {
+      "label": "baseline_r2",
+      "ptok": 16438,
+      "ttft_ms": 55380.7,
+      "prefill_tps": 296.8,
+      "d1_max_ms": 4948.82,
+      "d2_max_ms": 4948.78,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_baseline_r2.log",
+      "split_log": null
+    },
+    {
+      "label": "baseline_r3",
+      "ptok": 16438,
+      "ttft_ms": 58611.7,
+      "prefill_tps": 280.5,
+      "d1_max_ms": 5059.92,
+      "d2_max_ms": 5060.12,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_baseline_r3.log",
+      "split_log": null
+    }
+  ]
+}

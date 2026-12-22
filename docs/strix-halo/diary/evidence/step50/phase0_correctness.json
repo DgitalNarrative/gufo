@@ -1,0 +1,78 @@
+{
+  "units": {
+    "expert_stream_cap3": {
+      "rc": 0,
+      "tail": [
+        "2026-12-21 20:37:54 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:54 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:54 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap10": {
+      "rc": 0,
+      "tail": [
+        "2026-12-21 20:37:56 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:56 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:56 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_clamp": {
+      "rc": 0,
+      "tail": [
+        "2026-12-21 20:37:59 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:59 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 20:37:59 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "ds41_attention_test": {
+      "rc": 0,
+      "tail": [
+        "attention oob index n=2048 qrope=1 rc=0 synced=1 rows=16",
+        "fp4 row format mismatches 0",
+        "PASS"
+      ]
+    },
+    "sched_policy_test": {
+      "rc": 0,
+      "tail": []
+    }
+  },
+  "bit_exact": {
+    "E0_prod_cap3": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E1_prod_cap10": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E2_cand_cap3_y5": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E3_cand_cap10_y5": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "arm": "P1_prod_cap10",
+  "config": "B_prod_bin",
+  "binary": "gufo.prod-84a4f4ab",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "10"
+  },
+  "nvme_start_c": 51.85,
+  "mem_start_gib": 13.99,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65573,
+    "ttft_ms": 66666.1,
+    "prefill_tps": 983.6,
+    "decode_tps": 19.99,
+    "tel": {
+      "gpu_mean": 72.9,
+      "nvme_mean_mb_s": 2225.4,
+      "nvme_peak_mb_s": 3609.6,
+      "nvme_read_gib": 161.63,
+      "temp_max_c": 50.9,
+      "gtt_max_gib": 100.92,
+      "mem_min_gib": 8.94
+    }
+  },
+  "c100k": {
+    "ptok": 100024,
+    "ttft_ms": 84713.4,
+    "prefill_tps": 1180.7,
+    "decode_tps": 23.35,
+    "tel": {
+      "gpu_mean": 81.4,
+      "nvme_mean_mb_s": 1832.9,
+      "nvme_peak_mb_s": 3575.3,
+      "nvme_read_gib": 163.5,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.97
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 6.9,
+    "dec2_tps": 6.9,
+    "dec_agg_tps": 13.8,
+    "p95_ms": 485.1,
+    "p99_ms": 2250.3,
+    "max_stall_ms": 2776.1,
+    "stalls_top5": [
+      2775.9,
+      2625.4,
+      2250.3,
+      1520.2,
+      1519.5
+    ],
+    "prefill_tps": 257.6,
+    "ttft_ms": 31835.8,
+    "ptok": 8200,
+    "tel": {
+      "gpu_mean": 57.7,
+      "nvme_mean_mb_s": 2512.2,
+      "nvme_peak_mb_s": 3808.6,
+      "nvme_read_gib": 129.64,
+      "temp_max_c": 44.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.59
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.01,
+    "dec2_tps": 6.81,
+    "dec_agg_tps": 13.82,
+    "p95_ms": 923.1,
+    "p99_ms": 2121.3,
+    "max_stall_ms": 2601.5,
+    "stalls_top5": [
+      2601.5,
+      2192.0,
+      2133.2,
+      2121.3,
+      1695.8
+    ],
+    "prefill_tps": 485.6,
+    "ttft_ms": 33825.5,
+    "ptok": 16425,
+    "tel": {
+      "gpu_mean": 67.1,
+      "nvme_mean_mb_s": 2291.3,
+      "nvme_peak_mb_s": 3642.0,
+      "nvme_read_gib": 130.71,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.62
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 12.66,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [],
+    "hits_pct": 97.0,
+    "mib_tok": 3.25,
+    "wait_ms": 1.45,
+    "routes_ms": 0.55,
+    "reads_ms": 0.89,
+    "alloc_gib": 79.99,
+    "pf_gib": 162.99,
+    "drop_gib": 0.74,
+    "direct_reads": 899434,
+    "buffered_reads": 0
+  }
+}

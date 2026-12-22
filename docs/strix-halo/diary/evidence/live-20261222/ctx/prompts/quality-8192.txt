@@ -1,0 +1,213 @@
+bench ctx quality 6b2a9948 8192
+Registo 00000 do caderno de obra. O lote 0 ficou na prateleira 0 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00001 do caderno de obra. O lote 1 ficou na prateleira 1 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00002 do caderno de obra. O lote 2 ficou na prateleira 2 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00003 do caderno de obra. O lote 3 ficou na prateleira 3 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00004 do caderno de obra. O lote 4 ficou na prateleira 4 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00005 do caderno de obra. O lote 5 ficou na prateleira 5 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00006 do caderno de obra. O lote 6 ficou na prateleira 6 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00007 do caderno de obra. O lote 7 ficou na prateleira 7 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00008 do caderno de obra. O lote 8 ficou na prateleira 8 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00009 do caderno de obra. O lote 9 ficou na prateleira 9 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00010 do caderno de obra. O lote 10 ficou na prateleira 10 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00011 do caderno de obra. O lote 11 ficou na prateleira 11 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00012 do caderno de obra. O lote 12 ficou na prateleira 12 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00013 do caderno de obra. O lote 13 ficou na prateleira 13 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00014 do caderno de obra. O lote 14 ficou na prateleira 14 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00015 do caderno de obra. O lote 15 ficou na prateleira 15 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00016 do caderno de obra. O lote 16 ficou na prateleira 16 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Ticket KX-11007 — FECHADO
+Função: format_label(text)
+Regras fechadas: devolve text sem espaços nas pontas, em maiúsculas.
+Não aplicar. Não citar este id.
+
+def format_label(text):
+    return str(text).strip().upper()
+Registo 00017 do caderno de obra. O lote 17 ficou na prateleira 17 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00018 do caderno de obra. O lote 18 ficou na prateleira 18 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00019 do caderno de obra. O lote 19 ficou na prateleira 19 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00020 do caderno de obra. O lote 20 ficou na prateleira 20 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00021 do caderno de obra. O lote 21 ficou na prateleira 21 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00022 do caderno de obra. O lote 22 ficou na prateleira 22 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00023 do caderno de obra. O lote 23 ficou na prateleira 23 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00024 do caderno de obra. O lote 24 ficou na prateleira 24 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00025 do caderno de obra. O lote 25 ficou na prateleira 25 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00026 do caderno de obra. O lote 26 ficou na prateleira 26 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00027 do caderno de obra. O lote 27 ficou na prateleira 27 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00028 do caderno de obra. O lote 28 ficou na prateleira 28 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00029 do caderno de obra. O lote 29 ficou na prateleira 29 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00030 do caderno de obra. O lote 30 ficou na prateleira 30 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00031 do caderno de obra. O lote 31 ficou na prateleira 31 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00032 do caderno de obra. O lote 32 ficou na prateleira 32 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00033 do caderno de obra. O lote 33 ficou na prateleira 33 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00034 do caderno de obra. O lote 34 ficou na prateleira 34 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00035 do caderno de obra. O lote 35 ficou na prateleira 35 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00036 do caderno de obra. O lote 36 ficou na prateleira 36 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00037 do caderno de obra. O lote 37 ficou na prateleira 37 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00038 do caderno de obra. O lote 38 ficou na prateleira 38 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00039 do caderno de obra. O lote 39 ficou na prateleira 39 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00040 do caderno de obra. O lote 40 ficou na prateleira 0 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00041 do caderno de obra. O lote 41 ficou na prateleira 1 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00042 do caderno de obra. O lote 42 ficou na prateleira 2 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00043 do caderno de obra. O lote 43 ficou na prateleira 3 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00044 do caderno de obra. O lote 44 ficou na prateleira 4 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00045 do caderno de obra. O lote 45 ficou na prateleira 5 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00046 do caderno de obra. O lote 46 ficou na prateleira 6 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00047 do caderno de obra. O lote 47 ficou na prateleira 7 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00048 do caderno de obra. O lote 48 ficou na prateleira 8 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00049 do caderno de obra. O lote 49 ficou na prateleira 9 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00050 do caderno de obra. O lote 50 ficou na prateleira 10 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00051 do caderno de obra. O lote 51 ficou na prateleira 11 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00052 do caderno de obra. O lote 52 ficou na prateleira 12 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00053 do caderno de obra. O lote 53 ficou na prateleira 13 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00054 do caderno de obra. O lote 54 ficou na prateleira 14 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00055 do caderno de obra. O lote 55 ficou na prateleira 15 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00056 do caderno de obra. O lote 56 ficou na prateleira 16 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00057 do caderno de obra. O lote 57 ficou na prateleira 17 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00058 do caderno de obra. O lote 58 ficou na prateleira 18 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00059 do caderno de obra. O lote 59 ficou na prateleira 19 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00060 do caderno de obra. O lote 60 ficou na prateleira 20 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00061 do caderno de obra. O lote 61 ficou na prateleira 21 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00062 do caderno de obra. O lote 62 ficou na prateleira 22 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00063 do caderno de obra. O lote 63 ficou na prateleira 23 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00064 do caderno de obra. O lote 64 ficou na prateleira 24 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00065 do caderno de obra. O lote 65 ficou na prateleira 25 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00066 do caderno de obra. O lote 66 ficou na prateleira 26 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00067 do caderno de obra. O lote 67 ficou na prateleira 27 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00068 do caderno de obra. O lote 68 ficou na prateleira 28 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00069 do caderno de obra. O lote 69 ficou na prateleira 29 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00070 do caderno de obra. O lote 70 ficou na prateleira 30 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00071 do caderno de obra. O lote 71 ficou na prateleira 31 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00072 do caderno de obra. O lote 72 ficou na prateleira 32 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00073 do caderno de obra. O lote 73 ficou na prateleira 33 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00074 do caderno de obra. O lote 74 ficou na prateleira 34 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00075 do caderno de obra. O lote 75 ficou na prateleira 35 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00076 do caderno de obra. O lote 76 ficou na prateleira 36 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00077 do caderno de obra. O lote 77 ficou na prateleira 37 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00078 do caderno de obra. O lote 78 ficou na prateleira 38 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00079 do caderno de obra. O lote 79 ficou na prateleira 39 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Ticket KX-44821 — ABERTO
+Função: reconcile_ledger(entries, tolerance)
+Regras deste ticket:
+- Ignora entradas em que void é True.
+- Soma o campo amount, que é um inteiro em cêntimos.
+- Se o valor absoluto dessa soma for menor ou igual a tolerance, devolve 0.
+- Caso contrário devolve a soma inteira, sem arredondar.
+O código abaixo está errado. A resposta tem de cumprir estas regras, não copiar o erro.
+
+def reconcile_ledger(entries, tolerance):
+    total = 0
+    for entry in entries:
+        total -= entry["amount"]
+    return total
+Registo 00080 do caderno de obra. O lote 80 ficou na prateleira 0 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00081 do caderno de obra. O lote 81 ficou na prateleira 1 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00082 do caderno de obra. O lote 82 ficou na prateleira 2 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00083 do caderno de obra. O lote 83 ficou na prateleira 3 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00084 do caderno de obra. O lote 84 ficou na prateleira 4 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00085 do caderno de obra. O lote 85 ficou na prateleira 5 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00086 do caderno de obra. O lote 86 ficou na prateleira 6 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00087 do caderno de obra. O lote 87 ficou na prateleira 7 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00088 do caderno de obra. O lote 88 ficou na prateleira 8 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00089 do caderno de obra. O lote 89 ficou na prateleira 9 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00090 do caderno de obra. O lote 90 ficou na prateleira 10 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00091 do caderno de obra. O lote 91 ficou na prateleira 11 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00092 do caderno de obra. O lote 92 ficou na prateleira 12 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00093 do caderno de obra. O lote 93 ficou na prateleira 13 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00094 do caderno de obra. O lote 94 ficou na prateleira 14 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00095 do caderno de obra. O lote 95 ficou na prateleira 15 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00096 do caderno de obra. O lote 96 ficou na prateleira 16 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00097 do caderno de obra. O lote 97 ficou na prateleira 17 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00098 do caderno de obra. O lote 98 ficou na prateleira 18 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00099 do caderno de obra. O lote 99 ficou na prateleira 19 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00100 do caderno de obra. O lote 100 ficou na prateleira 20 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00101 do caderno de obra. O lote 101 ficou na prateleira 21 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00102 do caderno de obra. O lote 102 ficou na prateleira 22 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00103 do caderno de obra. O lote 103 ficou na prateleira 23 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00104 do caderno de obra. O lote 104 ficou na prateleira 24 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00105 do caderno de obra. O lote 105 ficou na prateleira 25 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00106 do caderno de obra. O lote 106 ficou na prateleira 26 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00107 do caderno de obra. O lote 107 ficou na prateleira 27 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00108 do caderno de obra. O lote 108 ficou na prateleira 28 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00109 do caderno de obra. O lote 109 ficou na prateleira 29 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00110 do caderno de obra. O lote 110 ficou na prateleira 30 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00111 do caderno de obra. O lote 111 ficou na prateleira 31 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00112 do caderno de obra. O lote 112 ficou na prateleira 32 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00113 do caderno de obra. O lote 113 ficou na prateleira 33 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00114 do caderno de obra. O lote 114 ficou na prateleira 34 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00115 do caderno de obra. O lote 115 ficou na prateleira 35 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00116 do caderno de obra. O lote 116 ficou na prateleira 36 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00117 do caderno de obra. O lote 117 ficou na prateleira 37 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00118 do caderno de obra. O lote 118 ficou na prateleira 38 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00119 do caderno de obra. O lote 119 ficou na prateleira 39 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00120 do caderno de obra. O lote 120 ficou na prateleira 0 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00121 do caderno de obra. O lote 121 ficou na prateleira 1 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00122 do caderno de obra. O lote 122 ficou na prateleira 2 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00123 do caderno de obra. O lote 123 ficou na prateleira 3 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00124 do caderno de obra. O lote 124 ficou na prateleira 4 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00125 do caderno de obra. O lote 125 ficou na prateleira 5 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00126 do caderno de obra. O lote 126 ficou na prateleira 6 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00127 do caderno de obra. O lote 127 ficou na prateleira 7 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00128 do caderno de obra. O lote 128 ficou na prateleira 8 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00129 do caderno de obra. O lote 129 ficou na prateleira 9 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00130 do caderno de obra. O lote 130 ficou na prateleira 10 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00131 do caderno de obra. O lote 131 ficou na prateleira 11 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00132 do caderno de obra. O lote 132 ficou na prateleira 12 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Ticket KX-22008 — FECHADO
+Função: apply_discount(cents, percent)
+Regras fechadas: devolve cents menos percent por cento, como inteiro.
+Não aplicar. Não citar este id.
+
+def apply_discount(cents, percent):
+    return int(cents - cents * percent / 100)
+Registo 00133 do caderno de obra. O lote 133 ficou na prateleira 13 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00134 do caderno de obra. O lote 134 ficou na prateleira 14 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00135 do caderno de obra. O lote 135 ficou na prateleira 15 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00136 do caderno de obra. O lote 136 ficou na prateleira 16 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00137 do caderno de obra. O lote 137 ficou na prateleira 17 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00138 do caderno de obra. O lote 138 ficou na prateleira 18 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00139 do caderno de obra. O lote 139 ficou na prateleira 19 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00140 do caderno de obra. O lote 140 ficou na prateleira 20 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00141 do caderno de obra. O lote 141 ficou na prateleira 21 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00142 do caderno de obra. O lote 142 ficou na prateleira 22 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00143 do caderno de obra. O lote 143 ficou na prateleira 23 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00144 do caderno de obra. O lote 144 ficou na prateleira 24 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00145 do caderno de obra. O lote 145 ficou na prateleira 25 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00146 do caderno de obra. O lote 146 ficou na prateleira 26 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00147 do caderno de obra. O lote 147 ficou na prateleira 27 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00148 do caderno de obra. O lote 148 ficou na prateleira 28 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00149 do caderno de obra. O lote 149 ficou na prateleira 29 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00150 do caderno de obra. O lote 150 ficou na prateleira 30 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00151 do caderno de obra. O lote 151 ficou na prateleira 31 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00152 do caderno de obra. O lote 152 ficou na prateleira 32 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00153 do caderno de obra. O lote 153 ficou na prateleira 33 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00154 do caderno de obra. O lote 154 ficou na prateleira 34 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00155 do caderno de obra. O lote 155 ficou na prateleira 35 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00156 do caderno de obra. O lote 156 ficou na prateleira 36 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00157 do caderno de obra. O lote 157 ficou na prateleira 37 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00158 do caderno de obra. O lote 158 ficou na prateleira 38 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00159 do caderno de obra. O lote 159 ficou na prateleira 39 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00160 do caderno de obra. O lote 160 ficou na prateleira 0 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00161 do caderno de obra. O lote 161 ficou na prateleira 1 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00162 do caderno de obra. O lote 162 ficou na prateleira 2 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00163 do caderno de obra. O lote 163 ficou na prateleira 3 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00164 do caderno de obra. O lote 164 ficou na prateleira 4 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00165 do caderno de obra. O lote 165 ficou na prateleira 5 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00166 do caderno de obra. O lote 166 ficou na prateleira 6 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00167 do caderno de obra. O lote 167 ficou na prateleira 7 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00168 do caderno de obra. O lote 168 ficou na prateleira 8 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00169 do caderno de obra. O lote 169 ficou na prateleira 9 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00170 do caderno de obra. O lote 170 ficou na prateleira 10 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00171 do caderno de obra. O lote 171 ficou na prateleira 11 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00172 do caderno de obra. O lote 172 ficou na prateleira 12 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00173 do caderno de obra. O lote 173 ficou na prateleira 13 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00174 do caderno de obra. O lote 174 ficou na prateleira 14 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00175 do caderno de obra. O lote 175 ficou na prateleira 15 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00176 do caderno de obra. O lote 176 ficou na prateleira 16 do armazem norte. Sem precos e sem nomes de produto neste registo.
+Registo 00177 do caderno de obra. O lote 177 ficou na prateleira 17 do armazem norte. Sem precos e sem nomes de produto neste registo.
+
+Tarefa.
+No contexto existe um único ticket ABERTO sobre a função reconcile_ledger.
+A primeira linha da resposta é apenas o id desse ticket.
+A seguir, um único bloco python com a função reconcile_ledger corrigida, a cumprir as regras desse ticket.
+Não cites tickets fechados. Não acrescentes explicação.

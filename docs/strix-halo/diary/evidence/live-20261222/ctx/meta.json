@@ -1,0 +1,47 @@
+{
+  "nonce": "6b2a9948",
+  "speed": {
+    "2048": {
+      "file": "speed-2048.txt",
+      "tokenizer_tokens": 2062
+    },
+    "8192": {
+      "file": "speed-8192.txt",
+      "tokenizer_tokens": 8178
+    },
+    "32768": {
+      "file": "speed-32768.txt",
+      "tokenizer_tokens": 32774
+    },
+    "65536": {
+      "file": "speed-65536.txt",
+      "tokenizer_tokens": 65548
+    },
+    "100000": {
+      "file": "speed-100000.txt",
+      "tokenizer_tokens": 100018
+    },
+    "120000": {
+      "file": "speed-120000.txt",
+      "tokenizer_tokens": 119998
+    }
+  },
+  "quality": {
+    "8192": {
+      "file": "quality-8192.txt",
+      "tokenizer_tokens": 8209
+    },
+    "32768": {
+      "file": "quality-32768.txt",
+      "tokenizer_tokens": 32761
+    },
+    "65536": {
+      "file": "quality-65536.txt",
+      "tokenizer_tokens": 65527
+    },
+    "100000": {
+      "file": "quality-100000.txt",
+      "tokenizer_tokens": 99997
+    }
+  }
+}

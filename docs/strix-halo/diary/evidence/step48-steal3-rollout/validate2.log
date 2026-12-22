@@ -1,0 +1,11 @@
+[unit:default] rc=0 (2.77s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:31 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[unit:cap_3gib] rc=0 (2.74s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:34 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[unit:cap_tiny_clamp] rc=0 (2.73s) tail=['large chunks: regrown 240.0 MiB', '2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout', '2026-12-21 19:11:37 [ERROR] [expert_stream_test] invalid streamed expert layout']
+[exact_cap0] ready in 37.0s | gtt=97.43 GiB | mem=13.12 GiB
+[exact_cap0] bat=478dc95208528a14 code=c2a42f365ea850a9 p2k=4e3d765154973580
+[exact_cap3] ready in 37.0s | gtt=97.43 GiB | mem=13.51 GiB
+[exact_cap3] bat=478dc95208528a14 code=c2a42f365ea850a9 p2k=4e3d765154973580
+[bit_exact] 3/3 BIT-EXACT MATCH (exact_cap0 == exact_cap3)!
+[prod_parity_steal3] ready in 37.0s | gtt=97.43 GiB | mem=14.12 GiB
+[prod_parity] bat_ok=True mod97_ok=True code_tps=[16.14, 26.4, 25.23] gtt=97.66 mem=13.81
+=== ALL VALIDATIONS PASSED ===

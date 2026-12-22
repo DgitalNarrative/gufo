@@ -1,0 +1,220 @@
+--- /tmp/store.cpp.step48.bak	2026-12-21 23:11:58.588824065 +0000
++++ <engine-tree>/src/runtime/hip/expert_stream/store.cpp	2026-12-21 23:12:46.024823242 +0000
+@@ -1704,9 +1704,11 @@
+     uint32_t slot;
+     uint32_t layer, expert;  // the occupant at build
+     uint64_t last;           // its last use at build
++    bool reclaim = false;    // foreign stolen slot in own class (evict first)
+   };
+   struct VictimList {
+     std::vector<Victim> entries;
++    std::vector<uint32_t> class_headroom;  // remaining own-slot steals/class
+     size_t next = 0;
+     uint64_t built = 0;        // tick of the build; 0 never built
+     bool class_bound = true;   // the rule it was built with
+@@ -2076,6 +2078,25 @@
+    * 8-9% slower on DeepSeek V4.1 Flash), and plain keep values kept most of
+    * them through decode (decode +2% instead of +7%). A batch's protected
+    * hits are handled at pop time (the protection differs per prepare). */
++  static double steal_class_max_pct() {
++    static const double pct = []() -> double {
++      const char* v = std::getenv("DS41_STEAL_CLASS_MAX_PCT");
++      if (!v || !v[0])
++        return 0.0;
++      const double p = std::strtod(v, nullptr);
++      return p > 0.0 ? std::min(p, 100.0) : 0.0;
++    }();
++    return pct;
++  }
++
++  static bool replay_reclaim_enabled() {
++    static const bool on = []() -> bool {
++      const char* v = std::getenv("DS41_REPLAY_RECLAIM");
++      return v && v[0] == '1' && v[1] == '\0';
++    }();
++    return on;
++  }
++
+   void rebuild_victims(uint32_t own) {
+     VictimList& list = victims[own];
+     list.class_bound = class_bound;
+@@ -2083,38 +2104,52 @@
+     list.entries.clear();
+     list.next = 0;
+     list.built = tick;
++    const double max_cls_pct = steal_class_max_pct();
++    const bool replay_reclaim = replay_reclaim_enabled();
+     const auto lower = [](const Victim& a, const Victim& b) {
++      if (a.reclaim != b.reclaim)
++        return a.reclaim;
+       return a.score < b.score;  // max-heap of the kVictims smallest
+     };
+-    const auto scan = [&](bool larger) {
+-      for (uint32_t i = 0; i < slots.size(); ++i) {
+-        const Slot& s = slots[i];
+-        if (s.layer == kNoSlot ||
+-            (larger ? s.size_class <= own : s.size_class != own))
+-          continue;
+-        const Entry& e = entry(s.layer, s.expert);
+-        /* Decode weighs an expert held in a larger class's slot by the
+-         * bytes it occupies: its keep value (minus its scaled age) grows by
+-         * the slot's size over its own. */
+-        const uint32_t held = layer_class[s.layer];
+-        const double score =
+-            keep(s.layer, s.expert) *
+-            (class_bound && held < s.size_class
+-                 ? static_cast<double>(class_bytes[s.size_class]) /
+-                       static_cast<double>(class_bytes[held])
+-                 : 1.0);
+-        const Victim v{score, i, s.layer, s.expert, e.last};
+-        if (list.entries.size() < kVictims) {
+-          list.entries.push_back(v);
+-          std::push_heap(list.entries.begin(), list.entries.end(), lower);
+-        } else if (v.score < list.entries.front().score) {
+-          std::pop_heap(list.entries.begin(), list.entries.end(), lower);
+-          list.entries.back() = v;
+-          std::push_heap(list.entries.begin(), list.entries.end(), lower);
+-        }
++    const auto push_candidate = [&](std::vector<Victim>& heap, size_t cap,
++                                    const Victim& v) {
++      if (cap == 0)
++        return;
++      if (heap.size() < cap) {
++        heap.push_back(v);
++        std::push_heap(heap.begin(), heap.end(), lower);
++      } else if (lower(v, heap.front())) {
++        std::pop_heap(heap.begin(), heap.end(), lower);
++        heap.back() = v;
++        std::push_heap(heap.begin(), heap.end(), lower);
+       }
+     };
+-    scan(false);
++    const auto make_victim = [&](uint32_t i, const Slot& s, bool larger) {
++      const Entry& e = entry(s.layer, s.expert);
++      const uint32_t held = layer_class[s.layer];
++      /* Experiment B (DS41_REPLAY_RECLAIM=1): when n_tokens > recent_rows
++       * (!class_bound), reclaim foreign stolen slots in `own` before evicting
++       * `own`'s own experts or stealing from larger classes, ordering reclaimed
++       * slots by lowest byte-weighted keep value first. */
++      const bool reclaim =
++          replay_reclaim && !class_bound && !larger && held < own;
++      const double score =
++          keep(s.layer, s.expert) *
++          ((class_bound || reclaim) && held < s.size_class
++               ? static_cast<double>(class_bytes[s.size_class]) /
++                     static_cast<double>(class_bytes[held])
++               : 1.0);
++      return Victim{score, i, s.layer, s.expert, e.last, reclaim};
++    };
++    for (uint32_t i = 0; i < slots.size(); ++i) {
++      const Slot& s = slots[i];
++      if (s.layer == kNoSlot || s.size_class != own)
++        continue;
++      push_candidate(list.entries, kVictims, make_victim(i, s, false));
++    }
++    const bool own_empty = list.entries.empty();
++    const size_t n_cls = class_bytes.size();
++    list.class_headroom.assign(n_cls, std::numeric_limits<uint32_t>::max());
+     static const uint64_t steal_cap_bytes = []() -> uint64_t {
+       const char* v = std::getenv("DS41_STEAL_CAP_GIB");
+       if (!v || !v[0])
+@@ -2123,18 +2158,71 @@
+       return gib > 0.0 ? static_cast<uint64_t>(gib * static_cast<double>(kGiB))
+                        : 0;
+     }();
+-    bool allow_steal = list.entries.empty() || !class_bound;
+-    if (allow_steal && !list.entries.empty() && steal_cap_bytes > 0) {
++    bool allow_steal = own_empty || !class_bound;
++    std::vector<uint32_t> cls_total, cls_stolen, cls_limit;
++    if (allow_steal && !own_empty &&
++        (steal_cap_bytes > 0 || max_cls_pct > 0.0)) {
+       uint64_t stolen_bytes = 0;
++      if (max_cls_pct > 0.0) {
++        cls_total.assign(n_cls, 0);
++        cls_stolen.assign(n_cls, 0);
++        cls_limit.assign(n_cls, 0);
++      }
+       for (const Slot& s : slots) {
+-        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class)
++        if (max_cls_pct > 0.0)
++          ++cls_total[s.size_class];
++        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class) {
+           stolen_bytes += class_bytes[s.size_class];
++          if (max_cls_pct > 0.0)
++            ++cls_stolen[s.size_class];
++        }
+       }
+-      if (stolen_bytes >= steal_cap_bytes)
++      if (steal_cap_bytes > 0 && stolen_bytes >= steal_cap_bytes)
+         allow_steal = false;
++      if (allow_steal && max_cls_pct > 0.0) {
++        for (size_t c = 0; c < n_cls; ++c) {
++          cls_limit[c] = static_cast<uint32_t>(
++              std::floor(static_cast<double>(cls_total[c]) * max_cls_pct /
++                         100.0));
++          list.class_headroom[c] =
++              cls_stolen[c] < cls_limit[c] ? cls_limit[c] - cls_stolen[c] : 0u;
++        }
++      }
++    }
++    if (allow_steal) {
++      if (max_cls_pct > 0.0 && !own_empty) {
++        /* Experiment A (DS41_STEAL_CLASS_MAX_PCT): bound each victim class's
++         * own-slot candidates to its remaining headroom so a single VictimList
++         * can neither overshoot the per-class cap nor crowd out `own` slots. */
++        std::vector<std::vector<Victim>> cls_own_heaps(n_cls);
++        for (uint32_t i = 0; i < slots.size(); ++i) {
++          const Slot& s = slots[i];
++          if (s.layer == kNoSlot || s.size_class <= own)
++            continue;
++          const uint32_t c = s.size_class;
++          const uint32_t held = layer_class[s.layer];
++          if (held == c) {
++            if (list.class_headroom[c] > 0)
++              push_candidate(
++                  cls_own_heaps[c],
++                  std::min<size_t>(kVictims, list.class_headroom[c]),
++                  make_victim(i, s, true));
++          } else if (cls_stolen[c] <= cls_limit[c]) {
++            push_candidate(list.entries, kVictims, make_victim(i, s, true));
++          }
++        }
++        for (size_t c = own + 1; c < n_cls; ++c)
++          for (const Victim& v : cls_own_heaps[c])
++            push_candidate(list.entries, kVictims, v);
++      } else {
++        for (uint32_t i = 0; i < slots.size(); ++i) {
++          const Slot& s = slots[i];
++          if (s.layer == kNoSlot || s.size_class <= own)
++            continue;
++          push_candidate(list.entries, kVictims, make_victim(i, s, true));
++        }
++      }
+     }
+-    if (allow_steal)
+-      scan(true);
+     std::sort(list.entries.begin(), list.entries.end(), lower);
+   }
+ 
+@@ -2181,6 +2269,7 @@
+         rebuild_victims(own);
+         rebuilt = true;
+       }
++      const double max_cls_pct = steal_class_max_pct();
+       while (list.next < list.entries.size()) {
+         const Victim& v = list.entries[list.next++];
+         const uint32_t victim = v.slot;
+@@ -2189,6 +2278,13 @@
+             entry(s.layer, s.expert).last != v.last ||
+             (s.layer == layer && hits[s.expert]))
+           continue;  // freed, reoccupied, used since the build, or protected
++        if (max_cls_pct > 0.0 && s.size_class > own &&
++            layer_class[s.layer] == s.size_class &&
++            s.size_class < list.class_headroom.size()) {
++          if (list.class_headroom[s.size_class] == 0)
++            continue;
++          --list.class_headroom[s.size_class];
++        }
+         // The incoming expert was just used (age 0), so it outranks any victim.
+         set_slot(s.layer, s.expert, kNoSlot);
+         slots[victim].layer = slots[victim].expert = kNoSlot;

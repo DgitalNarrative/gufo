@@ -1,0 +1,192 @@
+{
+  "arm": "C1_cap3_y5",
+  "config": "C_cap3_y5",
+  "binary": "gufo.step50-candidate",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "3",
+    "DS41_YIELD_BOUNDARIES": "9,14,19,29"
+  },
+  "nvme_start_c": 46.85,
+  "mem_start_gib": 13.09,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65581,
+    "ttft_ms": 62442.8,
+    "prefill_tps": 1050.3,
+    "decode_tps": 18.98,
+    "tel": {
+      "gpu_mean": 76.1,
+      "nvme_mean_mb_s": 2395.4,
+      "nvme_peak_mb_s": 3482.3,
+      "nvme_read_gib": 164.89,
+      "temp_max_c": 47.9,
+      "gtt_max_gib": 100.93,
+      "mem_min_gib": 8.88
+    }
+  },
+  "c100k": {
+    "ptok": 100057,
+    "ttft_ms": 85258.5,
+    "prefill_tps": 1173.6,
+    "decode_tps": 24.09,
+    "tel": {
+      "gpu_mean": 81.2,
+      "nvme_mean_mb_s": 1927.2,
+      "nvme_peak_mb_s": 3494.3,
+      "nvme_read_gib": 172.29,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.73
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 6.9,
+    "dec2_tps": 7.14,
+    "dec_agg_tps": 14.04,
+    "p95_ms": 859.1,
+    "p99_ms": 1923.9,
+    "max_stall_ms": 3157.2,
+    "stalls_top5": [
+      3157.2,
+      2041.7,
+      1923.7,
+      1652.8,
+      1390.1
+    ],
+    "prefill_tps": 246.6,
+    "ttft_ms": 33402.8,
+    "ptok": 8238,
+    "tel": {
+      "gpu_mean": 56.7,
+      "nvme_mean_mb_s": 2641.0,
+      "nvme_peak_mb_s": 3586.5,
+      "nvme_read_gib": 132.42,
+      "temp_max_c": 44.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.32
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.04,
+    "dec2_tps": 7.07,
+    "dec_agg_tps": 14.11,
+    "p95_ms": 931.6,
+    "p99_ms": 1552.6,
+    "max_stall_ms": 2546.7,
+    "stalls_top5": [
+      2546.7,
+      2174.0,
+      2084.6,
+      1552.5,
+      1526.5
+    ],
+    "prefill_tps": 463.2,
+    "ttft_ms": 35412.9,
+    "ptok": 16402,
+    "tel": {
+      "gpu_mean": 66.2,
+      "nvme_mean_mb_s": 2372.5,
+      "nvme_peak_mb_s": 3665.7,
+      "nvme_read_gib": 130.4,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 11.83
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 11.91,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [
+      {
+        "class": 0,
+        "mib": 8.7,
+        "layers": 3,
+        "hits_pct": 97.44,
+        "hits": 3380714,
+        "uses": 3469464,
+        "slots": 560,
+        "own": 560,
+        "stolen": 0
+      },
+      {
+        "class": 1,
+        "mib": 10.11,
+        "layers": 10,
+        "hits_pct": 96.6,
+        "hits": 11172205,
+        "uses": 11564880,
+        "slots": 1908,
+        "own": 1899,
+        "stolen": 9
+      },
+      {
+        "class": 2,
+        "mib": 12.04,
+        "layers": 5,
+        "hits_pct": 91.62,
+        "hits": 83285,
+        "uses": 90900,
+        "slots": 770,
+        "own": 743,
+        "stolen": 27
+      },
+      {
+        "class": 3,
+        "mib": 12.48,
+        "layers": 2,
+        "hits_pct": 97.68,
+        "hits": 2259339,
+        "uses": 2312976,
+        "slots": 440,
+        "own": 425,
+        "stolen": 15
+      },
+      {
+        "class": 4,
+        "mib": 12.92,
+        "layers": 10,
+        "hits_pct": 93.03,
+        "hits": 165035,
+        "uses": 177396,
+        "slots": 1559,
+        "own": 1516,
+        "stolen": 43
+      },
+      {
+        "class": 5,
+        "mib": 13.18,
+        "layers": 5,
+        "hits_pct": 96.81,
+        "hits": 5598154,
+        "uses": 5782440,
+        "slots": 1008,
+        "own": 988,
+        "stolen": 20
+      },
+      {
+        "class": 6,
+        "mib": 13.45,
+        "layers": 5,
+        "hits_pct": 91.43,
+        "hits": 83108,
+        "uses": 90900,
+        "slots": 711,
+        "own": 629,
+        "stolen": 82
+      }
+    ],
+    "hits_pct": 96.8,
+    "mib_tok": 3.33,
+    "wait_ms": 1.41,
+    "routes_ms": 0.54,
+    "reads_ms": 0.86,
+    "alloc_gib": 79.99,
+    "pf_gib": 178.14,
+    "drop_gib": 0.95,
+    "direct_reads": 908709,
+    "buffered_reads": 0
+  }
+}

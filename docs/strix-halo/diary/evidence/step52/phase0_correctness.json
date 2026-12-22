@@ -1,0 +1,119 @@
+{
+  "units": {
+    "expert_stream_default": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:15 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:15 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:15 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap3": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:18 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:18 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:18 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_cap10": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:21 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:21 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:21 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_A50": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:24 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:24 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:24 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_A15_blocks_50pct_steal": {
+      "rc": 1,
+      "expect_rc": 1,
+      "tail": [
+        "2026-12-21 23:22:26 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:26 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:26 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_B_reclaim": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:29 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:29 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:29 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "expert_stream_AB50": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "2026-12-21 23:22:32 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:32 [ERROR] [expert_stream_test] invalid streamed expert layout",
+        "2026-12-21 23:22:32 [ERROR] [expert_stream_test] invalid streamed expert layout"
+      ]
+    },
+    "ds41_attention_test": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": [
+        "attention oob index n=2048 qrope=1 rc=0 synced=1 rows=16",
+        "fp4 row format mismatches 0",
+        "PASS"
+      ]
+    },
+    "sched_policy_test": {
+      "rc": 0,
+      "expect_rc": 0,
+      "tail": []
+    }
+  },
+  "bit_exact": {
+    "E0_base_cap10": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E1_A15": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E2_B_reclaim": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    },
+    "E3_AB15": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    }
+  }
+}

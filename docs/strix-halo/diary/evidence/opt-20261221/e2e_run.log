@@ -1,0 +1,34 @@
+
+==================== A1_base ====================
+[A1_base] ready in 40.0s | nvme=39.9C | mem=11.60 GiB
+  [A1_base] warm code_t0: cold=20.49 w1=26.19 w2=22.62 tok/s | bat='We need answer. Classic trick: ball $0.05, ba'
+  [A1_base] bw2 agg=32.99 | bw3 agg=38.83 tok/s
+  [A1_base] 16k cold: prefill=697.9 tok/s (ttft=23.50s) | post_dec=19.01 tok/s | iv=[{'hits_pct': 68.2, 'mib_tok': 4.13, 'pf_pct': 44.7, 'wait_ms': 1.4, 'routes_ms': 0.49, 'reads_ms': 0.9}, {'hits_pct': 97.4, 'mib_tok': 62.63, 'pf_pct': 0.0, 'wait_ms': 40.2, 'routes_ms': 20.2, 'reads_ms': 19.34}, {'hits_pct': 98.8, 'mib_tok': 33.61, 'pf_pct': 0.0, 'wait_ms': 33.81, 'routes_ms': 22.95, 'reads_ms': 10.34}, {'hits_pct': 98.6, 'mib_tok': 37.16, 'pf_pct': 0.0, 'wait_ms': 30.72, 'routes_ms': 19.08, 'reads_ms': 11.17}]
+  [A1_base] 64k cold: prefill=1101.5 tok/s (ttft=59.53s) | post_dec=19.59 tok/s | iv=[{'hits_pct': 96.6, 'mib_tok': 2.12, 'pf_pct': 38.4, 'wait_ms': 0.87, 'routes_ms': 0.4, 'reads_ms': 0.47}, {'hits_pct': 94.8, 'mib_tok': 126.97, 'pf_pct': 50.5, 'wait_ms': 50.18, 'routes_ms': 13.96, 'reads_ms': 33.8}, {'hits_pct': 99.0, 'mib_tok': 29.38, 'pf_pct': 0.0, 'wait_ms': 41.67, 'routes_ms': 32.28, 'reads_ms': 8.81}, {'hits_pct': 99.2, 'mib_tok': 23.71, 'pf_pct': 0.0, 'wait_ms': 30.81, 'routes_ms': 23.15, 'reads_ms': 7.25}]
+  [A1_base] mixed 2dec+8k: dec1=8.03 (max_stall=2817.8ms) dec2=7.79 (max_stall=2817.9ms) | pref8k=421.4 tok/s (ttft=19.46s)
+
+==================== B1_exp1_3 ====================
+[B1_exp1_3] ready in 41.0s | nvme=45.9C | mem=11.74 GiB
+  [B1_exp1_3] warm code_t0: cold=15.89 w1=25.53 w2=24.26 tok/s | bat='We need answer. Classic trick: ball $0.05, ba'
+  [B1_exp1_3] bw2 agg=32.54 | bw3 agg=39.29 tok/s
+  [B1_exp1_3] 16k cold: prefill=684.3 tok/s (ttft=23.96s) | post_dec=19.95 tok/s | iv=[{'hits_pct': 68.5, 'mib_tok': 4.2, 'pf_pct': 43.9, 'wait_ms': 1.39, 'routes_ms': 0.48, 'reads_ms': 0.89}, {'hits_pct': 97.3, 'mib_tok': 63.09, 'pf_pct': 0.0, 'wait_ms': 39.77, 'routes_ms': 19.95, 'reads_ms': 19.19}, {'hits_pct': 98.7, 'mib_tok': 34.62, 'pf_pct': 0.0, 'wait_ms': 30.96, 'routes_ms': 19.96, 'reads_ms': 10.5}, {'hits_pct': 98.6, 'mib_tok': 38.1, 'pf_pct': 0.0, 'wait_ms': 33.73, 'routes_ms': 21.47, 'reads_ms': 11.76}]
+  [B1_exp1_3] 64k cold: prefill=1105.4 tok/s (ttft=59.32s) | post_dec=21.0 tok/s | iv=[{'hits_pct': 96.6, 'mib_tok': 2.34, 'pf_pct': 55.6, 'wait_ms': 0.86, 'routes_ms': 0.41, 'reads_ms': 0.43}, {'hits_pct': 94.1, 'mib_tok': 137.9, 'pf_pct': 53.4, 'wait_ms': 61.53, 'routes_ms': 13.9, 'reads_ms': 41.74}, {'hits_pct': 98.9, 'mib_tok': 29.71, 'pf_pct': 0.0, 'wait_ms': 36.52, 'routes_ms': 24.88, 'reads_ms': 11.16}, {'hits_pct': 99.2, 'mib_tok': 24.17, 'pf_pct': 0.0, 'wait_ms': 28.75, 'routes_ms': 19.51, 'reads_ms': 8.87}]
+  [B1_exp1_3] mixed 2dec+8k: dec1=7.31 (max_stall=5685.1ms) dec2=6.95 (max_stall=5685.1ms) | pref8k=361.1 tok/s (ttft=22.71s)
+
+==================== B2_exp1_2_3 ====================
+[B2_exp1_2_3] ready in 36.1s | nvme=46.9C | mem=12.28 GiB
+  [B2_exp1_2_3] warm code_t0: cold=20.56 w1=25.5 w2=27.43 tok/s | bat='We need answer. Classic trick: ball $0.05, ba'
+  [B2_exp1_2_3] bw2 agg=31.55 | bw3 agg=41.21 tok/s
+  [B2_exp1_2_3] 16k cold: prefill=688.1 tok/s (ttft=23.83s) | post_dec=22.37 tok/s | iv=[{'hits_pct': 65.5, 'mib_tok': 4.13, 'pf_pct': 44.2, 'wait_ms': 1.37, 'routes_ms': 0.45, 'reads_ms': 0.9}, {'hits_pct': 98.0, 'mib_tok': 52.73, 'pf_pct': 0.0, 'wait_ms': 37.61, 'routes_ms': 20.88, 'reads_ms': 16.16}, {'hits_pct': 98.5, 'mib_tok': 40.77, 'pf_pct': 0.0, 'wait_ms': 31.55, 'routes_ms': 18.74, 'reads_ms': 12.38}, {'hits_pct': 99.3, 'mib_tok': 19.74, 'pf_pct': 0.0, 'wait_ms': 25.35, 'routes_ms': 19.01, 'reads_ms': 6.02}]
+  [B2_exp1_2_3] 64k cold: prefill=1133.5 tok/s (ttft=57.85s) | post_dec=24.21 tok/s | iv=[{'hits_pct': 96.6, 'mib_tok': 2.36, 'pf_pct': 54.9, 'wait_ms': 0.84, 'routes_ms': 0.41, 'reads_ms': 0.41}, {'hits_pct': 94.4, 'mib_tok': 127.1, 'pf_pct': 49.6, 'wait_ms': 49.34, 'routes_ms': 13.25, 'reads_ms': 31.08}, {'hits_pct': 99.0, 'mib_tok': 28.25, 'pf_pct': 0.0, 'wait_ms': 31.23, 'routes_ms': 22.24, 'reads_ms': 8.53}, {'hits_pct': 99.3, 'mib_tok': 19.89, 'pf_pct': 0.0, 'wait_ms': 26.74, 'routes_ms': 20.24, 'reads_ms': 6.15}]
+  [B2_exp1_2_3] mixed 2dec+8k: dec1=8.29 (max_stall=3830.2ms) dec2=7.65 (max_stall=3830.1ms) | pref8k=406.3 tok/s (ttft=20.18s)
+
+==================== A2_base ====================
+[A2_base] ready in 42.0s | nvme=45.9C | mem=12.48 GiB
+  [A2_base] warm code_t0: cold=20.55 w1=25.32 w2=28.12 tok/s | bat='We need answer. Classic trick: ball $0.05, ba'
+  [A2_base] bw2 agg=32.6 | bw3 agg=41.27 tok/s
+  [A2_base] 16k cold: prefill=603.8 tok/s (ttft=27.16s) | post_dec=19.61 tok/s | iv=[{'hits_pct': 68.7, 'mib_tok': 4.15, 'pf_pct': 43.6, 'wait_ms': 1.63, 'routes_ms': 0.48, 'reads_ms': 1.12}, {'hits_pct': 97.4, 'mib_tok': 56.96, 'pf_pct': 0.0, 'wait_ms': 42.19, 'routes_ms': 20.06, 'reads_ms': 21.5}, {'hits_pct': 98.6, 'mib_tok': 39.07, 'pf_pct': 0.0, 'wait_ms': 34.21, 'routes_ms': 19.24, 'reads_ms': 14.45}, {'hits_pct': 99.1, 'mib_tok': 23.75, 'pf_pct': 0.0, 'wait_ms': 29.65, 'routes_ms': 20.43, 'reads_ms': 8.83}]
+  [A2_base] 64k cold: prefill=1127.5 tok/s (ttft=58.16s) | post_dec=21.19 tok/s | iv=[{'hits_pct': 96.2, 'mib_tok': 2.04, 'pf_pct': 38.1, 'wait_ms': 0.85, 'routes_ms': 0.41, 'reads_ms': 0.43}, {'hits_pct': 94.6, 'mib_tok': 129.79, 'pf_pct': 53.3, 'wait_ms': 51.11, 'routes_ms': 14.5, 'reads_ms': 33.3}, {'hits_pct': 99.0, 'mib_tok': 28.66, 'pf_pct': 0.0, 'wait_ms': 38.18, 'routes_ms': 28.65, 'reads_ms': 8.92}, {'hits_pct': 99.0, 'mib_tok': 30.08, 'pf_pct': 0.0, 'wait_ms': 31.65, 'routes_ms': 22.08, 'reads_ms': 9.11}]
+  [A2_base] mixed 2dec+8k: dec1=7.98 (max_stall=2666.4ms) dec2=7.78 (max_stall=2665.9ms) | pref8k=420.7 tok/s (ttft=19.49s)
+
+=== ALL ARMS COMPLETE ===

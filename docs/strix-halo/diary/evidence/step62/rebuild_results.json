@@ -1,0 +1,37 @@
+{
+  "arm": "rebuild",
+  "binary": "<work-root>/bench-ds41-step62-20261222/gufo.step62-split",
+  "instrumented": false,
+  "runs": [
+    {
+      "label": "rebuild_r1",
+      "ptok": 16438,
+      "ttft_ms": 60091.0,
+      "prefill_tps": 273.6,
+      "d1_max_ms": 5626.24,
+      "d2_max_ms": 5626.42,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_rebuild_r1.log",
+      "split_log": null
+    },
+    {
+      "label": "rebuild_r2",
+      "ptok": 16438,
+      "ttft_ms": 70648.8,
+      "prefill_tps": 232.7,
+      "d1_max_ms": 6842.63,
+      "d2_max_ms": 6842.45,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_rebuild_r2.log",
+      "split_log": null
+    },
+    {
+      "label": "rebuild_r3",
+      "ptok": 16438,
+      "ttft_ms": 71378.2,
+      "prefill_tps": 230.3,
+      "d1_max_ms": 6711.21,
+      "d2_max_ms": 6711.25,
+      "prepare_log": "<work-root>/bench-ds41-step62-20261222/prepare_rebuild_r3.log",
+      "split_log": null
+    }
+  ]
+}

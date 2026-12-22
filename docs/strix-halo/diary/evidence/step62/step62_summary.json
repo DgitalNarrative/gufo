@@ -1,0 +1,285 @@
+{
+  "protocol": "Step 62 U1 Mix16K isolated :8011, Step 48 sources + env timers, no rocprof, no EXPERT_TRACE",
+  "n_steady_layers": 420,
+  "spans": {
+    "d2h_ms": {
+      "n": 420,
+      "median": 36.576,
+      "p95": 69.406,
+      "mean": 40.029,
+      "stdev": 11.153,
+      "min": 27.044,
+      "max": 129.006
+    },
+    "counts_ms": {
+      "n": 420,
+      "median": 0.009,
+      "p95": 0.01,
+      "mean": 0.009,
+      "stdev": 0.001,
+      "min": 0.008,
+      "max": 0.016
+    },
+    "residency_ms": {
+      "n": 420,
+      "median": 0.007,
+      "p95": 0.009,
+      "mean": 0.007,
+      "stdev": 0.002,
+      "min": 0.004,
+      "max": 0.023
+    },
+    "misses_ms": {
+      "n": 420,
+      "median": 0.0,
+      "p95": 0.0,
+      "mean": 0.0,
+      "stdev": 0.0,
+      "min": 0.0,
+      "max": 0.002
+    },
+    "resolve_ms": {
+      "n": 420,
+      "median": 5.272,
+      "p95": 6.793,
+      "mean": 4.903,
+      "stdev": 1.84,
+      "min": 0.0,
+      "max": 7.247
+    },
+    "demand_ms": {
+      "n": 420,
+      "median": 0.001,
+      "p95": 0.002,
+      "mean": 0.002,
+      "stdev": 0.001,
+      "min": 0.001,
+      "max": 0.006
+    },
+    "stage_ms": {
+      "n": 420,
+      "median": 0.001,
+      "p95": 0.001,
+      "mean": 0.002,
+      "stdev": 0.022,
+      "min": 0.0,
+      "max": 0.301
+    },
+    "tables_ms": {
+      "n": 420,
+      "median": 0.013,
+      "p95": 0.017,
+      "mean": 0.013,
+      "stdev": 0.003,
+      "min": 0.004,
+      "max": 0.028
+    },
+    "h2d_ms": {
+      "n": 420,
+      "median": 0.054,
+      "p95": 0.082,
+      "mean": 0.055,
+      "stdev": 0.014,
+      "min": 0.029,
+      "max": 0.118
+    },
+    "tasks_ms": {
+      "n": 420,
+      "median": 0.013,
+      "p95": 0.02,
+      "mean": 0.014,
+      "stdev": 0.005,
+      "min": 0.007,
+      "max": 0.067
+    },
+    "plan_ms": {
+      "n": 420,
+      "median": 5.378,
+      "p95": 6.908,
+      "mean": 5.006,
+      "stdev": 1.844,
+      "min": 0.067,
+      "max": 7.348
+    },
+    "ready_to_notify_ms": {
+      "n": 420,
+      "median": 0.002,
+      "p95": 0.003,
+      "mean": 0.002,
+      "stdev": 0.001,
+      "min": 0.001,
+      "max": 0.013
+    },
+    "notify_to_wake_ms": {
+      "n": 420,
+      "median": 0.002,
+      "p95": 0.007,
+      "mean": 0.003,
+      "stdev": 0.004,
+      "min": 0.0,
+      "max": 0.06
+    },
+    "wake_to_enter_ms": {
+      "n": 420,
+      "median": 0.001,
+      "p95": 0.002,
+      "mean": 0.001,
+      "stdev": 0.001,
+      "min": 0.0,
+      "max": 0.004
+    },
+    "ready_to_enter_ms": {
+      "n": 420,
+      "median": 0.005,
+      "p95": 0.011,
+      "mean": 0.006,
+      "stdev": 0.004,
+      "min": 0.003,
+      "max": 0.063
+    },
+    "read_wait_ms": {
+      "n": 420,
+      "median": 188.097,
+      "p95": 300.189,
+      "mean": 188.636,
+      "stdev": 67.969,
+      "min": 45.831,
+      "max": 378.878
+    }
+  },
+  "func_share": {
+    "counts_ms": {
+      "median_ms": 0.009,
+      "p95_ms": 0.01,
+      "share_of_plan": 0.0017
+    },
+    "residency_ms": {
+      "median_ms": 0.007,
+      "p95_ms": 0.009,
+      "share_of_plan": 0.0013
+    },
+    "misses_ms": {
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
+      "share_of_plan": 0.0
+    },
+    "resolve_ms": {
+      "median_ms": 5.272,
+      "p95_ms": 6.793,
+      "share_of_plan": 0.9803
+    },
+    "demand_ms": {
+      "median_ms": 0.001,
+      "p95_ms": 0.002,
+      "share_of_plan": 0.0002
+    },
+    "stage_ms": {
+      "median_ms": 0.001,
+      "p95_ms": 0.001,
+      "share_of_plan": 0.0002
+    },
+    "tables_ms": {
+      "median_ms": 0.013,
+      "p95_ms": 0.017,
+      "share_of_plan": 0.0024
+    },
+    "h2d_ms": {
+      "median_ms": 0.054,
+      "p95_ms": 0.082,
+      "share_of_plan": 0.01
+    },
+    "tasks_ms": {
+      "median_ms": 0.013,
+      "p95_ms": 0.02,
+      "share_of_plan": 0.0024
+    }
+  },
+  "plan_ms": {
+    "n": 420,
+    "median": 5.378,
+    "p95": 6.908,
+    "mean": 5.006,
+    "stdev": 1.844,
+    "min": 0.067,
+    "max": 7.348
+  },
+  "resolve_share_of_plan": 0.9803,
+  "host_except_resolve_ms": {
+    "n": 420,
+    "median": 0.099,
+    "p95": 0.137,
+    "mean": 0.103,
+    "stdev": 0.029,
+    "min": 0.056,
+    "max": 0.418
+  },
+  "ready_to_enter_ms": {
+    "n": 420,
+    "median": 0.005,
+    "p95": 0.011,
+    "mean": 0.006,
+    "stdev": 0.004,
+    "min": 0.003,
+    "max": 0.063
+  },
+  "instrumented_pass_proxy_ms": {
+    "n": 21,
+    "median": 5160.005,
+    "p95": 6637.49,
+    "mean": 5284.896,
+    "stdev": 650.723,
+    "min": 4238.66,
+    "max": 6659.73
+  },
+  "resolve20_ms": 105.44,
+  "plan20_ms": 107.56,
+  "resolve_share_of_instrumented_pass": 0.0204,
+  "resolve_share_of_step57_pass": 0.0266,
+  "baseline_pass20_read_wait_ms": {
+    "n": 21,
+    "median": 2931.283,
+    "p95": 3835.762,
+    "mean": 2982.754,
+    "stdev": 401.673,
+    "min": 2400.943,
+    "max": 3884.147
+  },
+  "ttft": {
+    "baseline_step48": {
+      "n": 3,
+      "median": 58611.7,
+      "p95": 61159.6,
+      "mean": 58384.0,
+      "stdev": 2364.714,
+      "min": 55380.7,
+      "max": 61159.6
+    },
+    "rebuild_env_off": {
+      "n": 3,
+      "median": 70648.8,
+      "p95": 71378.2,
+      "mean": 67372.667,
+      "stdev": 5157.519,
+      "min": 60091.0,
+      "max": 71378.2
+    },
+    "split_env_on": {
+      "n": 3,
+      "median": 71139.3,
+      "p95": 71466.5,
+      "mean": 71053.6,
+      "stdev": 377.02,
+      "min": 70555.0,
+      "max": 71466.5
+    },
+    "split_minus_rebuild_r2r3_ms": 125.8,
+    "rebuild_r1_ms": 60091.0
+  },
+  "numeric_gate": {
+    "resolve_ge_50pct_plan": true,
+    "resolve_ge_2pct_step57_pass": true,
+    "resolve_ge_2pct_instrumented_pass": true
+  },
+  "decision": "NO-GO",
+  "reason": "Resolve is 98% of measured plan and ~2.0-2.7% of 2048-pass wall, but it is the necessary prefetch-stop wait. ready_to_enter is 0.005 ms. Remaining host work is 0.099 ms. Shrinking Resolve delays or races uring demand submit and changes store order. Close U1."
+}

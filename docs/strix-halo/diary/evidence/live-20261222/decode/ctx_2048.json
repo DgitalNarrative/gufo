@@ -1,0 +1,19 @@
+{
+  "name": "ctx_2048",
+  "wall_s": 14.9,
+  "content": "O caderno tem 46 registos (00000 a 00045) em que cada lote fica na prateleira de número igual ao lote módulo 40, no armazém norte, sem preços nem nomes de produto.",
+  "reasoning_chars": 0,
+  "faults": 0,
+  "n_comp": 1,
+  "prompt_tokens": "2065",
+  "cached_tokens": "0",
+  "generated_tokens": "54",
+  "prefill_tps": "171.5",
+  "decode_tps": "18.9",
+  "ttft_ms": "12043.4",
+  "acceptance_pct": "63.6",
+  "batch_width": "1",
+  "cache_reuse": "none",
+  "finish": "stop",
+  "status": "200"
+}

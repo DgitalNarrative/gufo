@@ -1,0 +1,453 @@
+{
+  "arm": "D3_combo",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "3",
+    "DS41_PREDICT_ALL_WIDE": "1",
+    "DS41_PF_SLOTS": "32",
+    "DS41_PF_ORDER_FREQ": "1",
+    "DS41_GEMV_WIDE_S4": "1"
+  },
+  "nvme_start_c": 46.85,
+  "gtt_start_gib": 97.43,
+  "mem_start_gib": 13.07,
+  "quality_bat": {
+    "pass_005": true,
+    "sha256": "86670f4ac1755539",
+    "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need concise.$0.05 (5 cents)."
+  },
+  "solo_warm": {
+    "cold_tps": 15.93,
+    "warm1_tps": 25.52,
+    "warm2_tps": 23.86,
+    "cold_sha256": "0702208ce9ddc510",
+    "warm1_sha256": "bc94a31c46c7001c",
+    "warm2_sha256": "3995c7d8127f390b",
+    "intervals": [
+      {
+        "hits_pct": 48.3,
+        "mib_tok": 385.39,
+        "pf_pct": 64.3,
+        "wait_ms": 109.05,
+        "routes_ms": 4.82,
+        "reads_ms": 100.24
+      },
+      {
+        "hits_pct": 83.8,
+        "mib_tok": 215.79,
+        "pf_pct": 51.8,
+        "wait_ms": 75.73,
+        "routes_ms": 14.28,
+        "reads_ms": 58.05
+      },
+      {
+        "hits_pct": 98.2,
+        "mib_tok": 52.21,
+        "pf_pct": 0.0,
+        "wait_ms": 34.19,
+        "routes_ms": 17.95,
+        "reads_ms": 15.75
+      },
+      {
+        "hits_pct": 97.7,
+        "mib_tok": 65.99,
+        "pf_pct": 0.0,
+        "wait_ms": 58.5,
+        "routes_ms": 37.27,
+        "reads_ms": 20.1
+      },
+      {
+        "hits_pct": 98.2,
+        "mib_tok": 54.81,
+        "pf_pct": 0.0,
+        "wait_ms": 61.37,
+        "routes_ms": 43.39,
+        "reads_ms": 16.82
+      },
+      {
+        "hits_pct": 99.1,
+        "mib_tok": 26.22,
+        "pf_pct": 0.0,
+        "wait_ms": 42.74,
+        "routes_ms": 34.05,
+        "reads_ms": 7.95
+      },
+      {
+        "hits_pct": 99.3,
+        "mib_tok": 21.97,
+        "pf_pct": 0.0,
+        "wait_ms": 28.84,
+        "routes_ms": 21.81,
+        "reads_ms": 6.64
+      },
+      {
+        "hits_pct": 98.7,
+        "mib_tok": 30.7,
+        "pf_pct": 0.0,
+        "wait_ms": 29.06,
+        "routes_ms": 19.37,
+        "reads_ms": 9.33
+      },
+      {
+        "hits_pct": 97.2,
+        "mib_tok": 72.37,
+        "pf_pct": 0.0,
+        "wait_ms": 38.02,
+        "routes_ms": 15.47,
+        "reads_ms": 21.94
+      },
+      {
+        "hits_pct": 99.2,
+        "mib_tok": 22.81,
+        "pf_pct": 0.0,
+        "wait_ms": 22.02,
+        "routes_ms": 14.82,
+        "reads_ms": 6.91
+      },
+      {
+        "hits_pct": 99.2,
+        "mib_tok": 22.92,
+        "pf_pct": 0.0,
+        "wait_ms": 29.61,
+        "routes_ms": 22.13,
+        "reads_ms": 7.1
+      },
+      {
+        "hits_pct": 99.2,
+        "mib_tok": 24.71,
+        "pf_pct": 0.0,
+        "wait_ms": 31.31,
+        "routes_ms": 23.31,
+        "reads_ms": 7.57
+      },
+      {
+        "hits_pct": 99.3,
+        "mib_tok": 18.34,
+        "pf_pct": 0.0,
+        "wait_ms": 25.57,
+        "routes_ms": 19.65,
+        "reads_ms": 5.6
+      },
+      {
+        "hits_pct": 99.4,
+        "mib_tok": 17.0,
+        "pf_pct": 0.0,
+        "wait_ms": 27.53,
+        "routes_ms": 21.97,
+        "reads_ms": 5.22
+      }
+    ],
+    "telemetry": {
+      "gpu_busy_mean_pct": 67.1,
+      "gpu_busy_p95_pct": 89.0,
+      "nvme_mb_s_mean": 1638.9,
+      "nvme_mb_s_peak": 3680.7,
+      "nvme_read_gib": 75.8,
+      "nvme_temp_max_c": 47.9,
+      "gtt_max_gib": 97.66,
+      "mem_avail_min_gib": 12.64
+    }
+  },
+  "bw2": {
+    "s1_tps": 15.59,
+    "s2_tps": 15.59,
+    "agg_tps": 31.18,
+    "s1_sha256": "af758db8417ea653",
+    "s2_sha256": "859452cb6919d6a6",
+    "telemetry": {
+      "gpu_busy_mean_pct": 62.8,
+      "gpu_busy_p95_pct": 89.0,
+      "nvme_mb_s_mean": 2044.9,
+      "nvme_mb_s_peak": 3556.3,
+      "nvme_read_gib": 44.65,
+      "nvme_temp_max_c": 44.9,
+      "gtt_max_gib": 97.66,
+      "mem_avail_min_gib": 12.67
+    }
+  },
+  "bw3": {
+    "s1_tps": 13.49,
+    "s2_tps": 13.54,
+    "s3_tps": 14.97,
+    "agg_tps": 42.0,
+    "s1_sha256": "9a36884593755e21",
+    "s2_sha256": "971dfab3a971a140",
+    "s3_sha256": "95b4c906b4ec7b56",
+    "telemetry": {
+      "gpu_busy_mean_pct": 72.2,
+      "gpu_busy_p95_pct": 91.0,
+      "nvme_mb_s_mean": 1717.5,
+      "nvme_mb_s_peak": 3593.6,
+      "nvme_read_gib": 34.07,
+      "nvme_temp_max_c": 43.9,
+      "gtt_max_gib": 97.66,
+      "mem_avail_min_gib": 12.62
+    }
+  },
+  "prefill_16k": {
+    "ptok": 16398,
+    "ttft_ms": 23088.6,
+    "prefill_tps": 710.2,
+    "post_decode_tps": 20.49,
+    "intervals": [
+      {
+        "hits_pct": 67.2,
+        "mib_tok": 4.19,
+        "pf_pct": 43.3,
+        "wait_ms": 1.41,
+        "routes_ms": 0.49,
+        "reads_ms": 0.9
+      },
+      {
+        "hits_pct": 97.8,
+        "mib_tok": 58.85,
+        "pf_pct": 0.0,
+        "wait_ms": 41.44,
+        "routes_ms": 22.73,
+        "reads_ms": 17.98
+      },
+      {
+        "hits_pct": 98.5,
+        "mib_tok": 41.14,
+        "pf_pct": 0.0,
+        "wait_ms": 33.3,
+        "routes_ms": 20.27,
+        "reads_ms": 12.54
+      },
+      {
+        "hits_pct": 99.0,
+        "mib_tok": 27.97,
+        "pf_pct": 0.0,
+        "wait_ms": 28.56,
+        "routes_ms": 19.75,
+        "reads_ms": 8.42
+      }
+    ],
+    "telemetry": {
+      "gpu_busy_mean_pct": 65.0,
+      "gpu_busy_p95_pct": 89.0,
+      "nvme_mb_s_mean": 2505.1,
+      "nvme_mb_s_peak": 3618.9,
+      "nvme_read_gib": 74.22,
+      "nvme_temp_max_c": 44.9,
+      "gtt_max_gib": 100.93,
+      "mem_avail_min_gib": 8.8
+    }
+  },
+  "prefill_64k": {
+    "ptok": 65573,
+    "ttft_ms": 58182.0,
+    "prefill_tps": 1127.0,
+    "post_decode_tps": 20.89,
+    "intervals": [
+      {
+        "hits_pct": 96.7,
+        "mib_tok": 2.34,
+        "pf_pct": 55.3,
+        "wait_ms": 0.85,
+        "routes_ms": 0.41,
+        "reads_ms": 0.42
+      },
+      {
+        "hits_pct": 94.4,
+        "mib_tok": 128.35,
+        "pf_pct": 53.0,
+        "wait_ms": 50.42,
+        "routes_ms": 13.74,
+        "reads_ms": 31.68
+      },
+      {
+        "hits_pct": 98.5,
+        "mib_tok": 41.49,
+        "pf_pct": 0.0,
+        "wait_ms": 36.95,
+        "routes_ms": 23.67,
+        "reads_ms": 12.73
+      },
+      {
+        "hits_pct": 99.2,
+        "mib_tok": 22.33,
+        "pf_pct": 0.0,
+        "wait_ms": 30.09,
+        "routes_ms": 22.78,
+        "reads_ms": 6.92
+      }
+    ],
+    "telemetry": {
+      "gpu_busy_mean_pct": 81.0,
+      "gpu_busy_p95_pct": 95.0,
+      "nvme_mb_s_mean": 2569.5,
+      "nvme_mb_s_peak": 3554.9,
+      "nvme_read_gib": 164.0,
+      "nvme_temp_max_c": 44.9,
+      "gtt_max_gib": 100.97,
+      "mem_avail_min_gib": 8.14
+    }
+  },
+  "mixed_2dec_1pref8k": {
+    "dec1": {
+      "tps": 8.39,
+      "p50": 0.0,
+      "p99": 1821.8,
+      "max_stall_ms": 2339.3
+    },
+    "dec2": {
+      "tps": 7.91,
+      "p50": 0.0,
+      "p99": 1821.9,
+      "max_stall_ms": 2339.3
+    },
+    "prefill": {
+      "ptok": 8200,
+      "ttft_ms": 18832.0,
+      "prefill_tps": 435.4
+    },
+    "max_stall_ms": 2339.3,
+    "intervals": [
+      {
+        "hits_pct": 96.8,
+        "mib_tok": 4.38,
+        "pf_pct": 35.2,
+        "wait_ms": 1.76,
+        "routes_ms": 0.7,
+        "reads_ms": 1.01
+      },
+      {
+        "hits_pct": 97.4,
+        "mib_tok": 5.78,
+        "pf_pct": 48.4,
+        "wait_ms": 1.84,
+        "routes_ms": 0.5,
+        "reads_ms": 1.24
+      },
+      {
+        "hits_pct": 98.6,
+        "mib_tok": 5.06,
+        "pf_pct": 47.2,
+        "wait_ms": 1.6,
+        "routes_ms": 0.49,
+        "reads_ms": 1.03
+      },
+      {
+        "hits_pct": 98.8,
+        "mib_tok": 4.84,
+        "pf_pct": 50.5,
+        "wait_ms": 1.52,
+        "routes_ms": 0.48,
+        "reads_ms": 0.96
+      },
+      {
+        "hits_pct": 96.9,
+        "mib_tok": 289.04,
+        "pf_pct": 43.1,
+        "wait_ms": 96.44,
+        "routes_ms": 20.0,
+        "reads_ms": 72.96
+      },
+      {
+        "hits_pct": 97.9,
+        "mib_tok": 56.37,
+        "pf_pct": 0.0,
+        "wait_ms": 26.76,
+        "routes_ms": 9.13,
+        "reads_ms": 17.2
+      },
+      {
+        "hits_pct": 98.7,
+        "mib_tok": 34.59,
+        "pf_pct": 0.0,
+        "wait_ms": 22.66,
+        "routes_ms": 11.77,
+        "reads_ms": 10.54
+      },
+      {
+        "hits_pct": 98.7,
+        "mib_tok": 34.51,
+        "pf_pct": 0.0,
+        "wait_ms": 22.63,
+        "routes_ms": 11.66,
+        "reads_ms": 10.65
+      },
+      {
+        "hits_pct": 99.2,
+        "mib_tok": 21.85,
+        "pf_pct": 0.0,
+        "wait_ms": 19.99,
+        "routes_ms": 13.01,
+        "reads_ms": 6.63
+      },
+      {
+        "hits_pct": 98.9,
+        "mib_tok": 28.78,
+        "pf_pct": 0.0,
+        "wait_ms": 20.58,
+        "routes_ms": 11.51,
+        "reads_ms": 8.77
+      },
+      {
+        "hits_pct": 97.4,
+        "mib_tok": 69.59,
+        "pf_pct": 0.0,
+        "wait_ms": 36.15,
+        "routes_ms": 14.82,
+        "reads_ms": 20.77
+      },
+      {
+        "hits_pct": 97.3,
+        "mib_tok": 72.56,
+        "pf_pct": 0.0,
+        "wait_ms": 34.44,
+        "routes_ms": 12.19,
+        "reads_ms": 21.76
+      },
+      {
+        "hits_pct": 98.1,
+        "mib_tok": 50.8,
+        "pf_pct": 0.0,
+        "wait_ms": 29.28,
+        "routes_ms": 13.41,
+        "reads_ms": 15.42
+      },
+      {
+        "hits_pct": 99.0,
+        "mib_tok": 26.07,
+        "pf_pct": 0.0,
+        "wait_ms": 20.79,
+        "routes_ms": 12.6,
+        "reads_ms": 7.88
+      },
+      {
+        "hits_pct": 98.8,
+        "mib_tok": 33.41,
+        "pf_pct": 0.0,
+        "wait_ms": 29.99,
+        "routes_ms": 19.42,
+        "reads_ms": 10.15
+      }
+    ],
+    "telemetry": {
+      "gpu_busy_mean_pct": 69.7,
+      "gpu_busy_p95_pct": 85.0,
+      "nvme_mb_s_mean": 2281.7,
+      "nvme_mb_s_peak": 3663.8,
+      "nvme_read_gib": 89.49,
+      "nvme_temp_max_c": 43.9,
+      "gtt_max_gib": 97.95,
+      "mem_avail_min_gib": 11.66
+    }
+  },
+  "nvme_end_c": 42.85,
+  "gtt_end_gib": 97.94,
+  "mem_end_gib": 11.8,
+  "cache_totals": {
+    "route_hits_pct": 91.8,
+    "mib_read_tok": 5.23,
+    "wait_ms_tok": 2.28,
+    "routes_ms_tok": 1.0,
+    "reads_ms_tok": 1.22,
+    "alloc_gib": 80.0,
+    "prefetched_gib": 204.79,
+    "dropped_gib": 0.88,
+    "direct_reads": 752243,
+    "buffered_reads": 0
+  }
+}

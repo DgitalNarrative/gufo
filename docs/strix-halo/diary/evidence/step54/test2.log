@@ -1,0 +1,123 @@
+
+==================== T2_R1_BASE_cap3 (BASE_cap3) ====================
+[T2_R1_BASE_cap3] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '3'} | nvme=45.9C | gtt=97.43G | mem=12.95G
+  [T2_R1_BASE_cap3] 64k (pt=65549): pref=1029.4 dec=19.58 | tel={'gpu_mean': 74.4, 'nvme_mean_mb_s': 2237.3, 'nvme_peak_mb_s': 3409.9, 'nvme_anomaly': False, 'nvme_read_gib': 156.27, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.42}
+  [T2_R1_BASE_cap3] 100k (pt=100031): pref=1136.6 dec=23.29 | tel={'gpu_mean': 79.8, 'nvme_mean_mb_s': 1844.7, 'nvme_peak_mb_s': 3610.7, 'nvme_anomaly': False, 'nvme_read_gib': 170.28, 'temp_max_c': 44.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.71}
+  [T2_R1_BASE_cap3] mix8k (pt=8212): stall=3083.5ms p95=449.0ms p99=1767.1ms dec=14.01 pref=260.4 tel={'gpu_mean': 57.6, 'nvme_mean_mb_s': 2580.6, 'nvme_peak_mb_s': 3608.3, 'nvme_anomaly': False, 'nvme_read_gib': 129.59, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.42}
+  [T2_R1_BASE_cap3] mix16k (pt=16402): stall=2691.4ms p95=475.8ms p99=2060.2ms dec=14.07 pref=487.1 tel={'gpu_mean': 66.8, 'nvme_mean_mb_s': 2332.2, 'nvme_peak_mb_s': 3683.3, 'nvme_anomaly': False, 'nvme_read_gib': 130.85, 'temp_max_c': 46.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 12.39}
+  [T2_R1_BASE_cap3] cls6: hits=90.54% end_st=100 peak_st=133 replay(miss=2273 rec=7 evS=833 uring=8438.6ms) | total(rep_rcyc=76, rep_rc=0, wide_rc=0)
+
+==================== T2_R1_A20 (A20) ====================
+[T2_R1_A20] ready in 35.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20'} | nvme=46.9C | gtt=97.43G | mem=13.24G
+  [T2_R1_A20] 64k (pt=65549): pref=1052.5 dec=19.81 | tel={'gpu_mean': 76.7, 'nvme_mean_mb_s': 2329.3, 'nvme_peak_mb_s': 3586.5, 'nvme_anomaly': False, 'nvme_read_gib': 159.81, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.9}
+  [T2_R1_A20] 100k (pt=100031): pref=1165.5 dec=21.89 | tel={'gpu_mean': 81.2, 'nvme_mean_mb_s': 1864.3, 'nvme_peak_mb_s': 3564.0, 'nvme_anomaly': False, 'nvme_read_gib': 168.5, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.48}
+  [T2_R1_A20] mix8k (pt=8212): stall=2547.6ms p95=427.7ms p99=2267.6ms dec=14.06 pref=260.9 tel={'gpu_mean': 57.6, 'nvme_mean_mb_s': 2536.8, 'nvme_peak_mb_s': 3697.0, 'nvme_anomaly': False, 'nvme_read_gib': 131.82, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.99}
+  [T2_R1_A20] mix16k (pt=16402): stall=2936.0ms p95=452.3ms p99=2017.9ms dec=14.2 pref=498.5 tel={'gpu_mean': 67.5, 'nvme_mean_mb_s': 2279.2, 'nvme_peak_mb_s': 3685.8, 'nvme_anomaly': False, 'nvme_read_gib': 128.17, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 12.1}
+  [T2_R1_A20] cls6: hits=90.43% end_st=112 peak_st=143 replay(miss=2311 rec=8 evS=860 uring=8250.8ms) | total(rep_rcyc=211, rep_rc=0, wide_rc=0)
+
+==================== T2_R1_A20_SS (A20_SS) ====================
+[T2_R1_A20_SS] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=41.9C | gtt=97.43G | mem=13.09G
+  [T2_R1_A20_SS] 64k (pt=65549): pref=1055.4 dec=20.42 | tel={'gpu_mean': 75.9, 'nvme_mean_mb_s': 2328.1, 'nvme_peak_mb_s': 3564.2, 'nvme_anomaly': False, 'nvme_read_gib': 157.94, 'temp_max_c': 42.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.69}
+  [T2_R1_A20_SS] 100k (pt=100031): pref=1162.1 dec=21.91 | tel={'gpu_mean': 80.7, 'nvme_mean_mb_s': 1880.7, 'nvme_peak_mb_s': 3600.7, 'nvme_anomaly': False, 'nvme_read_gib': 170.14, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.57}
+  [T2_R1_A20_SS] mix8k (pt=8212): stall=2661.3ms p95=469.1ms p99=2233.8ms dec=13.97 pref=259.9 tel={'gpu_mean': 56.8, 'nvme_mean_mb_s': 2584.0, 'nvme_peak_mb_s': 3655.5, 'nvme_anomaly': False, 'nvme_read_gib': 134.32, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.98}
+  [T2_R1_A20_SS] mix16k (pt=16402): stall=2855.7ms p95=473.5ms p99=1985.9ms dec=13.93 pref=497.3 tel={'gpu_mean': 67.8, 'nvme_mean_mb_s': 2305.2, 'nvme_peak_mb_s': 3678.2, 'nvme_anomaly': False, 'nvme_read_gib': 131.69, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.89}
+  [T2_R1_A20_SS] cls6: hits=90.24% end_st=117 peak_st=145 replay(miss=2309 rec=15 evS=851 uring=8277.6ms) | total(rep_rcyc=639, rep_rc=200, wide_rc=0)
+
+==================== T2_R1_A15_SS (A15_SS) ====================
+[T2_R1_A15_SS] ready in 37.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '15', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=46.9C | gtt=97.43G | mem=12.67G
+  [T2_R1_A15_SS] 64k (pt=65549): pref=1048.4 dec=22.9 | tel={'gpu_mean': 75.7, 'nvme_mean_mb_s': 2316.5, 'nvme_peak_mb_s': 3615.2, 'nvme_anomaly': False, 'nvme_read_gib': 156.81, 'temp_max_c': 47.9, 'gtt_max_gib': 100.93, 'mem_min_gib': 8.32}
+  [T2_R1_A15_SS] 100k (pt=100031): pref=1162.7 dec=23.69 | tel={'gpu_mean': 81.2, 'nvme_mean_mb_s': 1890.7, 'nvme_peak_mb_s': 3606.1, 'nvme_anomaly': False, 'nvme_read_gib': 170.82, 'temp_max_c': 44.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.09}
+  [T2_R1_A15_SS] mix8k (pt=8212): stall=2726.7ms p95=396.6ms p99=2131.8ms dec=13.83 pref=257.8 tel={'gpu_mean': 57.5, 'nvme_mean_mb_s': 2562.5, 'nvme_peak_mb_s': 3603.2, 'nvme_anomaly': False, 'nvme_read_gib': 131.47, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.09}
+  [T2_R1_A15_SS] mix16k (pt=16402): stall=2737.5ms p95=449.7ms p99=2054.8ms dec=14.06 pref=495.5 tel={'gpu_mean': 67.0, 'nvme_mean_mb_s': 2314.9, 'nvme_peak_mb_s': 3673.5, 'nvme_anomaly': False, 'nvme_read_gib': 129.4, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 12.08}
+  [T2_R1_A15_SS] cls6: hits=90.76% end_st=99 peak_st=107 replay(miss=2227 rec=1 evS=830 uring=7980.2ms) | total(rep_rcyc=660, rep_rc=200, wide_rc=0)
+
+==================== T2_R1_A20_SS_OWN (A20_SS_OWN) ====================
+[T2_R1_A20_SS_OWN] ready in 37.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft_own'} | nvme=39.9C | gtt=97.43G | mem=12.68G
+  [T2_R1_A20_SS_OWN] 64k (pt=65549): pref=1040.1 dec=20.58 | tel={'gpu_mean': 75.0, 'nvme_mean_mb_s': 2315.4, 'nvme_peak_mb_s': 3626.4, 'nvme_anomaly': False, 'nvme_read_gib': 159.19, 'temp_max_c': 43.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.47}
+  [T2_R1_A20_SS_OWN] 100k (pt=100031): pref=1155.3 dec=22.72 | tel={'gpu_mean': 80.6, 'nvme_mean_mb_s': 1877.4, 'nvme_peak_mb_s': 3507.0, 'nvme_anomaly': False, 'nvme_read_gib': 171.31, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.38}
+  [T2_R1_A20_SS_OWN] mix8k (pt=8212): stall=2625.3ms p95=531.5ms p99=2342.0ms dec=14.16 pref=262.4 tel={'gpu_mean': 56.8, 'nvme_mean_mb_s': 2576.3, 'nvme_peak_mb_s': 3715.1, 'nvme_anomaly': False, 'nvme_read_gib': 131.44, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.96}
+  [T2_R1_A20_SS_OWN] mix16k (pt=16402): stall=2862.1ms p95=523.1ms p99=2011.5ms dec=14.29 pref=501.4 tel={'gpu_mean': 67.9, 'nvme_mean_mb_s': 2300.8, 'nvme_peak_mb_s': 3687.5, 'nvme_anomaly': False, 'nvme_read_gib': 126.41, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.92}
+  [T2_R1_A20_SS_OWN] cls6: hits=89.76% end_st=127 peak_st=143 replay(miss=2367 rec=5 evS=891 uring=8469.1ms) | total(rep_rcyc=175, rep_rc=200, wide_rc=0)
+
+==================== T2_R2_A20_SS_OWN (A20_SS_OWN) ====================
+[T2_R2_A20_SS_OWN] ready in 37.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft_own'} | nvme=46.9C | gtt=97.43G | mem=12.88G
+  [T2_R2_A20_SS_OWN] 64k (pt=65549): pref=1054.8 dec=20.72 | tel={'gpu_mean': 76.2, 'nvme_mean_mb_s': 2350.3, 'nvme_peak_mb_s': 3566.8, 'nvme_anomaly': False, 'nvme_read_gib': 159.56, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.46}
+  [T2_R2_A20_SS_OWN] 100k (pt=100031): pref=1151.7 dec=23.67 | tel={'gpu_mean': 80.5, 'nvme_mean_mb_s': 1874.3, 'nvme_peak_mb_s': 3578.1, 'nvme_anomaly': False, 'nvme_read_gib': 170.99, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.14}
+  [T2_R2_A20_SS_OWN] mix8k (pt=8212): stall=2689.5ms p95=489.8ms p99=2209.5ms dec=13.41 pref=258.4 tel={'gpu_mean': 56.5, 'nvme_mean_mb_s': 2570.7, 'nvme_peak_mb_s': 3760.9, 'nvme_anomaly': False, 'nvme_read_gib': 134.56, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.0}
+  [T2_R2_A20_SS_OWN] mix16k (pt=16402): stall=2884.6ms p95=502.1ms p99=2012.9ms dec=14.14 pref=496.9 tel={'gpu_mean': 67.8, 'nvme_mean_mb_s': 2292.2, 'nvme_peak_mb_s': 3669.4, 'nvme_anomaly': False, 'nvme_read_gib': 128.48, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.81}
+  [T2_R2_A20_SS_OWN] cls6: hits=90.24% end_st=119 peak_st=145 replay(miss=2330 rec=15 evS=861 uring=8328.8ms) | total(rep_rcyc=138, rep_rc=200, wide_rc=0)
+
+==================== T2_R2_A15_SS (A15_SS) ====================
+[T2_R2_A15_SS] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '15', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=41.9C | gtt=97.43G | mem=12.59G
+  [T2_R2_A15_SS] 64k (pt=65549): pref=1065.1 dec=21.09 | tel={'gpu_mean': 76.2, 'nvme_mean_mb_s': 2366.0, 'nvme_peak_mb_s': 3636.6, 'nvme_anomaly': False, 'nvme_read_gib': 158.43, 'temp_max_c': 42.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.4}
+  [T2_R2_A15_SS] 100k (pt=100031): pref=1167.0 dec=21.14 | tel={'gpu_mean': 81.2, 'nvme_mean_mb_s': 1866.3, 'nvme_peak_mb_s': 3565.8, 'nvme_anomaly': False, 'nvme_read_gib': 169.28, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.17}
+  [T2_R2_A15_SS] mix8k (pt=8212): stall=2672.4ms p95=522.1ms p99=2074.5ms dec=13.63 pref=260.1 tel={'gpu_mean': 55.8, 'nvme_mean_mb_s': 2587.8, 'nvme_peak_mb_s': 3627.0, 'nvme_anomaly': False, 'nvme_read_gib': 134.46, 'temp_max_c': 44.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.6}
+  [T2_R2_A15_SS] mix16k (pt=16402): stall=2815.2ms p95=460.3ms p99=2113.7ms dec=14.0 pref=491.1 tel={'gpu_mean': 67.4, 'nvme_mean_mb_s': 2307.0, 'nvme_peak_mb_s': 3646.8, 'nvme_anomaly': False, 'nvme_read_gib': 133.35, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.72}
+  [T2_R2_A15_SS] cls6: hits=90.62% end_st=99 peak_st=107 replay(miss=2236 rec=3 evS=825 uring=8063.9ms) | total(rep_rcyc=717, rep_rc=200, wide_rc=0)
+
+==================== T2_R2_A20_SS (A20_SS) ====================
+[T2_R2_A20_SS] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=46.9C | gtt=97.43G | mem=12.71G
+  [T2_R2_A20_SS] 64k (pt=65549): pref=1099.9 dec=22.82 | tel={'gpu_mean': 78.9, 'nvme_mean_mb_s': 2441.8, 'nvme_peak_mb_s': 3659.8, 'nvme_anomaly': False, 'nvme_read_gib': 158.21, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.5}
+  [T2_R2_A20_SS] 100k (pt=100031): pref=1165.8 dec=22.26 | tel={'gpu_mean': 81.5, 'nvme_mean_mb_s': 1866.0, 'nvme_peak_mb_s': 3605.7, 'nvme_anomaly': False, 'nvme_read_gib': 168.54, 'temp_max_c': 43.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.36}
+  [T2_R2_A20_SS] mix8k (pt=8212): stall=2496.5ms p95=560.8ms p99=2277.1ms dec=14.26 pref=262.5 tel={'gpu_mean': 56.6, 'nvme_mean_mb_s': 2590.4, 'nvme_peak_mb_s': 3710.5, 'nvme_anomaly': False, 'nvme_read_gib': 131.17, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.11}
+  [T2_R2_A20_SS] mix16k (pt=16402): stall=2890.8ms p95=455.8ms p99=2066.8ms dec=14.2 pref=498.8 tel={'gpu_mean': 66.8, 'nvme_mean_mb_s': 2316.4, 'nvme_peak_mb_s': 3684.0, 'nvme_anomaly': False, 'nvme_read_gib': 129.85, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 12.06}
+  [T2_R2_A20_SS] cls6: hits=89.89% end_st=126 peak_st=143 replay(miss=2328 rec=8 evS=869 uring=8367.8ms) | total(rep_rcyc=699, rep_rc=200, wide_rc=0)
+
+==================== T2_R2_A20 (A20) ====================
+[T2_R2_A20] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20'} | nvme=41.9C | gtt=97.43G | mem=12.84G
+  [T2_R2_A20] 64k (pt=65549): pref=1060.6 dec=20.9 | tel={'gpu_mean': 76.1, 'nvme_mean_mb_s': 2335.9, 'nvme_peak_mb_s': 3642.4, 'nvme_anomaly': False, 'nvme_read_gib': 158.08, 'temp_max_c': 42.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.2}
+  [T2_R2_A20] 100k (pt=100031): pref=1147.9 dec=21.09 | tel={'gpu_mean': 79.6, 'nvme_mean_mb_s': 1809.5, 'nvme_peak_mb_s': 3023.7, 'nvme_anomaly': True, 'nvme_read_gib': 166.9, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.01}
+  [T2_R2_A20] mix8k (pt=8212): stall=3080.7ms p95=533.3ms p99=2689.6ms dec=12.48 pref=224.1 tel={'gpu_mean': 51.2, 'nvme_mean_mb_s': 2156.7, 'nvme_peak_mb_s': 2998.1, 'nvme_anomaly': True, 'nvme_read_gib': 126.91, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.81}
+  [T2_R2_A20] mix16k (pt=16402): stall=3397.3ms p95=514.4ms p99=2347.2ms dec=12.67 pref=445.5 tel={'gpu_mean': 60.5, 'nvme_mean_mb_s': 1981.6, 'nvme_peak_mb_s': 3029.9, 'nvme_anomaly': True, 'nvme_read_gib': 122.97, 'temp_max_c': 46.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.7}
+  [T2_R2_A20] WARNING: NVMe peak anomaly (<3250.0 MB/s) in ['c100k', 'mix8k', 'mix16k']!
+  [T2_R2_A20] cls6: hits=90.26% end_st=125 peak_st=143 replay(miss=2325 rec=2 evS=870 uring=9469.9ms) | total(rep_rcyc=152, rep_rc=0, wide_rc=0)
+
+==================== T2_R2_BASE_cap3 (BASE_cap3) ====================
+[T2_R2_BASE_cap3] ready in 35.0s | env={'DS41_STEAL_CAP_GIB': '3'} | nvme=47.9C | gtt=97.43G | mem=12.55G
+  [T2_R2_BASE_cap3] 64k (pt=65549): pref=1056.0 dec=22.36 | tel={'gpu_mean': 75.8, 'nvme_mean_mb_s': 2345.2, 'nvme_peak_mb_s': 3590.2, 'nvme_anomaly': False, 'nvme_read_gib': 157.3, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.21}
+  [T2_R2_BASE_cap3] 100k (pt=100031): pref=1169.4 dec=22.12 | tel={'gpu_mean': 81.3, 'nvme_mean_mb_s': 1866.2, 'nvme_peak_mb_s': 3593.8, 'nvme_anomaly': False, 'nvme_read_gib': 168.63, 'temp_max_c': 44.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.1}
+  [T2_R2_BASE_cap3] mix8k (pt=8212): stall=2930.5ms p95=450.5ms p99=1809.3ms dec=13.75 pref=261.3 tel={'gpu_mean': 57.5, 'nvme_mean_mb_s': 2572.9, 'nvme_peak_mb_s': 3587.5, 'nvme_anomaly': False, 'nvme_read_gib': 131.45, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.61}
+  [T2_R2_BASE_cap3] mix16k (pt=16402): stall=2801.9ms p95=427.2ms p99=2192.1ms dec=14.22 pref=486.9 tel={'gpu_mean': 67.2, 'nvme_mean_mb_s': 2295.3, 'nvme_peak_mb_s': 3702.0, 'nvme_anomaly': False, 'nvme_read_gib': 128.96, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.78}
+  [T2_R2_BASE_cap3] cls6: hits=90.37% end_st=114 peak_st=135 replay(miss=2290 rec=11 evS=837 uring=8406.3ms) | total(rep_rcyc=76, rep_rc=0, wide_rc=0)
+
+==================== T2_R3_BASE_cap3 (BASE_cap3) ====================
+[T2_R3_BASE_cap3] ready in 35.0s | env={'DS41_STEAL_CAP_GIB': '3'} | nvme=41.9C | gtt=97.43G | mem=12.64G
+  [T2_R3_BASE_cap3] 64k (pt=65549): pref=1044.3 dec=23.07 | tel={'gpu_mean': 74.6, 'nvme_mean_mb_s': 2316.6, 'nvme_peak_mb_s': 3654.3, 'nvme_anomaly': False, 'nvme_read_gib': 157.15, 'temp_max_c': 43.9, 'gtt_max_gib': 100.93, 'mem_min_gib': 8.3}
+  [T2_R3_BASE_cap3] 100k (pt=100031): pref=1171.8 dec=15.68 | tel={'gpu_mean': 81.7, 'nvme_mean_mb_s': 1801.4, 'nvme_peak_mb_s': 3551.5, 'nvme_anomaly': False, 'nvme_read_gib': 167.81, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.25}
+  [T2_R3_BASE_cap3] mix8k (pt=8212): stall=2924.9ms p95=388.4ms p99=1871.6ms dec=14.04 pref=258.5 tel={'gpu_mean': 57.4, 'nvme_mean_mb_s': 2587.4, 'nvme_peak_mb_s': 3600.7, 'nvme_anomaly': False, 'nvme_read_gib': 131.88, 'temp_max_c': 43.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.83}
+  [T2_R3_BASE_cap3] mix16k (pt=16402): stall=2754.2ms p95=437.2ms p99=2143.6ms dec=13.81 pref=489.3 tel={'gpu_mean': 67.5, 'nvme_mean_mb_s': 2307.3, 'nvme_peak_mb_s': 3691.9, 'nvme_anomaly': False, 'nvme_read_gib': 131.65, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.68}
+  [T2_R3_BASE_cap3] cls6: hits=90.8% end_st=86 peak_st=126 replay(miss=2251 rec=10 evS=818 uring=8107.1ms) | total(rep_rcyc=76, rep_rc=0, wide_rc=0)
+
+==================== T2_R3_A20 (A20) ====================
+[T2_R3_A20] ready in 36.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20'} | nvme=46.9C | gtt=97.43G | mem=12.12G
+  [T2_R3_A20] 64k (pt=65549): pref=1075.2 dec=19.99 | tel={'gpu_mean': 77.2, 'nvme_mean_mb_s': 2412.6, 'nvme_peak_mb_s': 3660.9, 'nvme_anomaly': False, 'nvme_read_gib': 161.28, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.17}
+  [T2_R3_A20] 100k (pt=100031): pref=1179.1 dec=20.96 | tel={'gpu_mean': 81.4, 'nvme_mean_mb_s': 1828.3, 'nvme_peak_mb_s': 3584.3, 'nvme_anomaly': False, 'nvme_read_gib': 164.95, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.26}
+  [T2_R3_A20] mix8k (pt=8212): stall=2601.2ms p95=496.7ms p99=2319.6ms dec=14.03 pref=263.9 tel={'gpu_mean': 56.5, 'nvme_mean_mb_s': 2624.3, 'nvme_peak_mb_s': 3678.6, 'nvme_anomaly': False, 'nvme_read_gib': 132.16, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.12}
+  [T2_R3_A20] mix16k (pt=16402): stall=3016.2ms p95=493.4ms p99=2035.0ms dec=13.45 pref=493.4 tel={'gpu_mean': 67.0, 'nvme_mean_mb_s': 2328.0, 'nvme_peak_mb_s': 3702.8, 'nvme_anomaly': False, 'nvme_read_gib': 135.36, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.97}
+  [T2_R3_A20] cls6: hits=89.74% end_st=110 peak_st=143 replay(miss=2362 rec=2 evS=906 uring=8492.7ms) | total(rep_rcyc=159, rep_rc=0, wide_rc=0)
+
+==================== T2_R3_A20_SS (A20_SS) ====================
+[T2_R3_A20_SS] ready in 37.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=40.9C | gtt=97.43G | mem=12.49G
+  [T2_R3_A20_SS] 64k (pt=65549): pref=1043.8 dec=20.75 | tel={'gpu_mean': 74.4, 'nvme_mean_mb_s': 2273.6, 'nvme_peak_mb_s': 3612.2, 'nvme_anomaly': False, 'nvme_read_gib': 156.12, 'temp_max_c': 43.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.34}
+  [T2_R3_A20_SS] 100k (pt=100031): pref=1162.2 dec=23.61 | tel={'gpu_mean': 80.6, 'nvme_mean_mb_s': 1870.2, 'nvme_peak_mb_s': 3592.5, 'nvme_anomaly': False, 'nvme_read_gib': 169.03, 'temp_max_c': 42.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.16}
+  [T2_R3_A20_SS] mix8k (pt=8212): stall=2612.7ms p95=427.7ms p99=2448.9ms dec=14.22 pref=259.8 tel={'gpu_mean': 57.2, 'nvme_mean_mb_s': 2560.0, 'nvme_peak_mb_s': 3716.0, 'nvme_anomaly': False, 'nvme_read_gib': 130.49, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.79}
+  [T2_R3_A20_SS] mix16k (pt=16402): stall=3003.3ms p95=462.0ms p99=1953.0ms dec=13.9 pref=503.2 tel={'gpu_mean': 68.3, 'nvme_mean_mb_s': 2281.4, 'nvme_peak_mb_s': 3685.6, 'nvme_anomaly': False, 'nvme_read_gib': 130.22, 'temp_max_c': 45.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 11.73}
+  [T2_R3_A20_SS] cls6: hits=89.99% end_st=107 peak_st=145 replay(miss=2341 rec=9 evS=875 uring=8644.6ms) | total(rep_rcyc=672, rep_rc=200, wide_rc=0)
+
+==================== T2_R3_A15_SS (A15_SS) ====================
+[T2_R3_A15_SS] ready in 38.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '15', 'DS41_REPLAY_RECLAIM': 'soft'} | nvme=46.9C | gtt=97.43G | mem=12.40G
+  [T2_R3_A15_SS] 64k (pt=65549): pref=1092.0 dec=21.63 | tel={'gpu_mean': 78.3, 'nvme_mean_mb_s': 2414.0, 'nvme_peak_mb_s': 3599.8, 'nvme_anomaly': False, 'nvme_read_gib': 158.57, 'temp_max_c': 47.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.45}
+  [T2_R3_A15_SS] 100k (pt=100031): pref=1170.4 dec=21.78 | tel={'gpu_mean': 81.2, 'nvme_mean_mb_s': 1884.4, 'nvme_peak_mb_s': 3624.4, 'nvme_anomaly': False, 'nvme_read_gib': 170.29, 'temp_max_c': 43.9, 'gtt_max_gib': 100.97, 'mem_min_gib': 8.22}
+  [T2_R3_A15_SS] mix8k (pt=8212): stall=2709.3ms p95=443.9ms p99=2200.2ms dec=13.89 pref=261.0 tel={'gpu_mean': 57.6, 'nvme_mean_mb_s': 2545.1, 'nvme_peak_mb_s': 3649.5, 'nvme_anomaly': False, 'nvme_read_gib': 132.56, 'temp_max_c': 44.9, 'gtt_max_gib': 97.95, 'mem_min_gib': 12.03}
+  [T2_R3_A15_SS] mix16k (pt=16402): stall=2746.5ms p95=513.0ms p99=2043.8ms dec=13.9 pref=497.6 tel={'gpu_mean': 67.1, 'nvme_mean_mb_s': 2330.6, 'nvme_peak_mb_s': 3663.1, 'nvme_anomaly': False, 'nvme_read_gib': 133.15, 'temp_max_c': 45.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 12.0}
+  [T2_R3_A15_SS] cls6: hits=90.82% end_st=98 peak_st=108 replay(miss=2227 rec=3 evS=824 uring=7998.9ms) | total(rep_rcyc=680, rep_rc=200, wide_rc=0)
+
+==================== T2_R3_A20_SS_OWN (A20_SS_OWN) ====================
+[T2_R3_A20_SS_OWN] ready in 37.0s | env={'DS41_STEAL_CAP_GIB': '10', 'DS41_STEAL_CLASS_MAX_PCT': '20', 'DS41_REPLAY_RECLAIM': 'soft_own'} | nvme=40.9C | gtt=97.43G | mem=12.78G
+  [T2_R3_A20_SS_OWN] 64k (pt=65549): pref=1083.1 dec=21.54 | tel={'gpu_mean': 77.1, 'nvme_mean_mb_s': 2410.3, 'nvme_peak_mb_s': 3647.1, 'nvme_anomaly': False, 'nvme_read_gib': 158.86, 'temp_max_c': 42.9, 'gtt_max_gib': 100.92, 'mem_min_gib': 8.37}
+  [T2_R3_A20_SS_OWN] 100k (pt=100031): pref=1159.0 dec=22.44 | tel={'gpu_mean': 80.2, 'nvme_mean_mb_s': 1867.3, 'nvme_peak_mb_s': 3539.8, 'nvme_anomaly': False, 'nvme_read_gib': 170.17, 'temp_max_c': 42.9, 'gtt_max_gib': 100.96, 'mem_min_gib': 8.1}
+  [T2_R3_A20_SS_OWN] mix8k (pt=8212): stall=2582.7ms p95=481.6ms p99=2152.2ms dec=13.64 pref=259.3 tel={'gpu_mean': 56.9, 'nvme_mean_mb_s': 2567.4, 'nvme_peak_mb_s': 3793.3, 'nvme_anomaly': False, 'nvme_read_gib': 134.41, 'temp_max_c': 44.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.75}
+  [T2_R3_A20_SS_OWN] mix16k (pt=16402): stall=2957.8ms p95=442.2ms p99=2002.7ms dec=14.3 pref=501.4 tel={'gpu_mean': 67.4, 'nvme_mean_mb_s': 2319.4, 'nvme_peak_mb_s': 3663.2, 'nvme_anomaly': False, 'nvme_read_gib': 128.53, 'temp_max_c': 46.9, 'gtt_max_gib': 97.94, 'mem_min_gib': 11.76}
+  [T2_R3_A20_SS_OWN] cls6: hits=90.13% end_st=123 peak_st=143 replay(miss=2328 rec=11 evS=868 uring=8314.4ms) | total(rep_rcyc=161, rep_rc=200, wide_rc=0)
+
+=== STEP 54 TESTE 2 (3x MIRRORED, 15 ARMS) COMPLETE ===

@@ -1,0 +1,70 @@
+{
+  "name": "speed-2048",
+  "wall_s": 14.01,
+  "prompt_tokens": 2066,
+  "completion_tokens": 52,
+  "content": "O caderno registra 46 lotes (0 a 45) guardados no armazém norte, com as prateleiras a repetir-se ciclicamente de 0 a 39, sem preços nem nomes de produto.",
+  "reasoning_chars": 0,
+  "finish": "stop",
+  "completions": 1,
+  "contaminated": false,
+  "log": {
+    "prompt_tokens": "2066",
+    "cached_tokens": "0",
+    "prefill_tokens": "2066",
+    "generated_tokens": "52",
+    "prefill_tps": "187.0",
+    "decode_tps": "20.3",
+    "ttft_ms": "11051.7",
+    "batch_width": "1",
+    "acceptance_pct": "68.1",
+    "cache_reuse": "none",
+    "host_available_mib": "13101"
+  },
+  "disk": {
+    "all": {
+      "seconds": 13.01,
+      "read_mib": 32909.8,
+      "write_mib": 49.1,
+      "read_mbs": 2653.0,
+      "peak_read_mbs": 3168.5,
+      "reads": 75989,
+      "util_pct": 74.5,
+      "peak_util_pct": 84.8,
+      "await_ms": 7.66,
+      "min_mem_available_gib": 12.64,
+      "max_io_psi_full": 9.98
+    },
+    "prefill": {
+      "seconds": 11.01,
+      "read_mib": 30897.1,
+      "write_mib": 19.4,
+      "read_mbs": 2943.7,
+      "peak_read_mbs": 3168.5,
+      "reads": 69378,
+      "util_pct": 80.9,
+      "peak_util_pct": 84.8,
+      "await_ms": 8.2,
+      "min_mem_available_gib": 12.64,
+      "max_io_psi_full": 9.75
+    },
+    "decode": {
+      "seconds": 1.0,
+      "read_mib": 859.7,
+      "write_mib": 14.4,
+      "read_mbs": 900.9,
+      "peak_read_mbs": 900.9,
+      "reads": 3020,
+      "util_pct": 36.0,
+      "peak_util_pct": 36.0,
+      "await_ms": 2.19,
+      "min_mem_available_gib": 12.76,
+      "max_io_psi_full": 9.98
+    }
+  },
+  "wide_prefill": [
+    "2026-12-22 15:38:09 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=2066 wide_bytes=182092288 released_bytes=0 release_ms=0.055495 map_ms=275.806705 available_before_bytes=13586014208 available_after_release_bytes=13586014208",
+    "2026-12-22 15:38:20 [INFO] [prefill] event=wide_prefill_release unmap_ms=7.624907 restored_bytes=0"
+  ],
+  "log_line": "2026-12-22 15:38:23 [INFO] [http] request=r337 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=13612.3 outcome=completed prompt_tokens=2066 prefill_tokens=2066 generated_tokens=52 finish=stop cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=1.5 shared_prefix_wait_ms=0.0 ttft_ms=11051.7 prefill_tps=187.0 decode_tps=20.3 batch_width=1 plan=serial-fallback draft_accepted=32 draft_proposed=47 draft_rounds=18 cache_schema=component-cache-v1 cache_reuse=none cache_captures=4 cache_captured_capacity_bytes=56754176 cache_global_ledger_bytes=993843426 acceptance_pct=68.1 cache_snapshot_bytes=52759156 cache_disk_queued_bytes=27097952 cache_miss_reason=no_compatible_boundary common_prefix_tokens=3 nearest_checkpoint_tokens=0 rss_mib=2767 host_available_mib=13101"
+}

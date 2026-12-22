@@ -1,0 +1,11 @@
+=== Experiment #1b: Q8_0 Pipelined 1-Sync LDS + S-tuning (median of 5) ===
+Q8_0 wo_b     n=6  | prod S=8  254.4 us (175.2 GB/s) | base S=4  262.9 us ( -3.4%) | pipeLDS S=4  285.8 us (155.9 GB/s, -12.4%) diff=0.0e+00
+Q8_0 wo_b     n=16 | prod S=8  267.1 us (166.8 GB/s) | base S=4  272.6 us ( -2.0%) | pipeLDS S=4  364.6 us (122.2 GB/s, -36.5%) diff=0.0e+00
+Q8_0 wo_a     n=6  | prod S=8  176.6 us (201.8 GB/s) | base S=4  198.1 us (-12.2%) | pipeLDS S=4  255.3 us (139.6 GB/s, -44.6%) diff=0.0e+00
+Q8_0 wo_a     n=16 | prod S=8  361.3 us ( 98.7 GB/s) | base S=4  249.1 us (+31.1%) | pipeLDS S=4  311.1 us (114.6 GB/s, +13.9%) diff=0.0e+00
+Q8_0 q_b      n=6  | prod S=4  263.6 us (169.1 GB/s) | base S=4  304.8 us (-15.6%) | pipeLDS S=4  363.8 us (122.5 GB/s, -38.0%) diff=0.0e+00
+Q8_0 q_b      n=6  | prod S=4  261.1 us (170.7 GB/s) | base S=1  275.4 us ( -5.5%) | pipeLDS S=1  307.0 us (145.2 GB/s, -17.6%) diff=0.0e+00
+Q8_0 q_b      n=16 | prod S=4  286.7 us (155.5 GB/s) | base S=4  271.3 us ( +5.4%) | pipeLDS S=4  281.1 us (158.5 GB/s,  +1.9%) diff=0.0e+00
+Q8_0 sh_dn    n=6  | prod S=4   64.8 us (193.3 GB/s) | base S=2   68.1 us ( -5.0%) | pipeLDS S=2   69.0 us (181.6 GB/s,  -6.5%) diff=0.0e+00
+Q8_0 sh_gu    n=6  | prod S=8  134.2 us (186.7 GB/s) | base S=4  139.7 us ( -4.1%) | pipeLDS S=4  132.2 us (189.6 GB/s,  +1.5%) diff=0.0e+00
+Q8_0 sh_gu    n=16 | prod S=8  220.4 us (113.7 GB/s) | base S=4  205.9 us ( +6.6%) | pipeLDS S=4  153.3 us (163.6 GB/s, +30.5%) diff=0.0e+00

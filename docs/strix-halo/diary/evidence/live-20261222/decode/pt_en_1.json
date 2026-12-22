@@ -1,0 +1,19 @@
+{
+  "name": "pt_en_1",
+  "wall_s": 40.32,
+  "content": "",
+  "reasoning_chars": 3129,
+  "faults": 0,
+  "n_comp": 1,
+  "prompt_tokens": "115",
+  "cached_tokens": "0",
+  "generated_tokens": "768",
+  "prefill_tps": "13.9",
+  "decode_tps": "24.0",
+  "ttft_ms": "8307.0",
+  "acceptance_pct": "68.3",
+  "batch_width": "1",
+  "cache_reuse": "none",
+  "finish": "length",
+  "status": "200"
+}

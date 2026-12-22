@@ -1,0 +1,19 @@
+{
+  "name": "spsc_t1_2",
+  "wall_s": 27.11,
+  "content": "",
+  "reasoning_chars": 3014,
+  "faults": 0,
+  "n_comp": 1,
+  "prompt_tokens": "79",
+  "cached_tokens": "79",
+  "generated_tokens": "768",
+  "prefill_tps": "0.0",
+  "decode_tps": "28.3",
+  "ttft_ms": "1.9",
+  "acceptance_pct": "72.8",
+  "batch_width": "1",
+  "cache_reuse": "ram",
+  "finish": "length",
+  "status": "200"
+}

@@ -1,0 +1,86 @@
+{
+  "name": "quality-100000",
+  "wall_s": 92.05,
+  "prompt_tokens": 100001,
+  "completion_tokens": 68,
+  "content": "KX-44821\n```python\ndef reconcile_ledger(entries, tolerance):\n    total = 0\n    for entry in entries:\n        if entry.get(\"void\", False):\n            continue\n        total += entry[\"amount\"]\n    if abs(total) <= tolerance:\n        return 0\n    return total\n```",
+  "reasoning_chars": 0,
+  "finish": "stop",
+  "completions": 1,
+  "contaminated": false,
+  "log": {
+    "prompt_tokens": "100001",
+    "cached_tokens": "0",
+    "prefill_tokens": "100001",
+    "generated_tokens": "68",
+    "prefill_tps": "1118.5",
+    "decode_tps": "27.7",
+    "ttft_ms": "89420.1",
+    "batch_width": "1",
+    "acceptance_pct": "97.9",
+    "cache_reuse": "none",
+    "host_available_mib": "12219"
+  },
+  "disk": {
+    "all": {
+      "seconds": 91.05,
+      "read_mib": 195623.8,
+      "write_mib": 124.0,
+      "read_mbs": 2252.8,
+      "peak_read_mbs": 3730.3,
+      "reads": 441465,
+      "util_pct": 53.3,
+      "peak_util_pct": 84.1,
+      "await_ms": 7.14,
+      "min_mem_available_gib": 7.96,
+      "max_io_psi_full": 11.54
+    },
+    "prefill": {
+      "seconds": 89.05,
+      "read_mib": 192686.2,
+      "write_mib": 16.8,
+      "read_mbs": 2268.9,
+      "peak_read_mbs": 3730.3,
+      "reads": 433787,
+      "util_pct": 53.4,
+      "peak_util_pct": 84.1,
+      "await_ms": 7.19,
+      "min_mem_available_gib": 7.96,
+      "max_io_psi_full": 11.54
+    },
+    "decode": {
+      "seconds": 1.0,
+      "read_mib": 1302.7,
+      "write_mib": 89.1,
+      "read_mbs": 1365.0,
+      "peak_read_mbs": 1365.0,
+      "reads": 3508,
+      "util_pct": 48.6,
+      "peak_util_pct": 48.6,
+      "await_ms": 5.82,
+      "min_mem_available_gib": 11.95,
+      "max_io_psi_full": 11.3
+    }
+  },
+  "wide_prefill": [
+    "2026-12-22 15:45:49 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=100001 wide_bytes=4236378112 released_bytes=0 release_ms=0.075834 map_ms=303.429038 available_before_bytes=12975460352 available_after_release_bytes=12975460352",
+    "2026-12-22 15:47:18 [INFO] [prefill] event=wide_prefill_release unmap_ms=68.055745 restored_bytes=0"
+  ],
+  "log_line": "2026-12-22 15:47:20 [INFO] [http] request=r350 event=completed method=POST path=/v1/chat/completions status=200 duration_ms=91873.4 outcome=completed prompt_tokens=100001 prefill_tokens=100001 generated_tokens=68 finish=stop cache=miss cached_tokens=0 cache_restore_ms=0.0 queue_depth=1 resident_at_admission=1 queue_ms=10.1 shared_prefix_wait_ms=0.0 ttft_ms=89420.1 prefill_tps=1118.5 decode_tps=27.7 batch_width=1 plan=serial-fallback draft_accepted=47 draft_proposed=48 draft_rounds=12 cache_schema=component-cache-v1 cache_reuse=none cache_captures=6 cache_captured_capacity_bytes=176422912 cache_global_ledger_bytes=1005675021 acceptance_pct=97.9 lookup_accepted=9 lookup_proposed=30 cache_snapshot_bytes=163602732 cache_disk_queued_bytes=285428952 cache_miss_reason=no_compatible_boundary common_prefix_tokens=13 nearest_checkpoint_tokens=0 rss_mib=2850 host_available_mib=12219",
+  "grade": {
+    "first_line": "KX-44821",
+    "id_ok": true,
+    "distractors_absent": true,
+    "tests": {
+      "skip_void": true,
+      "within": true,
+      "over": true,
+      "all_void": true,
+      "negative": true
+    },
+    "tests_pass": 5,
+    "error": "",
+    "cjk": false,
+    "pass": true
+  }
+}

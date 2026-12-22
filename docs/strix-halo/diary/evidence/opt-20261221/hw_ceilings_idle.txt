@@ -1,0 +1,6 @@
+Device: AMD Radeon 8060S Graphics (gfx1151) CUs=20 clock=2900 MHz warp=32 lds=65536 B
+Cold DRAM Read  (256 MiB):  240.3 GB/s (93.9% of 256 GB/s)
+Cold DRAM Copy  (128x2)  :  212.1 GB/s (82.8% of 256 GB/s)
+MALL-Hot Read   ( 16 MiB):  832.8 GB/s (3.25x DRAM)
+FP16 WMMA Peak           :  53.96 TFLOPS (90.9% of 59.39 TF)
+FP32 FMA Peak            :   8.73 TFLOPS (29.4% of 29.70 TF 2x / 58.8% of 14.85 TF 1x)

@@ -1,0 +1,191 @@
+{
+  "arm": "B1_cap10_def",
+  "config": "B_cap10_def",
+  "binary": "gufo.step50-candidate",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "10"
+  },
+  "nvme_start_c": 46.85,
+  "mem_start_gib": 13.03,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65576,
+    "ttft_ms": 63590.7,
+    "prefill_tps": 1031.2,
+    "decode_tps": 18.61,
+    "tel": {
+      "gpu_mean": 75.4,
+      "nvme_mean_mb_s": 2311.6,
+      "nvme_peak_mb_s": 3652.1,
+      "nvme_read_gib": 161.32,
+      "temp_max_c": 47.9,
+      "gtt_max_gib": 100.92,
+      "mem_min_gib": 9.05
+    }
+  },
+  "c100k": {
+    "ptok": 100001,
+    "ttft_ms": 82784.6,
+    "prefill_tps": 1208.0,
+    "decode_tps": 23.07,
+    "tel": {
+      "gpu_mean": 82.4,
+      "nvme_mean_mb_s": 1807.1,
+      "nvme_peak_mb_s": 3631.3,
+      "nvme_read_gib": 157.73,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.89
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 6.9,
+    "dec2_tps": 7.35,
+    "dec_agg_tps": 14.25,
+    "p95_ms": 420.6,
+    "p99_ms": 2124.8,
+    "max_stall_ms": 2532.5,
+    "stalls_top5": [
+      2532.5,
+      2388.5,
+      2124.8,
+      1629.5,
+      1473.2
+    ],
+    "prefill_tps": 267.9,
+    "ttft_ms": 30736.3,
+    "ptok": 8233,
+    "tel": {
+      "gpu_mean": 57.1,
+      "nvme_mean_mb_s": 2548.1,
+      "nvme_peak_mb_s": 3631.9,
+      "nvme_read_gib": 130.46,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.46
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.11,
+    "dec2_tps": 7.28,
+    "dec_agg_tps": 14.39,
+    "p95_ms": 419.4,
+    "p99_ms": 2094.8,
+    "max_stall_ms": 3074.4,
+    "stalls_top5": [
+      3074.4,
+      2668.7,
+      2120.0,
+      2094.6,
+      1889.3
+    ],
+    "prefill_tps": 493.7,
+    "ttft_ms": 33207.6,
+    "ptok": 16393,
+    "tel": {
+      "gpu_mean": 67.1,
+      "nvme_mean_mb_s": 2343.0,
+      "nvme_peak_mb_s": 3676.3,
+      "nvme_read_gib": 126.78,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.41
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 12.49,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [
+      {
+        "class": 0,
+        "mib": 8.7,
+        "layers": 3,
+        "hits_pct": 97.65,
+        "hits": 3386514,
+        "uses": 3468150,
+        "slots": 560,
+        "own": 560,
+        "stolen": 0
+      },
+      {
+        "class": 1,
+        "mib": 10.11,
+        "layers": 10,
+        "hits_pct": 96.88,
+        "hits": 11199749,
+        "uses": 11560500,
+        "slots": 1908,
+        "own": 1893,
+        "stolen": 15
+      },
+      {
+        "class": 2,
+        "mib": 12.04,
+        "layers": 5,
+        "hits_pct": 90.82,
+        "hits": 82613,
+        "uses": 90960,
+        "slots": 770,
+        "own": 697,
+        "stolen": 73
+      },
+      {
+        "class": 3,
+        "mib": 12.48,
+        "layers": 2,
+        "hits_pct": 97.63,
+        "hits": 2257210,
+        "uses": 2312100,
+        "slots": 440,
+        "own": 405,
+        "stolen": 35
+      },
+      {
+        "class": 4,
+        "mib": 12.92,
+        "layers": 10,
+        "hits_pct": 91.51,
+        "hits": 162440,
+        "uses": 177516,
+        "slots": 1559,
+        "own": 1414,
+        "stolen": 145
+      },
+      {
+        "class": 5,
+        "mib": 13.18,
+        "layers": 5,
+        "hits_pct": 97.08,
+        "hits": 5611614,
+        "uses": 5780250,
+        "slots": 1008,
+        "own": 982,
+        "stolen": 26
+      },
+      {
+        "class": 6,
+        "mib": 13.45,
+        "layers": 5,
+        "hits_pct": 88.79,
+        "hits": 80764,
+        "uses": 90960,
+        "slots": 711,
+        "own": 548,
+        "stolen": 163
+      }
+    ],
+    "hits_pct": 97.0,
+    "mib_tok": 3.2,
+    "wait_ms": 1.41,
+    "routes_ms": 0.54,
+    "reads_ms": 0.85,
+    "alloc_gib": 79.99,
+    "pf_gib": 157.79,
+    "drop_gib": 0.64,
+    "direct_reads": 890722,
+    "buffered_reads": 0
+  }
+}

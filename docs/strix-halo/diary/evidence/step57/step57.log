@@ -1,0 +1,89 @@
+pkill: opção "--port 8011" desconhecida
+
+Usage:
+ pkill [options] <pattern>
+
+Options:
+ -<sig>                    signal to send (either number or name)
+ -H, --require-handler     match only if signal handler is present
+ -q, --queue <value>       integer value to be sent with the signal
+ -e, --echo                display what is killed
+ -c, --count               count of matching processes
+ -f, --full                use full process name to match
+ -g, --pgroup <PGID,...>   match listed process group IDs
+ -G, --group <GID,...>     match real group IDs
+ -i, --ignore-case         match case insensitively
+ -n, --newest              select most recently started
+ -o, --oldest              select least recently started
+ -O, --older <seconds>     select where older than seconds
+ -P, --parent <PPID,...>   match only child processes of the given parent
+ -s, --session <SID,...>   match session IDs
+     --signal <sig>        signal to send (either number or name)
+ -t, --terminal <tty,...>  match by controlling terminal
+ -u, --euid <ID,...>       match by effective IDs
+ -U, --uid <ID,...>        match by real IDs
+ -x, --exact               match exactly with the command name
+ -F, --pidfile <file>      read PIDs from file
+ -L, --logpidfile          fail if PID file is not locked
+ -r, --runstates <state>   match runstates [D,S,Z,...]
+ -A, --ignore-ancestors    exclude our ancestors from results
+ --cgroup <grp,...>        match by cgroup v2 names
+ --ns <PID>                match the processes that belong to the same
+                           namespace as <pid>
+ --nslist <ns,...>         list which namespaces will be considered for
+                           the --ns option.
+                           Available namespaces: ipc, mnt, net, pid, user, uts
+
+ -h, --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see pgrep(1).
+[passA_unprofiled] ready in 35.0s | rocprof=False
+  [passA] warmup ctok=44 dec=15.59
+  [passA_mix8k] ptok=8212 ttft=41016.4ms pref=200.2 | d1=5.48 (max=5525.52 p99=2682.62 p95=369.49 stalls=13) | d2=5.53 (max=5525.81 p99=2682.6 p95=369.49 stalls=13) | samples=5648
+  [passA_mix16k_16438] ptok=16438 ttft=41907.1ms pref=392.2 | d1=5.93 (max=2897.51 p99=2232.64 p95=775.56 stalls=24) | d2=6.0 (max=2897.41 p99=2232.27 p95=775.6 stalls=24) | samples=6092
+pkill: opção "--port 8011" desconhecida
+
+Usage:
+ pkill [options] <pattern>
+
+Options:
+ -<sig>                    signal to send (either number or name)
+ -H, --require-handler     match only if signal handler is present
+ -q, --queue <value>       integer value to be sent with the signal
+ -e, --echo                display what is killed
+ -c, --count               count of matching processes
+ -f, --full                use full process name to match
+ -g, --pgroup <PGID,...>   match listed process group IDs
+ -G, --group <GID,...>     match real group IDs
+ -i, --ignore-case         match case insensitively
+ -n, --newest              select most recently started
+ -o, --oldest              select least recently started
+ -O, --older <seconds>     select where older than seconds
+ -P, --parent <PPID,...>   match only child processes of the given parent
+ -s, --session <SID,...>   match session IDs
+     --signal <sig>        signal to send (either number or name)
+ -t, --terminal <tty,...>  match by controlling terminal
+ -u, --euid <ID,...>       match by effective IDs
+ -U, --uid <ID,...>        match by real IDs
+ -x, --exact               match exactly with the command name
+ -F, --pidfile <file>      read PIDs from file
+ -L, --logpidfile          fail if PID file is not locked
+ -r, --runstates <state>   match runstates [D,S,Z,...]
+ -A, --ignore-ancestors    exclude our ancestors from results
+ --cgroup <grp,...>        match by cgroup v2 names
+ --ns <PID>                match the processes that belong to the same
+                           namespace as <pid>
+ --nslist <ns,...>         list which namespaces will be considered for
+                           the --ns option.
+                           Available namespaces: ipc, mnt, net, pid, user, uts
+
+ -h, --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see pgrep(1).
+[passB_rocprof] ready in 37.1s | rocprof=True
+  [passB] warmup ctok=32 dec=14.99
+  [passB_mix8k_rocprof] ptok=8212 ttft=49337.3ms pref=166.4 | d1=4.35 (max=6714.02 p99=3167.46 p95=497.95 stalls=16) | d2=4.4 (max=6713.82 p99=3167.46 p95=498.04 stalls=16) | samples=6259
+
+=== STEP 57 DIAGNOSTIC CAPTURE COMPLETE ===

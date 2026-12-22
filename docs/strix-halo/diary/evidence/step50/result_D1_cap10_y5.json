@@ -1,0 +1,192 @@
+{
+  "arm": "D1_cap10_y5",
+  "config": "D_cap10_y5",
+  "binary": "gufo.step50-candidate",
+  "env": {
+    "DS41_STEAL_CAP_GIB": "10",
+    "DS41_YIELD_BOUNDARIES": "9,14,19,29"
+  },
+  "nvme_start_c": 46.85,
+  "mem_start_gib": 12.73,
+  "gtt_start_gib": 97.43,
+  "bat_ok": true,
+  "bat_sha": "b334316cf627d6ba",
+  "c64k": {
+    "ptok": 65581,
+    "ttft_ms": 64550.0,
+    "prefill_tps": 1016.0,
+    "decode_tps": 19.68,
+    "tel": {
+      "gpu_mean": 74.4,
+      "nvme_mean_mb_s": 2317.3,
+      "nvme_peak_mb_s": 3556.8,
+      "nvme_read_gib": 163.72,
+      "temp_max_c": 47.9,
+      "gtt_max_gib": 100.92,
+      "mem_min_gib": 8.45
+    }
+  },
+  "c100k": {
+    "ptok": 100057,
+    "ttft_ms": 83851.1,
+    "prefill_tps": 1193.3,
+    "decode_tps": 22.57,
+    "tel": {
+      "gpu_mean": 82.2,
+      "nvme_mean_mb_s": 1797.9,
+      "nvme_peak_mb_s": 3596.4,
+      "nvme_read_gib": 159.03,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 100.96,
+      "mem_min_gib": 8.46
+    }
+  },
+  "mix8k": {
+    "dec1_tps": 6.78,
+    "dec2_tps": 7.22,
+    "dec_agg_tps": 14.0,
+    "p95_ms": 814.1,
+    "p99_ms": 2214.3,
+    "max_stall_ms": 2728.0,
+    "stalls_top5": [
+      2727.9,
+      2597.1,
+      2214.3,
+      1323.6,
+      1164.6
+    ],
+    "prefill_tps": 255.7,
+    "ttft_ms": 32218.0,
+    "ptok": 8238,
+    "tel": {
+      "gpu_mean": 57.4,
+      "nvme_mean_mb_s": 2524.9,
+      "nvme_peak_mb_s": 3699.0,
+      "nvme_read_gib": 131.26,
+      "temp_max_c": 43.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.23
+    }
+  },
+  "mix16k": {
+    "dec1_tps": 7.52,
+    "dec2_tps": 7.0,
+    "dec_agg_tps": 14.52,
+    "p95_ms": 803.1,
+    "p99_ms": 1451.7,
+    "max_stall_ms": 2849.3,
+    "stalls_top5": [
+      2849.2,
+      2422.6,
+      2071.2,
+      1451.7,
+      1377.9
+    ],
+    "prefill_tps": 498.3,
+    "ttft_ms": 32915.1,
+    "ptok": 16402,
+    "tel": {
+      "gpu_mean": 68.3,
+      "nvme_mean_mb_s": 2273.7,
+      "nvme_peak_mb_s": 3689.8,
+      "nvme_read_gib": 125.66,
+      "temp_max_c": 45.9,
+      "gtt_max_gib": 97.94,
+      "mem_min_gib": 12.16
+    }
+  },
+  "nvme_end_c": 44.85,
+  "mem_end_gib": 12.32,
+  "gtt_end_gib": 97.94,
+  "cache_totals": {
+    "classes": [
+      {
+        "class": 0,
+        "mib": 8.7,
+        "layers": 3,
+        "hits_pct": 97.55,
+        "hits": 3384638,
+        "uses": 3469554,
+        "slots": 560,
+        "own": 560,
+        "stolen": 0
+      },
+      {
+        "class": 1,
+        "mib": 10.11,
+        "layers": 10,
+        "hits_pct": 96.78,
+        "hits": 11192221,
+        "uses": 11565180,
+        "slots": 1908,
+        "own": 1889,
+        "stolen": 19
+      },
+      {
+        "class": 2,
+        "mib": 12.04,
+        "layers": 5,
+        "hits_pct": 91.03,
+        "hits": 82885,
+        "uses": 91050,
+        "slots": 770,
+        "own": 693,
+        "stolen": 77
+      },
+      {
+        "class": 3,
+        "mib": 12.48,
+        "layers": 2,
+        "hits_pct": 97.68,
+        "hits": 2259476,
+        "uses": 2313036,
+        "slots": 440,
+        "own": 411,
+        "stolen": 29
+      },
+      {
+        "class": 4,
+        "mib": 12.92,
+        "layers": 10,
+        "hits_pct": 91.6,
+        "hits": 162778,
+        "uses": 177696,
+        "slots": 1559,
+        "own": 1423,
+        "stolen": 136
+      },
+      {
+        "class": 5,
+        "mib": 13.18,
+        "layers": 5,
+        "hits_pct": 97.0,
+        "hits": 5608989,
+        "uses": 5782590,
+        "slots": 1008,
+        "own": 993,
+        "stolen": 15
+      },
+      {
+        "class": 6,
+        "mib": 13.45,
+        "layers": 5,
+        "hits_pct": 88.93,
+        "hits": 80972,
+        "uses": 91050,
+        "slots": 711,
+        "own": 541,
+        "stolen": 170
+      }
+    ],
+    "hits_pct": 96.9,
+    "mib_tok": 3.22,
+    "wait_ms": 1.42,
+    "routes_ms": 0.55,
+    "reads_ms": 0.86,
+    "alloc_gib": 79.99,
+    "pf_gib": 161.75,
+    "drop_gib": 0.49,
+    "direct_reads": 895575,
+    "buffered_reads": 0
+  }
+}

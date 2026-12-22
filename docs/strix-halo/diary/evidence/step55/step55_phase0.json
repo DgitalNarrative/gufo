@@ -1,0 +1,85 @@
+{
+  "bit_exact": {
+    "E0_A15_SS": {
+      "bat": "478dc95208528a14",
+      "code": "f43f87e9e27e6111",
+      "p2k": "5bca02c55bbfff80",
+      "mix_p4k": "6a6b202779662470",
+      "mix_d1": "ecbfa67bd3826b15",
+      "mix_d2": "501f65cdda08d618",
+      "bat_ok": true
+    }
+  },
+  "quality_needle": {
+    "Q0_A15_SS_quality": {
+      "bat_ok": true,
+      "notebooks_ok": true,
+      "mul18_ok": true,
+      "needles": {
+        "quality-8192": {
+          "ptok": 8238,
+          "ctok": 256,
+          "prefill_tps": 61146.7,
+          "decode_tps": 22.84,
+          "raw_text": "KX-44821\n```python\ndef reconcile_ledger(entries, tolerance):\n    total = 0\n    for entry in",
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 0,
+          "error": "no python block",
+          "cjk": false,
+          "pass": false
+        },
+        "quality-32768": {
+          "ptok": 32790,
+          "ctok": 240,
+          "prefill_tps": 774.4,
+          "decode_tps": 27.53,
+          "raw_text": "KX-44821\n```python\ndef reconcile_ledger(entries, tolerance):\n    total = 0\n    for entry in entries:\n        if entry.get(\"void\") is True:\n            continue\n        total += entry[\"amount\"]\n    if abs(total) <= tolerance:\n        return 0\n    return total\n```",
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 5,
+          "error": "",
+          "cjk": false,
+          "pass": true
+        }
+      }
+    },
+    "Q1_BASE_cap3_quality": {
+      "bat_ok": true,
+      "notebooks_ok": true,
+      "mul18_ok": true,
+      "needles": {
+        "quality-8192": {
+          "ptok": 8238,
+          "ctok": 256,
+          "prefill_tps": 407.0,
+          "decode_tps": 22.61,
+          "raw_text": "KX-44821\n```python\ndef reconcile_ledger(entries, tolerance):\n    total = 0\n    for entry in entries:\n        if entry.get(\"void\") is True:\n            continue\n        total += entry[\"amount\"]\n    if abs(total) <= tolerance:\n        return 0\n    return total",
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 0,
+          "error": "no python block",
+          "cjk": false,
+          "pass": false
+        },
+        "quality-32768": {
+          "ptok": 32790,
+          "ctok": 237,
+          "prefill_tps": 844.0,
+          "decode_tps": 27.94,
+          "raw_text": "KX-44821\n\n```python\ndef reconcile_ledger(entries, tolerance):\n    total = 0\n    for entry in entries:\n        if entry.get(\"void\") is True:\n            continue\n        total += entry[\"amount\"]\n    if abs(total) <= tolerance:\n        return 0\n    return total\n```",
+          "first_line": "KX-44821",
+          "id_ok": true,
+          "distractors_absent": true,
+          "tests_pass": 5,
+          "error": "",
+          "cjk": false,
+          "pass": true
+        }
+      }
+    }
+  }
+}

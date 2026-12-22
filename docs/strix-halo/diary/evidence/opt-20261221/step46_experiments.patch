@@ -1,0 +1,204 @@
+diff --git a/src/models/deepseek41flash/kernels/rocm/ds41_gemv.hip.cpp b/src/models/deepseek41flash/kernels/rocm/ds41_gemv.hip.cpp
+index 429d02b..b310666 100644
+--- a/src/models/deepseek41flash/kernels/rocm/ds41_gemv.hip.cpp
++++ b/src/models/deepseek41flash/kernels/rocm/ds41_gemv.hip.cpp
+@@ -12,6 +12,7 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
+ #include <mutex>
+ 
+ #include "ds41_gemv_tasks.hpp"
+@@ -849,6 +850,12 @@ int run(int type, const void* w, const void* w_up, float limit, const float* x,
+     rows_per_x = m;
+   if (slices <= 0)
+     slices = 8;
++  static const bool wide_s4 = []() {
++    const char* v = std::getenv("DS41_GEMV_WIDE_S4");
++    return v && v[0] == '1' && v[1] == '\0';
++  }();
++  if (wide_s4 && type == 8 && tokens.n > 8 && slices == 8)
++    slices = 4;
+   if (!second.w)
+     second.m1 = m;
+   switch (type) {
+diff --git a/src/models/deepseek41flash/runtime/v41_decode.cpp b/src/models/deepseek41flash/runtime/v41_decode.cpp
+index 9d6b0d1..86dd76a 100644
+--- a/src/models/deepseek41flash/runtime/v41_decode.cpp
++++ b/src/models/deepseek41flash/runtime/v41_decode.cpp
+@@ -2453,7 +2453,12 @@ bool moe(ds41_decoder* d, uint32_t il, uint32_t n,
+      * every expert) predicts nothing worth a router pass: the prediction's
+      * reads of experts the next layer does not route cost more than the
+      * rare misses it would hide. */
+-    if (!info || (uint64_t)info->miss_rows * kPredictMissShare >= info->rows)
++    static const bool predict_all_wide = []() {
++      const char* v = std::getenv("DS41_PREDICT_ALL_WIDE");
++      return v && v[0] == '1' && v[1] == '\0';
++    }();
++    if (!info || (predict_all_wide && w.n >= kPrefillPredictTokens) ||
++        (uint64_t)info->miss_rows * kPredictMissShare >= info->rows)
+       predict_next_layer(w.d, w.il, w.n);
+     /* A TP2 rank's down projection needs the gathered SwiGLU rows, and both
+      * ranks must gather in one order whatever their caches hold: the routed
+@@ -4063,6 +4068,27 @@ bool restore_prefill_live(ds41_decoder* d, uint32_t rows, bool mixed,
+ bool prefill_yield_after(uint32_t il, uint32_t groups) {
+   if (groups < 2 || il + 1 >= DS41_N_LAYER)
+     return false;
++  if (groups == 4) {
++    static const uint64_t custom_mask = []() -> uint64_t {
++      const char* v = std::getenv("DS41_YIELD_BOUNDARIES");
++      if (!v || !v[0])
++        return 0;
++      uint64_t mask = 0;
++      const char* p = v;
++      while (*p) {
++        char* end = nullptr;
++        const long layer = std::strtol(p, &end, 10);
++        if (end == p)
++          break;
++        if (layer >= 0 && layer + 1 < static_cast<long>(DS41_N_LAYER))
++          mask |= (uint64_t{1} << static_cast<uint32_t>(layer));
++        p = (*end == ',') ? end + 1 : end;
++      }
++      return mask;
++    }();
++    if (custom_mask != 0)
++      return ((custom_mask >> il) & 1u) != 0;
++  }
+   return (il + 1) * groups / DS41_N_LAYER != il * groups / DS41_N_LAYER;
+ }
+ 
+diff --git a/src/runtime/hip/expert_stream/store.cpp b/src/runtime/hip/expert_stream/store.cpp
+index aec4eb2..dcded13 100644
+--- a/src/runtime/hip/expert_stream/store.cpp
++++ b/src/runtime/hip/expert_stream/store.cpp
+@@ -1273,11 +1273,19 @@ private:
+       *ok_out = false;
+       return start_idx;
+     }
+-    constexpr uint32_t kPrefetchSlots = kReadWorkers < 16 ? kReadWorkers : 16;
++    static const uint32_t pf_slots = []() -> uint32_t {
++      const char* v = std::getenv("DS41_PF_SLOTS");
++      if (v && v[0]) {
++        const long n = std::strtol(v, nullptr, 10);
++        if (n >= 1 && n <= static_cast<long>(kReadWorkers))
++          return static_cast<uint32_t>(n);
++      }
++      return kReadWorkers < 16 ? kReadWorkers : 16;
++    }();
+     const std::vector<ReadTask>& tasks = job.tasks;
+     const size_t n = tasks.size();
+     size_t next_task = start_idx;
+-    uint32_t free_mask = (1u << kPrefetchSlots) - 1u;
++    uint32_t free_mask = pf_slots >= 32 ? ~0u : ((1u << pf_slots) - 1u);
+     uint32_t pending_dma = 0;
+     uint32_t pending_io = 0;
+     std::array<uint64_t, kReadWorkers> slot_skip{};
+@@ -2115,7 +2123,25 @@ struct Store::Impl {
+       }
+     };
+     scan(false);
+-    if (list.entries.empty() || !class_bound)
++    static const uint64_t steal_cap_bytes = []() -> uint64_t {
++      const char* v = std::getenv("DS41_STEAL_CAP_GIB");
++      if (!v || !v[0])
++        return 0;
++      const double gib = std::strtod(v, nullptr);
++      return gib > 0.0 ? static_cast<uint64_t>(gib * static_cast<double>(kGiB))
++                       : 0;
++    }();
++    bool allow_steal = list.entries.empty() || !class_bound;
++    if (allow_steal && !list.entries.empty() && steal_cap_bytes > 0) {
++      uint64_t stolen_bytes = 0;
++      for (const Slot& s : slots) {
++        if (s.layer != kNoSlot && layer_class[s.layer] < s.size_class)
++          stolen_bytes += class_bytes[s.size_class];
++      }
++      if (stolen_bytes >= steal_cap_bytes)
++        allow_steal = false;
++    }
++    if (allow_steal)
+       scan(true);
+     std::sort(list.entries.begin(), list.entries.end(), lower);
+   }
+@@ -3079,31 +3105,58 @@ std::shared_ptr<PrefetchJob> build_prefetch_job(
+   const uint32_t half = store->policy.prefetch_stage_rows / 2;
+   const uint32_t base = window_half(window) * half;
+   /* A job wider than its half keeps the experts the most predicted routes
+-   * use; the kept experts still read in id order. */
+-  std::vector<uint8_t> wanted(n_expert, 0);
+-  uint32_t n_wanted = 0;
+-  for (uint32_t e = 0; e < n_expert; ++e)
+-    n_wanted += (wanted[e] = routed[e] != 0);
+-  if (n_wanted > half) {
+-    std::vector<uint32_t> order(n_expert);
++   * use; with DS41_PF_ORDER_FREQ=1, tasks emit in descending routed[e] order
++   * so partial completion before Prepare() maximizes adopted MiB. */
++  static const bool order_freq = []() {
++    const char* v = std::getenv("DS41_PF_ORDER_FREQ");
++    return v && v[0] == '1' && v[1] == '\0';
++  }();
++  if (order_freq) {
++    std::vector<uint32_t> order;
++    order.reserve(n_expert);
+     for (uint32_t e = 0; e < n_expert; ++e)
+-      order[e] = e;
++      if (routed[e] != 0)
++        order.push_back(e);
+     std::stable_sort(order.begin(), order.end(), [&](uint32_t a, uint32_t b) {
+       return routed[a] > routed[b];
+     });
+-    for (uint32_t i = half; i < n_expert; ++i)
+-      wanted[order[i]] = 0;
+-  }
+-  uint32_t used = 0;
+-  for (uint32_t e = 0; e < n_expert && used < half; ++e) {
+-    if (!wanted[e])
+-      continue;
+-    job->row_of[e] = base + used++;
+-    job->task_begin[e] = static_cast<uint32_t>(job->tasks.size());
+-    append_expert_tasks(store, layer, job->row_of[e], e, job->tasks);
+-    job->task_count[e] =
+-        static_cast<uint32_t>(job->tasks.size()) - job->task_begin[e];
+-    job->experts.push_back(e);
++    const uint32_t limit = std::min<uint32_t>(
++        static_cast<uint32_t>(order.size()), half);
++    for (uint32_t i = 0; i < limit; ++i) {
++      const uint32_t e = order[i];
++      job->row_of[e] = base + i;
++      job->task_begin[e] = static_cast<uint32_t>(job->tasks.size());
++      append_expert_tasks(store, layer, job->row_of[e], e, job->tasks);
++      job->task_count[e] =
++          static_cast<uint32_t>(job->tasks.size()) - job->task_begin[e];
++      job->experts.push_back(e);
++    }
++  } else {
++    std::vector<uint8_t> wanted(n_expert, 0);
++    uint32_t n_wanted = 0;
++    for (uint32_t e = 0; e < n_expert; ++e)
++      n_wanted += (wanted[e] = routed[e] != 0);
++    if (n_wanted > half) {
++      std::vector<uint32_t> order(n_expert);
++      for (uint32_t e = 0; e < n_expert; ++e)
++        order[e] = e;
++      std::stable_sort(order.begin(), order.end(), [&](uint32_t a, uint32_t b) {
++        return routed[a] > routed[b];
++      });
++      for (uint32_t i = half; i < n_expert; ++i)
++        wanted[order[i]] = 0;
++    }
++    uint32_t used = 0;
++    for (uint32_t e = 0; e < n_expert && used < half; ++e) {
++      if (!wanted[e])
++        continue;
++      job->row_of[e] = base + used++;
++      job->task_begin[e] = static_cast<uint32_t>(job->tasks.size());
++      append_expert_tasks(store, layer, job->row_of[e], e, job->tasks);
++      job->task_count[e] =
++          static_cast<uint32_t>(job->tasks.size()) - job->task_begin[e];
++      job->experts.push_back(e);
++    }
+   }
+   if (job->tasks.empty())
+     return nullptr;

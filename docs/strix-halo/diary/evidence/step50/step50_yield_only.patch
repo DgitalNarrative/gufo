@@ -1,0 +1,32 @@
+diff --git a/src/models/deepseek41flash/runtime/v41_decode.cpp b/src/models/deepseek41flash/runtime/v41_decode.cpp
+index 9d6b0d1..70499b3 100644
+--- a/src/models/deepseek41flash/runtime/v41_decode.cpp
++++ b/src/models/deepseek41flash/runtime/v41_decode.cpp
+@@ -4063,6 +4063,27 @@ bool restore_prefill_live(ds41_decoder* d, uint32_t rows, bool mixed,
+ bool prefill_yield_after(uint32_t il, uint32_t groups) {
+   if (groups < 2 || il + 1 >= DS41_N_LAYER)
+     return false;
++  if (groups == 4) {
++    static const uint64_t custom_mask = []() -> uint64_t {
++      const char* v = std::getenv("DS41_YIELD_BOUNDARIES");
++      if (!v || !v[0])
++        return 0;
++      uint64_t mask = 0;
++      const char* p = v;
++      while (*p) {
++        char* end = nullptr;
++        const long layer = std::strtol(p, &end, 10);
++        if (end == p)
++          break;
++        if (layer >= 0 && layer + 1 < static_cast<long>(DS41_N_LAYER))
++          mask |= (uint64_t{1} << static_cast<uint32_t>(layer));
++        p = (*end == ',') ? end + 1 : end;
++      }
++      return mask;
++    }();
++    if (custom_mask != 0)
++      return ((custom_mask >> il) & 1u) != 0;
++  }
+   return (il + 1) * groups / DS41_N_LAYER != il * groups / DS41_N_LAYER;
+ }
+ 
