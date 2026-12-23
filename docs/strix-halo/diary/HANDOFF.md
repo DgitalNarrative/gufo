@@ -1,4 +1,4 @@
-# Handoff — DS41 Gufo optimization, 2026-12-22
+# Handoff — DS41 Gufo optimization, 2026-12-23
 
 Copy the block below. The pack root is `docs/strix-halo/diary`.
 
@@ -7,7 +7,7 @@ Copy the block below. The pack root is `docs/strix-halo/diary`.
 You are continuing the DeepSeek-V4.1 Gufo investigation on Ryzen AI Strix Halo.
 
 Pack root: `docs/strix-halo/diary`
-Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 62.
+Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 65.
 
 Machine: Ryzen AI Strix Halo, gfx1151, 121 GiB unified memory.
 Model: DeepSeek-V4.1-Flash-1214 UD-Q2_K_XL + DSpark draft + mmproj-BF16.
@@ -34,6 +34,10 @@ Closed:
 - NVMe demand QD/task-size/SQPOLL
 - async Prepare / early `shared_moe`
 - U1 host `Prepare` plan (Step 62)
+- U5 120k prefetch gate measurement (Step 63)
+- `kPredictMissShare` 64 → 1024 (Step 64, NO-GO: −9.4% TTFT on 120k, +32% NVMe bytes, −8% on 64k fill)
+- in-pass expert dedupe (Step 65, already done by the grouped kernel)
+- `#2297` cherry-pick (wide prefill already opens cold with `DS41_WIDE_PREFILL_MIN_ROWS=0`)
 
 Current mixed wall, Step 57 Pass A, Step 48:
 - Mix16K TTFT 41907 ms
@@ -51,11 +55,31 @@ Step 62:
 - evidence: `evidence/step62/step62_summary.json`
 - ignore `evidence/step62/invalid_no_steal/`
 
-Last diary instruction: close the local optimization cycle. U2, cold Mix8K first-chunk freeze 5525 ms, was next only after U1, and Step 62 said not to open it in that cycle. If you continue, get an explicit new mandate. U3–U7 have no current justification for code.
+Step 63:
+- solo 120k prefill on Step 48: TTFT 99.08 s, `read_wait` 48.72 s = 49.2% of TTFT
+- `predict_next_layer` fired in 0% of prepares at K=64
+- evidence: `evidence/windows/u5-verdict.md`
+
+Step 64:
+- candidate `91af2089b052b0fa` = Step 48 + one line; not promoted
+- two runs: TTFT 89.155 s and 90.381 s
+- NO-GO against the written gate TTFT ≤ 89.0 s
+- evidence: `evidence/windows/k1024-verdict.md`
+
+Step 65:
+- in-pass unique/slot 0.68–0.73, dedupe 27–32%
+- already implemented by `ds41_v41_expert_plan` + grouped GEMV
+- evidence: `evidence/windows/step65-verdict.md`
+
+Open queue, quality-gated: `INVESTIGATION-ORDER.md`. Dense-bit work is unmeasured.
+
+Last diary instruction: production stays Step 48. Do not reopen closed lines without a new mechanism.
 
 Read order:
 1. `README.md` global review Steps 32–61
-2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62
+2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62, 63, 64, 65
 3. `evidence/step62/step62_summary.json`
+4. `evidence/windows/k1024-verdict.md`
+5. `INVESTIGATION-ORDER.md`
 
 ---

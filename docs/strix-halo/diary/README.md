@@ -4,7 +4,7 @@
 **Engine:** `<engine-tree>` (published branch `strix-halo/ds41-step48`, ROCm 10.2)  
 **Model:** `DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL` + `DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K` + `mmproj-BF16`  
 **Endpoint:** `port 8001` (`production serve unit` → `<scripts>/run-gufo-ds41-1214.sh`)  
-**Dates:** 2026-12-15 → 2026-12-22  
+**Dates:** 2026-12-15 → 2026-12-23  
 **Handoff pack:** `HANDOFF.md`, `INDEX.md`, `evidence/`, `production/`
 
 `22.0 tok/s` is **not** the start. It is one cell of a later A/B: built-in expert ranking, already on CAR + `#2116` + an 84 GiB cap, one stream. The first live chat-agent night was **`3.7–5.8 tok/s` per chat**.
@@ -1704,6 +1704,46 @@ Diagnóstico puro. Isolated `:8011`. Sem rocprof. Sem `DS41_EXPERT_TRACE`. Promp
 **Overhead dos timers.** Baseline Step 48 `84a4f4ab` TTFT `61160 / 55381 / 58612`, mediana `58612 ms`. Este Mix16K é mais frio do que o Step 57 (`41907 ms`), porque cada repeat arranca servidor novo sem o Mix8K prévio. Controlo rebuild com o mesmo binário e `DS41_PREPARE_SPLIT` unset: `60091 / 70649 / 71378`. Split ligado: `71139 / 70555 / 71466`. Nos repeats tardios, split − rebuild = `+126 ms` (`+0,18%`). O salto `~60 s → ~71 s` aparece também com timers desligados; não é custo dos `clock_gettime`. Misses 2048 medianos `51` nos três braços.
 
 - **Decisão: NO-GO. Fechar U1. Fechar este ciclo de optimização local.** Não alterar `Prepare()`, ownership, ordem do store, nem o instante de submit. Não abrir U2 neste ciclo. U3–U7 ficam fechados. Produção `:8001` restaurada com o binário `84a4f4ab` e o launcher `c08fdc74`.
+
+## Step 63 — U5: a porta do prefetch no 120k (2026-12-22)
+
+**Pergunta.** No prefill solo de 120k, quanto do wall-time está à espera do SSD e quanto disso é prefetch recusado pela porta `predict_next_layer`?
+
+**Medido** (binário Step 48 `84a4f4ab`, isolated `:8011`, cache em disco própria vazia, `DS41_STEAL_CAP_GIB=3`, `DS41_PREPARE_LOG`, sem `DS41_EXPERT_TRACE`): TTFT **99,08 s**, prefill 1211,9 tok/s, Σ `read_wait` **48,72 s = 49,2%** do TTFT, demand 159,2 GiB, adopted (prefetch) 9,57 GiB = 5,7%, 300 prepares em 15 passagens, hits med 99,0% mín 98,6%, GPU busy 82,4%, NVMe lido 188,03 GiB (1809/3510 MB/s, ~51%). Evidência: `evidence/windows/20261222T215447Z-u5/step63_u5_results.json`, `evidence/windows/u5-verdict.md`.
+
+**Mecanismo.** A porta em `v41_decode.cpp` é `miss_rows * kPredictMissShare (64) >= rows` e nunca abria: com hits a 99,8%, os misses por passagem são 16–98 de 65536 rotas (0,02–0,15%). `K_needed` p25 1040, p50 1214, p90 2341, máx 4096. Simulação sobre o `prepare.log`: K=1024 abriria em 24% dos prepares (49,1 GiB, 14,8 s); K=2048 em 82% (145,9 GiB, 44,2 s).
+
+**Veredicto: GO** para testar K=1024 — a porta está fechada e é a maior oportunidade de wall identificada (49,2% à espera de SSD). Produção Step 48 inalterada.
+
+## Step 64 — kPredictMissShare 64 → 1024 (2026-12-23, duas janelas)
+
+**Candidato** `91af2089b052b0fa` = Step 48 exacto + **uma** linha (`kPredictMissShare = 1024`). Não promovido. Critérios escritos antes: `evidence/windows/window-note-k1024.md`.
+
+| | run 1 | run 2 | Step 48 (U5) |
+|---|---|---|---|
+| TTFT 120k | 89,155 s | 90,381 s | 99,076 s |
+| ganho | −10,0% | −8,8% | — |
+| read_wait | 38,95 s (43,7%) | 39,47 s (43,7%) | 48,72 s (49,2%) |
+| adopted | 137,8 GiB (59,5%) | 138,3 GiB (59,6%) | 9,57 GiB (5,7%) |
+| NVMe lido | 249,8 GiB | 249,0 GiB | 188,03 GiB |
+| GPU busy | 89,9% | 89,4% | 82,4% |
+| decode tok/s | 23,44 | 24,80 | 20,88 |
+| aquecimento 64k | +9,4% | +7,5% | 62,99 s |
+| `bat_ok` | True | True | True |
+
+**A porta abre e paga.** adopted ~9 GiB em todas as 15 passagens (Step 48: ~0,4 GiB nas últimas 14). A bandeira converte espera em leitura, mas lê **mais**: +32% de bytes do NVMe, com a espera ainda em 43,7% do TTFT e a demanda a cair de 3,16 para 1,87 GiB/s (contenda com o próprio prefetch). O prefill de 64k a encher a cache fica 7,5–9,4% mais lento.
+
+**Veredicto: NO-GO contra o critério escrito (TTFT ≤ 89,0 s), falhado nas duas corridas.** Variância entre corridas: 1,22 s. O ganho é real e reprodutível (~9,4%) mas fica abaixo dos 10% exigidos, e paga 8% no 64k. **Linha fechada.** Não promover; não repetir K=2048. Evidência: `evidence/windows/k1024-verdict.md`, `evidence/windows/20261223T001338Z-k1024/`, `evidence/windows/20261223T004957Z-k1024r/`. Produção Step 48 inalterada.
+
+## Step 65 — dedupe de peritos dentro da passagem (2026-12-23)
+
+Diagnóstico de trace. Sem build, sem promoção. Step 48 `84a4f4ab`, isolated `:8011`, `DS41_EXPERT_TRACE`. O trace desliga `predict_next_layer`; mede ids e bytes, não desempenho.
+
+O dedupe medido é **27–32%**. Isso já é o que o kernel agrupado faz: `ds41_v41_expert_plan` agrupa os slots por perito e o GEMV agrupado descodifica os pesos de cada perito uma vez. **NO-GO por mecanismo já existente.** Nada a implementar.
+
+Com o dedupe contado, o tráfego por token (peritos únicos + densos 7,774 GB/passagem) fica: `greedy` 4,81 GB/token → teto 214 GB/s = 44,5 tok/s; `T=1,0` 6,96 GB/token → teto 30,7 tok/s. Evidência: `evidence/windows/step65-verdict.md`, `evidence/windows/20261223T025149Z-step65/analysis.json`. Produção Step 48 inalterada.
+
+A 23 Dec a fila de investigação seguinte ficou em `INVESTIGATION-ORDER.md`. A linha dos bits dos densos só abre se a qualidade não descer.
 
 
 

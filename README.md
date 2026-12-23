@@ -29,7 +29,7 @@ Start here:
 |---|---|
 | [`docs/strix-halo/SYSTEM.md`](docs/strix-halo/SYSTEM.md) | Machine, model pack, serve flags |
 | [`docs/strix-halo/QUALITY.md`](docs/strix-halo/QUALITY.md) | Three workflow tasks and quality gates |
-| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–62 |
+| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–65 |
 | [`docs/strix-halo/diary/INDEX.md`](docs/strix-halo/diary/INDEX.md) | Evidence map |
 | [`NOTICE.MITNC.md`](NOTICE.MITNC.md) | MIT for upstream Gufo, MITNC-1.0 for our work |
 
@@ -111,6 +111,11 @@ The 22 Dec coding median was **43.3 tok/s**.
 
 A speed win that fails a gate is a reject. Unbounded cache-aware routing
 once reached 36.4 tok/s and failed CRT (`769` vs `466`).
+
+Later isolated checks on 22–23 Dec did not change production. Step 64
+tried a looser 120k prefetch gate: TTFT fell about 9%, but NVMe bytes
+rose 32% and 64k fill slowed about 8%, so that line stayed closed.
+[Steps 63–65](docs/strix-halo/diary/README.md).
 
 The published multilingual slice is `pt_en`. The quality bar is
 multilingual, not only Portuguese and English.

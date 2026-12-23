@@ -15,3 +15,15 @@ Rebuild and retest on your own machine if you need those artefacts.
 - `evidence/step57/rocprof_mix8k/Ryzen-AI-Strix-Halo/kernel_trace.csv`
 - `evidence/step58/rocprof_code_t0/Ryzen-AI-Strix-Halo/kernel_trace.csv`
 - `evidence/step58/rocprof_code_t0/Ryzen-AI-Strix-Halo/memory_copy_trace.csv`
+- `production/gufo.cand-k1024`
+- `evidence/windows/*/window.log`
+- `evidence/windows/*/experiment.log`
+- `evidence/windows/*/summary.json`
+- `evidence/windows/watchdog-*.log`
+- `evidence/windows/20261223T025149Z-step65/trace.bin`
+- `harness/window.sh`
+- `harness/window-lib.sh`
+- `harness/window-watchdog.sh`
+- `WINDOWS.md`
+- `harness/build_cand_k1024.sh`
+- `harness/build_cand_k1024b.sh`
