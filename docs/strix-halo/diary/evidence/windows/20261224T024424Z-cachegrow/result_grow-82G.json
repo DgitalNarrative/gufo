@@ -1,0 +1,115 @@
+{
+ "step": "grow-82G",
+ "gi": 82,
+ "cache_bytes": 88046829568,
+ "binary": "archived Step 48 binary 84a4f4ab",
+ "binary_sha256": "84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5",
+ "port": 8011,
+ "started_utc": "2026-12-24T02:47:55Z",
+ "aborted": true,
+ "abort_reason": "pswpout a subir (22192450->22192710)",
+ "idle": {
+  "mem_avail_gib": 8.67,
+  "gtt_gib": 99.42,
+  "swap_used_gib": 9.883,
+  "pswpout": 22166465,
+  "psi": [
+   0.07,
+   0.07
+  ]
+ },
+ "code_t0": {
+  "warm1_tps": 21.66,
+  "warm2_tps": 28.88,
+  "sha": "945eca93d33c19b6",
+  "ctok": 256
+ },
+ "c64k": {
+  "ptok": 65548,
+  "ctok": 160,
+  "ttft_ms": 62898.3,
+  "prefill_tps": 1042.1,
+  "decode_tps": 18.26,
+  "p95_ms": 172.9,
+  "max_ms": 232.1,
+  "tel": {
+   "mem_min_gib": 4.44,
+   "gtt_max_gib": 102.92,
+   "swap_max_gib": 9.955,
+   "pswpout_delta": 0,
+   "psi_some_max": 0.18,
+   "gpu_mean": 74.7,
+   "nvme_mean_mb_s": 2384.9,
+   "nvme_peak_mb_s": 3675.7,
+   "nvme_read_gib": 166.24,
+   "temp_max_c": 46.9,
+   "samples": 71,
+   "abort_reason": ""
+  }
+ },
+ "c100k": {
+  "ptok": 100012,
+  "ctok": 160,
+  "ttft_ms": 87674.3,
+  "prefill_tps": 1140.7,
+  "decode_tps": 20.97,
+  "p95_ms": 161.0,
+  "max_ms": 206.1,
+  "tel": {
+   "mem_min_gib": 4.5,
+   "gtt_max_gib": 102.96,
+   "swap_max_gib": 9.965,
+   "pswpout_delta": 260,
+   "psi_some_max": 0.54,
+   "gpu_mean": 78.9,
+   "nvme_mean_mb_s": 2075.9,
+   "nvme_peak_mb_s": 3479.9,
+   "nvme_read_gib": 191.81,
+   "temp_max_c": 42.9,
+   "samples": 94,
+   "abort_reason": "pswpout a subir (22192450->22192710)"
+  }
+ },
+ "log": {
+  "experts_cached": 7105,
+  "experts_total": 7125,
+  "seed_line": "cached 7105 of 7125 experts",
+  "wide_prefill_acquire": [
+   {
+    "mapped": true,
+    "remaining_tokens": 65548,
+    "wide_gib": 3.95,
+    "released_bytes": 0,
+    "release_ms": 0.075162,
+    "map_ms": 494.909826,
+    "avail_before_gib": 8.46,
+    "avail_after_gib": 8.46
+   },
+   {
+    "mapped": true,
+    "remaining_tokens": 100012,
+    "wide_gib": 3.95,
+    "released_bytes": 0,
+    "release_ms": 0.098557,
+    "map_ms": 682.383632,
+    "avail_before_gib": 8.4,
+    "avail_after_gib": 8.4
+   }
+  ],
+  "released_bytes_max": 0,
+  "cache_totals": {
+   "classes": [],
+   "hits_pct": 96.0,
+   "mib_tok": 2.45,
+   "wait_ms": 1.13,
+   "routes_ms": 0.5,
+   "reads_ms": 0.62,
+   "alloc_gib": 82.0,
+   "pf_gib": 118.69,
+   "drop_gib": 0.23,
+   "direct_reads": 572285,
+   "buffered_reads": 0
+  }
+ },
+ "finished_utc": "2026-12-24T02:52:00Z"
+}

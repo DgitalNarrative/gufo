@@ -1,4 +1,4 @@
-# Handoff — DS41 Gufo optimization, 2026-12-23
+# Handoff — DS41 Gufo optimization, 2026-12-25
 
 Copy the block below. The pack root is `docs/strix-halo/diary`.
 
@@ -7,7 +7,7 @@ Copy the block below. The pack root is `docs/strix-halo/diary`.
 You are continuing the DeepSeek-V4.1 Gufo investigation on Ryzen AI Strix Halo.
 
 Pack root: `docs/strix-halo/diary`
-Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 65.
+Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 73.
 
 Machine: Ryzen AI Strix Halo, gfx1151, 121 GiB unified memory.
 Model: DeepSeek-V4.1-Flash-1214 UD-Q2_K_XL + DSpark draft + mmproj-BF16.
@@ -17,7 +17,7 @@ Measured Step 48 identity:
 - launcher `c08fdc74`
 - files: `production/hashes.txt`
 
-Do not rebuild from an older HEAD and call it Step 48. This published branch includes `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`. Confirm `strings <binary> | grep DS41_STEAL_CAP_GIB`. HoldWide leftovers from later experiments are not in this branch.
+Do not rebuild from an older HEAD and call it Step 48. This published branch includes `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`. Confirm `strings <binary> | grep DS41_STEAL_CAP_GIB`. HoldWide leftovers from later experiments are not in this branch. The published production shape stays Step 48 with an 80 GiB expert cache.
 
 Rules:
 - No kernel / DSpark / HoldWide / quant / production promotion unless a new measured wall-time win appears.
@@ -38,6 +38,13 @@ Closed:
 - `kPredictMissShare` 64 → 1024 (Step 64, NO-GO: −9.4% TTFT on 120k, +32% NVMe bytes, −8% on 64k fill)
 - in-pass expert dedupe (Step 65, already done by the grouped kernel)
 - `#2297` cherry-pick (wide prefill already opens cold with `DS41_WIDE_PREFILL_MIN_ROWS=0`)
+- dense tensor overlays (Step 66, KL 3.68e-02 and 3.21e-02 vs gate 5.0e-03)
+- decode indexer share at 64k–100k (Step 67, 2.9% / 3.8% of wall)
+- `DS41_GEMV_WIDE_S4=1` (Step 68, ABBA sign flips, 8–10% same-code noise)
+- expert cache 82/84 GiB (Step 69, keep 80 GiB)
+- read-only cache-hit decode on prefill yield (Step 70, Gate 0 failed)
+- NPU drafter for DSpark (Step 71)
+- Gufo v0.45.0 port (Step 72, mixed decode and stalls worse than Step 48)
 
 Current mixed wall, Step 57 Pass A, Step 48:
 - Mix16K TTFT 41907 ms
@@ -46,40 +53,28 @@ Current mixed wall, Step 57 Pass A, Step 48:
 - mixed decode 96% blocked in prefill groups
 - evidence: `evidence/step57/`
 
-Step 62:
-- 2048-tok `Prepare` plan median 5.378 ms
-- `Resolve` 5.272 ms, 98% of plan: wait for prefetch stop
-- other host work 0.099 ms
-- ready → first demand `io_uring_enter` 0.005 ms
-- NO-GO. Do not change Prepare ownership, store order, or submit timing
-- evidence: `evidence/step62/step62_summary.json`
-- ignore `evidence/step62/invalid_no_steal/`
+Step 72 final mixed check, v0.45.0 port with a valid scheduler contract:
+- solo TTFT better: c64k −8.0%, c100k −16.7%
+- mixed decode worse: mix8k −17.7%, mix16k −14.3%
+- mixed TTFT worse: +27.2% / +24.2%
+- mixed max stall 4.14 s / 3.72 s vs Step 48 2.38 s / 3.04 s
+- evidence: `evidence/ab-fix123c-20261225.md`
 
-Step 63:
-- solo 120k prefill on Step 48: TTFT 99.08 s, `read_wait` 48.72 s = 49.2% of TTFT
-- `predict_next_layer` fired in 0% of prepares at K=64
-- evidence: `evidence/windows/u5-verdict.md`
+Step 73:
+- IOMMU passthrough lets the XDNA2 device open
+- Step 48 prefill stayed inside prior window noise; no strict reboot A/B
+- no Gufo promotion and no auxiliary NPU service installed
+- evidence: `evidence/npu-3a-iommu-20261225.md`
 
-Step 64:
-- candidate `91af2089b052b0fa` = Step 48 + one line; not promoted
-- two runs: TTFT 89.155 s and 90.381 s
-- NO-GO against the written gate TTFT ≤ 89.0 s
-- evidence: `evidence/windows/k1024-verdict.md`
-
-Step 65:
-- in-pass unique/slot 0.68–0.73, dedupe 27–32%
-- already implemented by `ds41_v41_expert_plan` + grouped GEMV
-- evidence: `evidence/windows/step65-verdict.md`
-
-Open queue, quality-gated: `INVESTIGATION-ORDER.md`. Dense-bit work is unmeasured.
+Open queue: `INVESTIGATION-ORDER.md`. Lines 2–5 still have no wall number. Do not start them from an implementation idea.
 
 Last diary instruction: production stays Step 48. Do not reopen closed lines without a new mechanism.
 
 Read order:
 1. `README.md` global review Steps 32–61
-2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62, 63, 64, 65
+2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62, 63, 64, 65, 66–73
 3. `evidence/step62/step62_summary.json`
-4. `evidence/windows/k1024-verdict.md`
+4. `evidence/ab-fix123c-20261225.md`
 5. `INVESTIGATION-ORDER.md`
 
 ---

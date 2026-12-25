@@ -27,3 +27,10 @@ Rebuild and retest on your own machine if you need those artefacts.
 - `WINDOWS.md`
 - `harness/build_cand_k1024.sh`
 - `harness/build_cand_k1024b.sh`
+- `harness/hfmeta/` Hugging Face headers and probe tensors
+- `overlays/*/weights.bin` and overlay manifests
+- `harness/fetch_fp8.py`, `harness/probe_fp8.py`, `harness/map_fp8.py` and other scripts that read a local credential file
+- candidate binaries from Steps 66–72
+- `evidence/phase3-readonly-audit.md` host backup paths
+- exact boot arguments, process IDs, and restore paths from the 25 Dec IOMMU note
+- prototype branches that were measured and not promoted

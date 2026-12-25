@@ -1,0 +1,1533 @@
+{
+ "window_dir": "docs/strix-halo/diary/evidence/windows/20261224T002040Z-u6",
+ "clock_offset_ns": 1797641521156894928,
+ "contexts": [
+  {
+   "label": "ctx65k",
+   "prompt_tokens": 65583,
+   "completion_tokens": 160,
+   "decode_tps": 18.97,
+   "decode_window": {
+    "trace_rows": 132011,
+    "trace_span_s": 118.1,
+    "window_s": 8.38,
+    "kernel_sum_s": 6.53,
+    "kernel_sum_pct_of_wall": 77.9,
+    "families": {
+     "dense_gemv": {
+      "ms": 2786.4,
+      "n": 19662,
+      "pct_wall": 33.3,
+      "pct_busy": 42.7
+     },
+     "moe": {
+      "ms": 2335.5,
+      "n": 8316,
+      "pct_wall": 27.9,
+      "pct_busy": 35.8
+     },
+     "hyperconnection": {
+      "ms": 469.5,
+      "n": 12740,
+      "pct_wall": 5.6,
+      "pct_busy": 7.2
+     },
+     "router": {
+      "ms": 251.2,
+      "n": 8140,
+      "pct_wall": 3.0,
+      "pct_busy": 3.8
+     },
+     "indexer": {
+      "ms": 242.1,
+      "n": 6654,
+      "pct_wall": 2.9,
+      "pct_busy": 3.7
+     },
+     "attention": {
+      "ms": 218.3,
+      "n": 5600,
+      "pct_wall": 2.6,
+      "pct_busy": 3.3
+     },
+     "driver_bridge": {
+      "ms": 114.7,
+      "n": 14501,
+      "pct_wall": 1.4,
+      "pct_busy": 1.8
+     },
+     "memcpy": {
+      "ms": 66.5,
+      "n": 8969,
+      "pct_wall": 0.8,
+      "pct_busy": 1.0
+     },
+     "norm_rope": {
+      "ms": 32.7,
+      "n": 7878,
+      "pct_wall": 0.4,
+      "pct_busy": 0.5
+     },
+     "attention_dspark": {
+      "ms": 10.4,
+      "n": 478,
+      "pct_wall": 0.1,
+      "pct_busy": 0.2
+     },
+     "other": {
+      "ms": 2.9,
+      "n": 70,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     }
+    },
+    "indexer_sub": {
+     "score_topk": {
+      "ms": 220.2,
+      "pct_wall": 2.63
+     },
+     "aux_masks_pool": {
+      "ms": 21.8,
+      "pct_wall": 0.26
+     }
+    },
+    "kernels": {
+     "void (anonymous namespace)::hc_mix_small_kernel<4u>(float const*, float const*, float const*, float const*, float*, float*, float*, float*, unsigned int, float, unsigned int, float)": {
+      "ms": 427.03,
+      "n": 5960,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 316.19,
+      "n": 2025,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 249.38,
+      "n": 1701,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 238.71,
+      "n": 311,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 219.81,
+      "n": 1050,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 211.14,
+      "n": 320,
+      "family": "moe"
+     },
+     "(anonymous namespace)::attention_split_kernel(float const*, float const*, float const*, unsigned int, unsigned int, ds41_fp4_rows, unsigned int const*, unsigned int, unsigned int, float*, unsigned int, unsigned int, float)": {
+      "ms": 200.66,
+      "n": 2800,
+      "family": "attention"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 4, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 187.82,
+      "n": 1350,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 171.84,
+      "n": 882,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 167.08,
+      "n": 1053,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 159.64,
+      "n": 146,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 4, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 152.85,
+      "n": 1134,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 140.57,
+      "n": 166,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 137.81,
+      "n": 164,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 135.93,
+      "n": 240,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::indexer_score_small_kernel<false>(float const*, ds41_fp4_rows, float const*, float, float*, unsigned long, unsigned int, unsigned int, unsigned int const*, unsigned int)": {
+      "ms": 131.65,
+      "n": 332,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 115.09,
+      "n": 157,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 114.65,
+      "n": 546,
+      "family": "dense_gemv"
+     },
+     "bridge_kernel()": {
+      "ms": 114.36,
+      "n": 14450,
+      "family": "driver_bridge"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 113.27,
+      "n": 150,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::router_bf16_logits_kernel<4u>(unsigned short const*, float const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 110.97,
+      "n": 1840,
+      "family": "router"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 110.13,
+      "n": 259,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 106.74,
+      "n": 675,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<8, 8, false, 8>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 106.22,
+      "n": 297,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 4, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 103.37,
+      "n": 702,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 93.76,
+      "n": 83,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 86.39,
+      "n": 567,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 80.5,
+      "n": 81,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 75.07,
+      "n": 78,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 2, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 73.99,
+      "n": 650,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 70.07,
+      "n": 119,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 70.0,
+      "n": 133,
+      "family": "moe"
+     },
+     "__amd_rocclr_copyBuffer": {
+      "ms": 66.49,
+      "n": 8968,
+      "family": "memcpy"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 61.28,
+      "n": 124,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 59.69,
+      "n": 90,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::indexer_score_small_kernel<true>(float const*, ds41_fp4_rows, float const*, float, float*, unsigned long, unsigned int, unsigned int, unsigned int const*, unsigned int)": {
+      "ms": 59.35,
+      "n": 332,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 4, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 59.09,
+      "n": 297,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<8, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 59.03,
+      "n": 297,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 2, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 58.35,
+      "n": 546,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::route_kernel(float const*, float const*, int*, float*, unsigned int, unsigned int, float, int*, unsigned int)": {
+      "ms": 57.38,
+      "n": 2540,
+      "family": "router"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 56.66,
+      "n": 70,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_lane_kernel<10, 1, true, 6, false, false>(unsigned char const*, unsigned char const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, unsigned int, unsigned int, int const*, unsigned long, unsigned int, unsigned int, int, int)": {
+      "ms": 56.63,
+      "n": 180,
+      "family": "moe"
+     },
+     "(anonymous namespace)::matmul_bf16_vec8_kernel(unsigned short const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 55.88,
+      "n": 1872,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::task_gemv_q2s64_kernel<5, true>(unsigned char const*, _Float16 __vector(2) const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 54.69,
+      "n": 59,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 48.52,
+      "n": 351,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 45.23,
+      "n": 176,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 43.37,
+      "n": 325,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<18, 18>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 40.46,
+      "n": 120,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 2, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 40.21,
+      "n": 338,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 40.04,
+      "n": 366,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<14, 8, false, 8>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 39.67,
+      "n": 143,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::router_bf16_logits_kernel<8u>(unsigned short const*, float const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 39.15,
+      "n": 520,
+      "family": "router"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 39.05,
+      "n": 43,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 37.39,
+      "n": 34,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 33.35,
+      "n": 273,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<16, 18>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 32.68,
+      "n": 121,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 31.02,
+      "n": 74,
+      "family": "moe"
+     },
+     "(anonymous namespace)::topk_kernel(float const*, unsigned long, unsigned int*, unsigned int, unsigned int, unsigned int, unsigned int)": {
+      "ms": 29.25,
+      "n": 747,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 28.76,
+      "n": 54,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 2, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 28.18,
+      "n": 360,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_lane_kernel<10, 1, false, 6, false, false>(unsigned char const*, unsigned char const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, unsigned int, unsigned int, int const*, unsigned long, unsigned int, unsigned int, int, int)": {
+      "ms": 27.74,
+      "n": 180,
+      "family": "moe"
+     },
+     "(anonymous namespace)::router_bf16_route_single_kernel(unsigned short const*, float const*, float*, float const*, int*, float*, unsigned int, unsigned int, unsigned int, float, int*, unsigned int)": {
+      "ms": 23.75,
+      "n": 440,
+      "family": "router"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<14, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 23.72,
+      "n": 143,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 2, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 22.0,
+      "n": 143,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<18, 21>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 20.83,
+      "n": 62,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<22, 39>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 20.66,
+      "n": 64,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 20.08,
+      "n": 169,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::route_car_kernel(float const*, float const*, unsigned long const*, int*, float*, unsigned int, unsigned int, float, unsigned int, float, float, int*, unsigned int)": {
+      "ms": 19.93,
+      "n": 2800,
+      "family": "router"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<22, 21>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 19.39,
+      "n": 66,
+      "family": "moe"
+     },
+     "(anonymous namespace)::attention_combine_kernel(float const*, float const*, float*, unsigned int, float const*, unsigned int)": {
+      "ms": 17.66,
+      "n": 2800,
+      "family": "attention"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<true, 6u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 16.93,
+      "n": 2590,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::markov_q4_screen_kernel(unsigned int const*, unsigned short const*, float const*, float const*, unsigned int, (anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 16.69,
+      "n": 298,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<false, 0u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 16.5,
+      "n": 2980,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 16.12,
+      "n": 297,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::rope_tail_kernel(float*, unsigned int, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, int)": {
+      "ms": 14.85,
+      "n": 3884,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 12.82,
+      "n": 180,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::q_kv_norm_kernel(float const*, float const*, float*, _Float16*, unsigned int, float const*, float const*, float*, unsigned int, unsigned int, float const*, unsigned int, float)": {
+      "ms": 12.42,
+      "n": 2800,
+      "family": "norm_rope"
+     },
+     "(anonymous namespace)::expert_plan_kernel(int const*, unsigned int, int*)": {
+      "ms": 11.96,
+      "n": 3076,
+      "family": "moe"
+     },
+     "(anonymous namespace)::copy_list_kernel(ds41_v41_copy_list)": {
+      "ms": 11.36,
+      "n": 3036,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<16, 16>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 8.91,
+      "n": 36,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::dspark_attention_head_rope_batch_kernel<8u>((anonymous namespace)::DsparkAttnBatch, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, float)": {
+      "ms": 8.76,
+      "n": 180,
+      "family": "attention_dspark"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<17, 39>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 7.91,
+      "n": 25,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 6.84,
+      "n": 198,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::matmul_f32_row_token_kernel(float const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 6.46,
+      "n": 180,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::fp4_fake_quant_kernel(float*, unsigned char*, unsigned char*, unsigned int, unsigned int, int)": {
+      "ms": 5.86,
+      "n": 1084,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::gemv_kernel<12, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 5.79,
+      "n": 28,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 3.96,
+      "n": 18,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 3.79,
+      "n": 18,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::rms_norm_kernel(float const*, float const*, float*, unsigned int, float)": {
+      "ms": 3.64,
+      "n": 804,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::hc_collapse_norm_kernel<4u>(float const*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 3.23,
+      "n": 340,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::argmax_bias_kernel(float const*, float const*, unsigned int, int*, unsigned int, int const*)": {
+      "ms": 2.85,
+      "n": 70,
+      "family": "other"
+     },
+     "void (anonymous namespace)::exact_rerank_markov_kernel<14>(unsigned char const*, float const*, unsigned int, (anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 1.66,
+      "n": 298,
+      "family": "moe"
+     },
+     "(anonymous namespace)::markov_q4_merge_kernel((anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 1.65,
+      "n": 298,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<true, 0u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 1.64,
+      "n": 180,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::dspark_confidence_kernel(float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, unsigned int, float*)": {
+      "ms": 1.64,
+      "n": 298,
+      "family": "attention_dspark"
+     },
+     "(anonymous namespace)::compact_candidate_blocks_kernel(unsigned int const*, unsigned long, unsigned int*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 1.49,
+      "n": 332,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::markov_q4_finalize_kernel((anonymous namespace)::MarkovRerankScratch*, int, unsigned int const*, float, ds41_v41_proposal*, int*, unsigned int)": {
+      "ms": 1.41,
+      "n": 298,
+      "family": "moe"
+     },
+     "(anonymous namespace)::gather_row_kernel(void const*, int, int const*, unsigned int, float*, unsigned int)": {
+      "ms": 1.35,
+      "n": 298,
+      "family": "moe"
+     },
+     "(anonymous namespace)::hc_expand_sum_kernel(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 1.28,
+      "n": 210,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::clear_index_scores_kernel(float*, unsigned long, unsigned int, unsigned int)": {
+      "ms": 1.26,
+      "n": 332,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::init_hc_kernel(float const*, float*, float*, unsigned int, unsigned int)": {
+      "ms": 1.06,
+      "n": 130,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::engram_gate_kernel(float*, float const*, float const*, unsigned int, unsigned int, float)": {
+      "ms": 1.04,
+      "n": 140,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::rope_fp8_kernel(float*, unsigned int, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, int)": {
+      "ms": 0.91,
+      "n": 210,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::task_gemv_q2s64_kernel<4, false>(unsigned char const*, _Float16 __vector(2) const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.91,
+      "n": 1,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::compress_pool_kernel(float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int, float*, unsigned int)": {
+      "ms": 0.86,
+      "n": 210,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::q_kv_norm_batch_kernel(float const*, float const*, float*, _Float16*, unsigned int, float const*, float const*, float*, unsigned int, unsigned int, (anonymous namespace)::QkvNormBatch, unsigned int, float)": {
+      "ms": 0.85,
+      "n": 180,
+      "family": "norm_rope"
+     },
+     "(anonymous namespace)::hc_mean_kernel(float const*, float*, unsigned long, unsigned int, unsigned int)": {
+      "ms": 0.76,
+      "n": 210,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::gemv_kernel<12, 4, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 0.75,
+      "n": 84,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 0.52,
+      "n": 54,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 0.49,
+      "n": 54,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::clear_mask_kernel(unsigned int*, unsigned long, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.35,
+      "n": 83,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::fill_mask_kernel(unsigned int*, unsigned long, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.33,
+      "n": 83,
+      "family": "indexer"
+     },
+     "gufo::hip::(anonymous namespace)::CopyAlignedSnapshot(unsigned char*, unsigned char const*, unsigned long)": {
+      "ms": 0.29,
+      "n": 51,
+      "family": "driver_bridge"
+     },
+     "(anonymous namespace)::block_max_kernel(float const*, unsigned long, float*, unsigned long, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.28,
+      "n": 83,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::f32_to_fp16x2_kernel(float const*, _Float16 __vector(2)*, unsigned int)": {
+      "ms": 0.21,
+      "n": 60,
+      "family": "dense_gemv"
+     },
+     "__amd_rocclr_fillBufferUnAligned": {
+      "ms": 0.0,
+      "n": 1,
+      "family": "memcpy"
+     }
+    }
+   },
+   "whole_run": {
+    "window_s": 118.14,
+    "kernel_sum_s": 50.357,
+    "families": {
+     "dense_gemv": {
+      "ms": 19206.3,
+      "n": 26511,
+      "pct_wall": 16.3,
+      "pct_busy": 38.1
+     },
+     "moe": {
+      "ms": 18612.6,
+      "n": 12528,
+      "pct_wall": 15.8,
+      "pct_busy": 37.0
+     },
+     "attention": {
+      "ms": 4948.4,
+      "n": 7220,
+      "pct_wall": 4.2,
+      "pct_busy": 9.8
+     },
+     "hyperconnection": {
+      "ms": 4548.7,
+      "n": 16821,
+      "pct_wall": 3.9,
+      "pct_busy": 9.0
+     },
+     "indexer": {
+      "ms": 1795.0,
+      "n": 9436,
+      "pct_wall": 1.5,
+      "pct_busy": 3.6
+     },
+     "memcpy": {
+      "ms": 513.7,
+      "n": 20836,
+      "pct_wall": 0.4,
+      "pct_busy": 1.0
+     },
+     "router": {
+      "ms": 389.1,
+      "n": 10207,
+      "pct_wall": 0.3,
+      "pct_busy": 0.8
+     },
+     "norm_rope": {
+      "ms": 195.7,
+      "n": 10466,
+      "pct_wall": 0.2,
+      "pct_busy": 0.4
+     },
+     "driver_bridge": {
+      "ms": 133.1,
+      "n": 17385,
+      "pct_wall": 0.1,
+      "pct_busy": 0.3
+     },
+     "attention_dspark": {
+      "ms": 11.0,
+      "n": 516,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     },
+     "other": {
+      "ms": 3.5,
+      "n": 85,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     }
+    },
+    "indexer_sub": {
+     "score_topk": {
+      "ms": 1393.0,
+      "pct_wall": 1.18
+     },
+     "aux_masks_pool": {
+      "ms": 402.0,
+      "pct_wall": 0.34
+     }
+    }
+   }
+  },
+  {
+   "label": "ctx100k",
+   "prompt_tokens": 99991,
+   "completion_tokens": 160,
+   "decode_tps": 18.71,
+   "decode_window": {
+    "trace_rows": 134012,
+    "trace_span_s": 141.4,
+    "window_s": 8.497,
+    "kernel_sum_s": 6.601,
+    "kernel_sum_pct_of_wall": 77.7,
+    "families": {
+     "dense_gemv": {
+      "ms": 2873.0,
+      "n": 19284,
+      "pct_wall": 33.8,
+      "pct_busy": 43.5
+     },
+     "moe": {
+      "ms": 2249.5,
+      "n": 7617,
+      "pct_wall": 26.5,
+      "pct_busy": 34.1
+     },
+     "hyperconnection": {
+      "ms": 476.2,
+      "n": 13266,
+      "pct_wall": 5.6,
+      "pct_busy": 7.2
+     },
+     "indexer": {
+      "ms": 323.0,
+      "n": 6972,
+      "pct_wall": 3.8,
+      "pct_busy": 4.9
+     },
+     "router": {
+      "ms": 246.5,
+      "n": 7987,
+      "pct_wall": 2.9,
+      "pct_busy": 3.7
+     },
+     "attention": {
+      "ms": 218.1,
+      "n": 5920,
+      "pct_wall": 2.6,
+      "pct_busy": 3.3
+     },
+     "driver_bridge": {
+      "ms": 98.4,
+      "n": 13371,
+      "pct_wall": 1.2,
+      "pct_busy": 1.5
+     },
+     "memcpy": {
+      "ms": 71.9,
+      "n": 9279,
+      "pct_wall": 0.8,
+      "pct_busy": 1.1
+     },
+     "norm_rope": {
+      "ms": 34.1,
+      "n": 8205,
+      "pct_wall": 0.4,
+      "pct_busy": 0.5
+     },
+     "attention_dspark": {
+      "ms": 7.7,
+      "n": 388,
+      "pct_wall": 0.1,
+      "pct_busy": 0.1
+     },
+     "other": {
+      "ms": 3.0,
+      "n": 74,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     }
+    },
+    "indexer_sub": {
+     "score_topk": {
+      "ms": 300.1,
+      "pct_wall": 3.53
+     },
+     "aux_masks_pool": {
+      "ms": 22.9,
+      "pct_wall": 0.27
+     }
+    },
+    "kernels": {
+     "void (anonymous namespace)::hc_mix_small_kernel<4u>(float const*, float const*, float const*, float const*, float*, float*, float*, float*, unsigned int, float, unsigned int, float)": {
+      "ms": 432.9,
+      "n": 6214,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 281.35,
+      "n": 1782,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<8, 8, false, 8>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 256.8,
+      "n": 702,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 201.01,
+      "n": 278,
+      "family": "moe"
+     },
+     "(anonymous namespace)::attention_split_kernel(float const*, float const*, float const*, unsigned int, unsigned int, ds41_fp4_rows, unsigned int const*, unsigned int, unsigned int, float*, unsigned int, unsigned int, float)": {
+      "ms": 199.81,
+      "n": 2960,
+      "family": "attention"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 196.2,
+      "n": 188,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 195.34,
+      "n": 1215,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::indexer_score_small_kernel<false>(float const*, ds41_fp4_rows, float const*, float, float*, unsigned long, unsigned int, unsigned int, unsigned int const*, unsigned int)": {
+      "ms": 195.28,
+      "n": 356,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 189.68,
+      "n": 924,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 171.39,
+      "n": 286,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 170.39,
+      "n": 190,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 4, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 165.63,
+      "n": 1188,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<8, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 139.45,
+      "n": 702,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 4, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 139.16,
+      "n": 702,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 134.11,
+      "n": 630,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 130.15,
+      "n": 891,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 4, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 119.27,
+      "n": 810,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 112.3,
+      "n": 142,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 112.18,
+      "n": 97,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 106.57,
+      "n": 416,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 104.21,
+      "n": 147,
+      "family": "moe"
+     },
+     "bridge_kernel()": {
+      "ms": 98.12,
+      "n": 13311,
+      "family": "driver_bridge"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 97.18,
+      "n": 95,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<18, 18>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 95.41,
+      "n": 280,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 94.17,
+      "n": 143,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<14, 8, false, 8>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 93.66,
+      "n": 338,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 93.65,
+      "n": 98,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 92.64,
+      "n": 594,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 89.82,
+      "n": 462,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::router_bf16_logits_kernel<4u>(unsigned short const*, float const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 80.49,
+      "n": 1320,
+      "family": "router"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 4, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 79.74,
+      "n": 594,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<16, 18>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 77.56,
+      "n": 292,
+      "family": "moe"
+     },
+     "__amd_rocclr_copyBuffer": {
+      "ms": 71.93,
+      "n": 9278,
+      "family": "memcpy"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 2, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 65.67,
+      "n": 572,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 18, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 63.52,
+      "n": 126,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::indexer_score_small_kernel<true>(float const*, ds41_fp4_rows, float const*, float, float*, unsigned long, unsigned int, unsigned int, unsigned int const*, unsigned int)": {
+      "ms": 58.52,
+      "n": 356,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 18, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 57.88,
+      "n": 133,
+      "family": "moe"
+     },
+     "(anonymous namespace)::matmul_bf16_vec8_kernel(unsigned short const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 57.64,
+      "n": 1959,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<8, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 56.07,
+      "n": 405,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::router_bf16_route_single_kernel(unsigned short const*, float const*, float*, float const*, int*, float*, unsigned int, unsigned int, unsigned int, float, int*, unsigned int)": {
+      "ms": 56.05,
+      "n": 1040,
+      "family": "router"
+     },
+     "void (anonymous namespace)::gemv_chain_kernel<14, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, unsigned int, (anonymous namespace)::ChainState*, (anonymous namespace)::ChainState*)": {
+      "ms": 56.03,
+      "n": 338,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 2, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 51.26,
+      "n": 338,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<18, 21>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 49.26,
+      "n": 142,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 49.22,
+      "n": 74,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<22, 39>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 48.39,
+      "n": 144,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 47.32,
+      "n": 54,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 6>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 46.85,
+      "n": 40,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 2, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 46.67,
+      "n": 390,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::topk_kernel(float const*, unsigned long, unsigned int*, unsigned int, unsigned int, unsigned int, unsigned int)": {
+      "ms": 46.26,
+      "n": 801,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 4>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 45.78,
+      "n": 60,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<22, 21>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 45.71,
+      "n": 143,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_lane_kernel<10, 1, true, 6, false, false>(unsigned char const*, unsigned char const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, unsigned int, unsigned int, int const*, unsigned long, unsigned int, unsigned int, int, int)": {
+      "ms": 45.62,
+      "n": 147,
+      "family": "moe"
+     },
+     "(anonymous namespace)::route_kernel(float const*, float const*, int*, float*, unsigned int, unsigned int, float, int*, unsigned int)": {
+      "ms": 45.26,
+      "n": 2067,
+      "family": "router"
+     },
+     "void (anonymous namespace)::router_bf16_logits_kernel<8u>(unsigned short const*, float const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 44.32,
+      "n": 600,
+      "family": "router"
+     },
+     "void (anonymous namespace)::task_gemv_q2s64_kernel<5, true>(unsigned char const*, _Float16 __vector(2) const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 43.57,
+      "n": 47,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 43.41,
+      "n": 297,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, true, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 37.4,
+      "n": 286,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<8, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 37.18,
+      "n": 702,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 39, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 36.96,
+      "n": 70,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<18, 21, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 32.84,
+      "n": 65,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<22, 21, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 31.6,
+      "n": 60,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 31.38,
+      "n": 300,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 2, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 30.83,
+      "n": 286,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<14, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 23.8,
+      "n": 195,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_group_lane_kernel<10, 1, false, 6, false, false>(unsigned char const*, unsigned char const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, unsigned int, unsigned int, int const*, unsigned long, unsigned int, unsigned int, int, int)": {
+      "ms": 22.82,
+      "n": 147,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 2, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 21.91,
+      "n": 294,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<16, 16>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 21.12,
+      "n": 84,
+      "family": "moe"
+     },
+     "(anonymous namespace)::route_car_kernel(float const*, float const*, unsigned long const*, int*, float*, unsigned int, unsigned int, float, unsigned int, float, float, int*, unsigned int)": {
+      "ms": 20.37,
+      "n": 2960,
+      "family": "router"
+     },
+     "void (anonymous namespace)::expert_fused_gu_down_n1_kernel<17, 39>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, int, unsigned int*)": {
+      "ms": 18.65,
+      "n": 64,
+      "family": "moe"
+     },
+     "(anonymous namespace)::attention_combine_kernel(float const*, float const*, float*, unsigned int, float const*, unsigned int)": {
+      "ms": 18.25,
+      "n": 2960,
+      "family": "attention"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<true, 6u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 18.04,
+      "n": 2738,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::gemv_kernel<14, 8, true, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 17.45,
+      "n": 143,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<false, 0u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 16.79,
+      "n": 3107,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<16, 16, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 16.67,
+      "n": 38,
+      "family": "moe"
+     },
+     "(anonymous namespace)::rope_tail_kernel(float*, unsigned int, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, int)": {
+      "ms": 15.63,
+      "n": 4066,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::expert_group_fused_gu_down_kernel<17, 39, 2>(unsigned char const* const*, unsigned char const* const*, unsigned char const* const*, float const*, float, float const*, float*, float*, unsigned int, unsigned int, int const*, unsigned int, unsigned int, unsigned int, int, unsigned int*)": {
+      "ms": 14.91,
+      "n": 27,
+      "family": "moe"
+     },
+     "(anonymous namespace)::markov_q4_screen_kernel(unsigned int const*, unsigned short const*, float const*, float const*, unsigned int, (anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 13.61,
+      "n": 241,
+      "family": "moe"
+     },
+     "(anonymous namespace)::q_kv_norm_kernel(float const*, float const*, float*, _Float16*, unsigned int, float const*, float const*, float*, unsigned int, unsigned int, float const*, unsigned int, float)": {
+      "ms": 12.98,
+      "n": 2960,
+      "family": "norm_rope"
+     },
+     "(anonymous namespace)::copy_list_kernel(ds41_v41_copy_list)": {
+      "ms": 12.1,
+      "n": 3152,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, true, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 10.55,
+      "n": 147,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::expert_plan_kernel(int const*, unsigned int, int*)": {
+      "ms": 10.11,
+      "n": 2558,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<12, 8, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 7.51,
+      "n": 36,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::dspark_attention_head_rope_batch_kernel<8u>((anonymous namespace)::DsparkAttnBatch, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, float)": {
+      "ms": 6.38,
+      "n": 147,
+      "family": "attention_dspark"
+     },
+     "(anonymous namespace)::fp4_fake_quant_kernel(float*, unsigned char*, unsigned char*, unsigned int, unsigned int, int)": {
+      "ms": 5.93,
+      "n": 1106,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 6>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 5.36,
+      "n": 165,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::matmul_f32_row_token_kernel(float const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 5.13,
+      "n": 147,
+      "family": "dense_gemv"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 4.11,
+      "n": 19,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::rms_norm_kernel(float const*, float const*, float*, unsigned int, float)": {
+      "ms": 3.94,
+      "n": 810,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::hc_collapse_norm_kernel<4u>(float const*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 3.12,
+      "n": 345,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::argmax_bias_kernel(float const*, float const*, unsigned int, int*, unsigned int, int const*)": {
+      "ms": 3.04,
+      "n": 74,
+      "family": "other"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 8, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 2.75,
+      "n": 13,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::compact_candidate_blocks_kernel(unsigned int const*, unsigned long, unsigned int*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 1.58,
+      "n": 356,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::markov_q4_merge_kernel((anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 1.38,
+      "n": 241,
+      "family": "moe"
+     },
+     "(anonymous namespace)::clear_index_scores_kernel(float*, unsigned long, unsigned int, unsigned int)": {
+      "ms": 1.35,
+      "n": 356,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::hc_expand_sum_kernel(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, unsigned int, unsigned int)": {
+      "ms": 1.34,
+      "n": 222,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::exact_rerank_markov_kernel<14>(unsigned char const*, float const*, unsigned int, (anonymous namespace)::MarkovRerankScratch*)": {
+      "ms": 1.33,
+      "n": 241,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::hc_expand_collapse_norm_kernel<true, 0u>(float const*, float const*, unsigned int, float const*, float const*, float const*, float*, float const*, float const*, float*, unsigned int, float)": {
+      "ms": 1.31,
+      "n": 147,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::dspark_confidence_kernel(float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, unsigned int, float*)": {
+      "ms": 1.29,
+      "n": 241,
+      "family": "attention_dspark"
+     },
+     "(anonymous namespace)::markov_q4_finalize_kernel((anonymous namespace)::MarkovRerankScratch*, int, unsigned int const*, float, ds41_v41_proposal*, int*, unsigned int)": {
+      "ms": 1.16,
+      "n": 241,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::gemv_kernel<12, 4, false, 1>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int)": {
+      "ms": 1.07,
+      "n": 108,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::gather_row_kernel(void const*, int, int const*, unsigned int, float*, unsigned int)": {
+      "ms": 1.07,
+      "n": 241,
+      "family": "moe"
+     },
+     "void (anonymous namespace)::task_gemv_q2s64_kernel<4, false>(unsigned char const*, _Float16 __vector(2) const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 1.02,
+      "n": 1,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::engram_gate_kernel(float*, float const*, float const*, unsigned int, unsigned int, float)": {
+      "ms": 1.0,
+      "n": 148,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::compress_pool_kernel(float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int, float*, unsigned int)": {
+      "ms": 0.94,
+      "n": 222,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::rope_fp8_kernel(float*, unsigned int, unsigned int, unsigned int, float const*, unsigned int, unsigned int, unsigned int, int)": {
+      "ms": 0.93,
+      "n": 222,
+      "family": "norm_rope"
+     },
+     "(anonymous namespace)::init_hc_kernel(float const*, float*, float*, unsigned int, unsigned int)": {
+      "ms": 0.86,
+      "n": 123,
+      "family": "hyperconnection"
+     },
+     "(anonymous namespace)::hc_mean_kernel(float const*, float*, unsigned long, unsigned int, unsigned int)": {
+      "ms": 0.86,
+      "n": 222,
+      "family": "hyperconnection"
+     },
+     "void (anonymous namespace)::task_gemv_q2s64_kernel<2, true>(unsigned char const*, _Float16 __vector(2) const*, float*, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.85,
+      "n": 1,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::q_kv_norm_batch_kernel(float const*, float const*, float*, _Float16*, unsigned int, float const*, float const*, float*, unsigned int, unsigned int, (anonymous namespace)::QkvNormBatch, unsigned int, float)": {
+      "ms": 0.63,
+      "n": 147,
+      "family": "norm_rope"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 4>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 0.53,
+      "n": 57,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::block_max_kernel(float const*, unsigned long, float*, unsigned long, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.37,
+      "n": 89,
+      "family": "indexer"
+     },
+     "(anonymous namespace)::clear_mask_kernel(unsigned int*, unsigned long, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.34,
+      "n": 89,
+      "family": "indexer"
+     },
+     "void (anonymous namespace)::split_gemv_kernel<12, 4, false, 2>(unsigned char const*, unsigned char const*, float, float const*, unsigned long, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char const*, float*, unsigned int, unsigned int, float*, unsigned int*)": {
+      "ms": 0.31,
+      "n": 39,
+      "family": "dense_gemv"
+     },
+     "(anonymous namespace)::fill_mask_kernel(unsigned int*, unsigned long, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": {
+      "ms": 0.31,
+      "n": 89,
+      "family": "indexer"
+     },
+     "gufo::hip::(anonymous namespace)::CopyAlignedSnapshot(unsigned char*, unsigned char const*, unsigned long)": {
+      "ms": 0.3,
+      "n": 60,
+      "family": "driver_bridge"
+     },
+     "(anonymous namespace)::f32_to_fp16x2_kernel(float const*, _Float16 __vector(2)*, unsigned int)": {
+      "ms": 0.15,
+      "n": 49,
+      "family": "dense_gemv"
+     },
+     "__amd_rocclr_fillBufferUnAligned": {
+      "ms": 0.0,
+      "n": 1,
+      "family": "memcpy"
+     }
+    }
+   },
+   "whole_run": {
+    "window_s": 141.437,
+    "kernel_sum_s": 72.059,
+    "families": {
+     "dense_gemv": {
+      "ms": 27127.3,
+      "n": 26953,
+      "pct_wall": 19.2,
+      "pct_busy": 37.6
+     },
+     "moe": {
+      "ms": 26079.0,
+      "n": 12493,
+      "pct_wall": 18.4,
+      "pct_busy": 36.2
+     },
+     "attention": {
+      "ms": 7314.2,
+      "n": 7600,
+      "pct_wall": 5.2,
+      "pct_busy": 10.2
+     },
+     "hyperconnection": {
+      "ms": 6630.9,
+      "n": 17612,
+      "pct_wall": 4.7,
+      "pct_busy": 9.2
+     },
+     "indexer": {
+      "ms": 3548.9,
+      "n": 10277,
+      "pct_wall": 2.5,
+      "pct_busy": 4.9
+     },
+     "memcpy": {
+      "ms": 538.4,
+      "n": 21202,
+      "pct_wall": 0.4,
+      "pct_busy": 0.7
+     },
+     "router": {
+      "ms": 418.4,
+      "n": 10103,
+      "pct_wall": 0.3,
+      "pct_busy": 0.6
+     },
+     "norm_rope": {
+      "ms": 273.1,
+      "n": 10982,
+      "pct_wall": 0.2,
+      "pct_busy": 0.4
+     },
+     "driver_bridge": {
+      "ms": 117.4,
+      "n": 16275,
+      "pct_wall": 0.1,
+      "pct_busy": 0.2
+     },
+     "attention_dspark": {
+      "ms": 8.2,
+      "n": 426,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     },
+     "other": {
+      "ms": 3.6,
+      "n": 89,
+      "pct_wall": 0.0,
+      "pct_busy": 0.0
+     }
+    },
+    "indexer_sub": {
+     "score_topk": {
+      "ms": 2956.6,
+      "pct_wall": 2.09
+     },
+     "aux_masks_pool": {
+      "ms": 592.2,
+      "pct_wall": 0.42
+     }
+    }
+   }
+  }
+ ],
+ "verdict": {
+  "criterion": "GO se indexer >= 5% do wall-time OU >= 8% do tempo ocupado de GPU",
+  "indexer_pct_wall": [
+   2.9,
+   3.8
+  ],
+  "indexer_pct_busy": [
+   3.7,
+   4.9
+  ],
+  "verdict": "NO-GO"
+ }
+}

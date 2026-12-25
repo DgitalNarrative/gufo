@@ -1,0 +1,18 @@
+{
+ "ref": {
+  "acquire": 2,
+  "acquire_mapped": 2,
+  "skip": 0,
+  "scratch": [
+   "ds41: batch scratch 2048 rows, 8192 for long prompts (4040 MiB while they run)"
+  ]
+ },
+ "cand": {
+  "acquire": 4,
+  "acquire_mapped": 4,
+  "skip": 0,
+  "scratch": [
+   "ds41: batch scratch 4096 rows, 8192 for long prompts (2748 MiB while they run)"
+  ]
+ }
+}

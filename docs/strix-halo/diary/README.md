@@ -1745,6 +1745,45 @@ Com o dedupe contado, o tráfego por token (peritos únicos + densos 7,774 GB/pa
 
 A 23 Dec a fila de investigação seguinte ficou em `INVESTIGATION-ORDER.md`. A linha dos bits dos densos só abre se a qualidade não descer.
 
+## Step 66 — overlays dos tensores densos (2026-12-23)
+
+Os pesos densos publicados são FP8 E4M3, não BF16. Ver `evidence/weight-origin-fp8-20261223.md`. Dois overlays foram medidos contra o GGUF de base, com instrumento bit-exact entre corridas:
+
+| plano | KL média, caminho largo | limiar G1 |
+|---|---|---|
+| A, overlay FP8, 322 tensores | 3,68e−02 | ≤ 5,0e−03 |
+| A.2, overlay Q6_K, 216 tensores | 3,21e−02 | ≤ 5,0e−03 |
+
+ΔNLL ficou dentro de ±3 SE e o DSpark não perdeu tokens. O A.2 poupou cerca de 1,02 GiB de GTT. A qualidade falhou o limiar escrito. **NO-GO.** Não se reviu o limiar e não se abriu o plano A.1. Evidência: `evidence/lineA-closure-20261223.md`. Produção Step 48 inalterada. Bins de overlay e headers HF omitidos.
+
+## Step 67 — U6, fracção do indexer no decode (2026-12-24)
+
+Diagnóstico rocprof no Step 48, decode de 160 tokens depois de prefill 64k e 100k. O indexer ficou em **2,9 %** e **3,8 %** do wall-time, e **3,7 %** e **4,9 %** da GPU ocupada. O gate escrito era 5 % / 8 %. **NO-GO.** Não se abre protótipo de indexer multi-row. Evidência: `evidence/windows/20261224T002040Z-u6/verdict.md`.
+
+## Step 68 — U7, `DS41_GEMV_WIDE_S4=1` (2026-12-24)
+
+ABBA em bw=1/2/3. O sinal trocou entre pares (−7,0 % e +12,1 % a bw=2). O ruído entre braços do mesmo código foi 8–10 %, maior do que o efeito procurado. CRT falhou num braço A. **NO-GO.** Evidência: `evidence/windows/20261224T010742Z-u7/verdict.md`.
+
+## Step 69 — cache de peritos 80 → 82 GiB (2026-12-24)
+
+82 GiB semeou mais peritos e o prefill de 64k subiu, mas o MemAvailable mínimo caiu a **4,44 / 4,50 GiB** contra o piso de 6,5 GiB, `pswpout` subiu 260 páginas no 100k e o PSI foi a 0,18 / 0,54. O degrau de 84 GiB não correu. **NO-GO. Manter 80 GiB.** Evidência: `evidence/windows/20261224T024424Z-cachegrow/verdict.md`.
+
+## Step 70 — decode read-only no yield do prefill (2026-12-24)
+
+Protótipo `PrepareReadOnly`: um decode só avança se todos os peritos do passo já estiverem residentes. Gate 0 falhou duas vezes: com o hook ligado os dois decodes morreram e `ro_served=0`. Causa: o prefill já tinha despejado o perito 76 da camada 0. Com 92,1 % de hits e ~93 peritos por passo, P(passo completo) ≈ 1 em 2000. **NO-GO.** Evidência: `evidence/phase3-readonly-closure-20261224.md`.
+
+## Step 71 — NPU XDNA2 para o drafter DSpark (2026-12-24)
+
+Com IOMMU desligado o dispositivo não abre (`SVA bind` → `ENODEV`). Mesmo aberto, ~70–80 lançamentos × ~1,4 ms ≈ 105 ms, contra ~5,5 ms na GPU. **NO-GO** para o drafter. Evidência: `evidence/npu-2a-20261224.md`.
+
+## Step 72 — port para Gufo v0.45.0 (2026-12-25)
+
+v0.45.0 sozinho perdeu cerca de metade do decode e leu cerca do dobro do NVMe. O port com CAR + Fused MoE recuperou quase isso, mas ficou abaixo do Step 48 e piorou as paragens mistas. Três rondas de correcção do prefill largo: a última cumpriu o contrato do escalonador e melhorou o TTFT solo (−8,0 % / −16,7 %), mas perdeu decode e TTFT nas misturas (−17,7 % / −14,3 % decode, +27,2 % / +24,2 % TTFT) e as paragens foram 4,14 s / 3,72 s contra 2,38 s / 3,04 s. **NO-GO definitivo.** Evidência: `evidence/ab-fix123c-20261225.md`. Produção Step 48 inalterada. Commits `3b440f24` e posteriores do upstream não entram neste ramo publicado.
+
+## Step 73 — NPU abre com IOMMU passthrough (2026-12-25)
+
+Depois de um reboot com IOMMU passthrough, `/dev/accel/accel0` abre e o boot não mostrou `IO_PAGE_FAULT`. O prefill do Step 48 ficou dentro ou na borda da banda anterior; um A/B estrito exigiria outro reboot e não foi feito. Isto não promove o drafter na NPU e não instala um serviço auxiliar. Evidência: `evidence/npu-3a-iommu-20261225.md`. Produção continua Step 48, cache 80 GiB.
+
 
 
 

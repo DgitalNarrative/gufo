@@ -1,0 +1,288 @@
+{
+ "nonce": "20261225T155734Z",
+ "ab": {
+  "ref": {
+   "arm": "ref",
+   "config": "portv0450",
+   "binary": "gufo.step48-84a4f4ab",
+   "env": {
+    "LD_LIBRARY_PATH": "/opt/rocm/lib",
+    "DS41_CAR_EXACT_K": "0",
+    "DS41_CAR_TAU_0": "0.08",
+    "DS41_CAR_TAU": "0.42",
+    "DS41_CAR_MAX_TOKENS": "16",
+    "DS41_STOCH_POLICY": "4",
+    "DS41_STOCH_DRAFT_MS_EMA": "1",
+    "DS41_VERIFY_STEP_FLOOR_MS": "5.0",
+    "DS41_IO_URING": "1",
+    "DS41_FUSED_MOE": "1",
+    "DS41_AUTO_HISTOGRAM": "0",
+    "GUFO_EARLY_CACHE_ANCHORS": "1",
+    "GUFO_WIDE_PREFILL_WHEN_OPEN": "1",
+    "DS41_WIDE_PREFILL_BATCH": "8192",
+    "DS41_WIDE_PREFILL_MIN_MIB": "4",
+    "DS41_WIDE_PREFILL_MIN_ROWS": "0"
+   },
+   "nvme_start_c": 45.85,
+   "mem_start_gib": 12.17,
+   "gtt_start_gib": 97.42,
+   "bat_ok": true,
+   "bat_sha": "d591232d30004163",
+   "c64k": {
+    "ptok": 65577,
+    "ctok": 160,
+    "ttft_ms": 75400.7,
+    "prefill_tps": 869.7,
+    "decode_tps": 17.54,
+    "p95_ms": 195.0,
+    "max_ms": 317.4,
+    "tel": {
+     "gpu_mean": 64.9,
+     "nvme_mean_mb_s": 1899.6,
+     "nvme_peak_mb_s": 2811.9,
+     "nvme_anomaly": true,
+     "nvme_read_gib": 156.62,
+     "temp_max_c": 45.9,
+     "gtt_max_gib": 100.91,
+     "mem_min_gib": 7.77
+    }
+   },
+   "c100k": {
+    "ptok": 100002,
+    "ctok": 160,
+    "ttft_ms": 98089.1,
+    "prefill_tps": 1019.5,
+    "decode_tps": 21.91,
+    "p95_ms": 153.4,
+    "max_ms": 284.5,
+    "tel": {
+     "gpu_mean": 71.8,
+     "nvme_mean_mb_s": 1590.7,
+     "nvme_peak_mb_s": 3513.5,
+     "nvme_anomaly": false,
+     "nvme_read_gib": 162.75,
+     "temp_max_c": 44.9,
+     "gtt_max_gib": 100.95,
+     "mem_min_gib": 7.8
+    }
+   },
+   "mix8k": {
+    "dec1_tps": 6.63,
+    "dec2_tps": 6.7,
+    "dec_agg_tps": 13.33,
+    "p95_ms": 526.5,
+    "p99_ms": 2105.0,
+    "max_stall_ms": 2383.2,
+    "stalls_top5": [
+     2383.2,
+     2383.2,
+     2354.3,
+     2354.1,
+     2105.0
+    ],
+    "prefill_tps": 389.0,
+    "ttft_ms": 21110.7,
+    "ptok": 8213,
+    "tel": {
+     "gpu_mean": 63.0,
+     "nvme_mean_mb_s": 2349.8,
+     "nvme_peak_mb_s": 3617.8,
+     "nvme_anomaly": false,
+     "nvme_read_gib": 96.86,
+     "temp_max_c": 44.9,
+     "gtt_max_gib": 97.93,
+     "mem_min_gib": 11.45
+    }
+   },
+   "mix16k": {
+    "dec1_tps": 7.05,
+    "dec2_tps": 6.76,
+    "dec_agg_tps": 13.81,
+    "p95_ms": 425.0,
+    "p99_ms": 2219.8,
+    "max_stall_ms": 3038.3,
+    "stalls_top5": [
+     3038.3,
+     3038.2,
+     2419.5,
+     2419.0,
+     2397.0
+    ],
+    "prefill_tps": 479.1,
+    "ttft_ms": 34234.1,
+    "ptok": 16403,
+    "tel": {
+     "gpu_mean": 67.0,
+     "nvme_mean_mb_s": 2318.3,
+     "nvme_peak_mb_s": 3640.6,
+     "nvme_anomaly": false,
+     "nvme_read_gib": 132.42,
+     "temp_max_c": 46.9,
+     "gtt_max_gib": 97.93,
+     "mem_min_gib": 11.44
+    }
+   },
+   "nvme_anomaly_phases": [
+    "c64k"
+   ],
+   "nvme_end_c": 44.85,
+   "mem_end_gib": 11.51,
+   "gtt_end_gib": 97.93,
+   "cache_totals": {
+    "classes": [],
+    "hits_pct": 97.1,
+    "mib_tok": 2.93,
+    "wait_ms": 1.48,
+    "routes_ms": 0.53,
+    "reads_ms": 0.93,
+    "alloc_gib": 80.0,
+    "pf_gib": 119.3,
+    "drop_gib": 0.4,
+    "direct_reads": 836959,
+    "buffered_reads": 0
+   }
+  },
+  "cand": {
+   "arm": "cand",
+   "config": "portv0450",
+   "binary": "gufo",
+   "env": {
+    "LD_LIBRARY_PATH": "/opt/rocm/lib",
+    "DS41_CAR_EXACT_K": "0",
+    "DS41_CAR_TAU_0": "0.08",
+    "DS41_CAR_TAU": "0.42",
+    "DS41_CAR_MAX_TOKENS": "16",
+    "DS41_STOCH_POLICY": "4",
+    "DS41_STOCH_DRAFT_MS_EMA": "1",
+    "DS41_VERIFY_STEP_FLOOR_MS": "5.0",
+    "DS41_IO_URING": "1",
+    "DS41_FUSED_MOE": "1",
+    "DS41_AUTO_HISTOGRAM": "0",
+    "GUFO_EARLY_CACHE_ANCHORS": "1",
+    "GUFO_WIDE_PREFILL_WHEN_OPEN": "1",
+    "DS41_WIDE_PREFILL_BATCH": "8192",
+    "DS41_WIDE_PREFILL_MIN_MIB": "4",
+    "DS41_WIDE_PREFILL_MIN_ROWS": "0"
+   },
+   "nvme_start_c": 46.85,
+   "mem_start_gib": 10.85,
+   "gtt_start_gib": 98.67,
+   "bat_ok": true,
+   "bat_sha": "3753a6faccc54cef",
+   "c64k": {
+    "ptok": 65577,
+    "ctok": 160,
+    "ttft_ms": 69382.0,
+    "prefill_tps": 945.2,
+    "decode_tps": 17.23,
+    "p95_ms": 165.8,
+    "max_ms": 332.4,
+    "tel": {
+     "gpu_mean": 68.0,
+     "nvme_mean_mb_s": 2368.6,
+     "nvme_peak_mb_s": 3513.6,
+     "nvme_anomaly": false,
+     "nvme_read_gib": 181.37,
+     "temp_max_c": 47.9,
+     "gtt_max_gib": 101.09,
+     "mem_min_gib": 7.91
+    }
+   },
+   "c100k": {
+    "ptok": 100002,
+    "ctok": 160,
+    "ttft_ms": 81678.3,
+    "prefill_tps": 1224.3,
+    "decode_tps": 21.88,
+    "p95_ms": 164.6,
+    "max_ms": 203.9,
+    "tel": {
+     "gpu_mean": 80,
+     "nvme_mean_mb_s": 2129.2,
+     "nvme_peak_mb_s": 3450.1,
+     "nvme_anomaly": false,
+     "nvme_read_gib": 184.11,
+     "temp_max_c": 45.9,
+     "gtt_max_gib": 101.13,
+     "mem_min_gib": 7.74
+    }
+   },
+   "mix8k": {
+    "dec1_tps": 5.6,
+    "dec2_tps": 5.37,
+    "dec_agg_tps": 10.97,
+    "p95_ms": 652.3,
+    "p99_ms": 2770.6,
+    "max_stall_ms": 4139.9,
+    "stalls_top5": [
+     4139.9,
+     4139.7,
+     3215.1,
+     3215.0,
+     2770.6
+    ],
+    "prefill_tps": 305.8,
+    "ttft_ms": 26857.6,
+    "ptok": 8213,
+    "tel": {
+     "gpu_mean": 52.3,
+     "nvme_mean_mb_s": 1870.2,
+     "nvme_peak_mb_s": 2793.8,
+     "nvme_anomaly": true,
+     "nvme_read_gib": 95.7,
+     "temp_max_c": 43.9,
+     "gtt_max_gib": 99.38,
+     "mem_min_gib": 9.91
+    }
+   },
+   "mix16k": {
+    "dec1_tps": 6.06,
+    "dec2_tps": 5.78,
+    "dec_agg_tps": 11.84,
+    "p95_ms": 458.1,
+    "p99_ms": 3003.5,
+    "max_stall_ms": 3719.0,
+    "stalls_top5": [
+     3719.0,
+     3718.9,
+     3252.5,
+     3252.5,
+     3141.0
+    ],
+    "prefill_tps": 385.9,
+    "ttft_ms": 42510.9,
+    "ptok": 16403,
+    "tel": {
+     "gpu_mean": 55.5,
+     "nvme_mean_mb_s": 1857.2,
+     "nvme_peak_mb_s": 2805.3,
+     "nvme_anomaly": true,
+     "nvme_read_gib": 124.37,
+     "temp_max_c": 45.9,
+     "gtt_max_gib": 99.38,
+     "mem_min_gib": 9.85
+    }
+   },
+   "nvme_anomaly_phases": [
+    "mix8k",
+    "mix16k"
+   ],
+   "nvme_end_c": 45.85,
+   "mem_end_gib": 9.92,
+   "gtt_end_gib": 99.38,
+   "cache_totals": {
+    "classes": [],
+    "hits_pct": 97.5,
+    "mib_tok": 3.13,
+    "wait_ms": 1.48,
+    "routes_ms": 0.5,
+    "reads_ms": 0.95,
+    "alloc_gib": 80.0,
+    "pf_gib": 166.14,
+    "drop_gib": 0.67,
+    "direct_reads": 866529,
+    "buffered_reads": 0
+   }
+  }
+ }
+}

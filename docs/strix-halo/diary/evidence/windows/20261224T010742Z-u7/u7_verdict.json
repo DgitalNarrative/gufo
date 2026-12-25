@@ -1,0 +1,1017 @@
+{
+  "arms": [
+    {
+      "arm": "A1_steal3",
+      "env": {
+        "DS41_STEAL_CAP_GIB": "3"
+      },
+      "nvme_start_c": 44.85,
+      "gtt_start_gib": 97.43,
+      "mem_start_gib": 10.6,
+      "quality_bat": {
+        "pass_005": true,
+        "sha256": "1f4dd0231623363d",
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05"
+      },
+      "solo_warm": {
+        "cold_tps": 16.47,
+        "warm1_tps": 23.38,
+        "warm2_tps": 25.83,
+        "cold_sha256": "d6f3e49a1fc162be",
+        "warm1_sha256": "2ecae776d4f4e50e",
+        "warm2_sha256": "9fd000bc7c55f720",
+        "intervals": [
+          {
+            "hits_pct": 48.6,
+            "mib_tok": 388.17,
+            "pf_pct": 64.2,
+            "wait_ms": 133.81,
+            "routes_ms": 4.7,
+            "reads_ms": 125.67
+          },
+          {
+            "hits_pct": 82.1,
+            "mib_tok": 234.92,
+            "pf_pct": 54.8,
+            "wait_ms": 93.32,
+            "routes_ms": 11.35,
+            "reads_ms": 79.41
+          },
+          {
+            "hits_pct": 98.2,
+            "mib_tok": 53.61,
+            "pf_pct": 0.0,
+            "wait_ms": 39.28,
+            "routes_ms": 18.86,
+            "reads_ms": 19.89
+          },
+          {
+            "hits_pct": 97.9,
+            "mib_tok": 62.65,
+            "pf_pct": 0.0,
+            "wait_ms": 64.79,
+            "routes_ms": 40.29,
+            "reads_ms": 23.37
+          },
+          {
+            "hits_pct": 98.9,
+            "mib_tok": 33.9,
+            "pf_pct": 0.0,
+            "wait_ms": 55.84,
+            "routes_ms": 42.46,
+            "reads_ms": 12.57
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 23.91,
+            "pf_pct": 0.0,
+            "wait_ms": 30.24,
+            "routes_ms": 20.93,
+            "reads_ms": 8.87
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 21.35,
+            "pf_pct": 0.0,
+            "wait_ms": 28.69,
+            "routes_ms": 20.4,
+            "reads_ms": 7.91
+          },
+          {
+            "hits_pct": 99.4,
+            "mib_tok": 16.67,
+            "pf_pct": 0.0,
+            "wait_ms": 28.06,
+            "routes_ms": 21.43,
+            "reads_ms": 6.32
+          },
+          {
+            "hits_pct": 99.5,
+            "mib_tok": 14.7,
+            "pf_pct": 0.0,
+            "wait_ms": 26.88,
+            "routes_ms": 21.06,
+            "reads_ms": 5.52
+          },
+          {
+            "hits_pct": 99.0,
+            "mib_tok": 28.53,
+            "pf_pct": 0.0,
+            "wait_ms": 33.22,
+            "routes_ms": 22.18,
+            "reads_ms": 10.61
+          },
+          {
+            "hits_pct": 99.8,
+            "mib_tok": 5.65,
+            "pf_pct": 0.0,
+            "wait_ms": 22.13,
+            "routes_ms": 19.39,
+            "reads_ms": 2.51
+          },
+          {
+            "hits_pct": 99.8,
+            "mib_tok": 7.08,
+            "pf_pct": 0.0,
+            "wait_ms": 26.43,
+            "routes_ms": 23.55,
+            "reads_ms": 2.63
+          },
+          {
+            "hits_pct": 99.7,
+            "mib_tok": 10.03,
+            "pf_pct": 0.0,
+            "wait_ms": 25.42,
+            "routes_ms": 21.34,
+            "reads_ms": 3.78
+          },
+          {
+            "hits_pct": 99.5,
+            "mib_tok": 14.49,
+            "pf_pct": 0.0,
+            "wait_ms": 26.51,
+            "routes_ms": 20.8,
+            "reads_ms": 5.43
+          }
+        ],
+        "telemetry": {
+          "gpu_busy_mean_pct": 63.0,
+          "gpu_busy_p95_pct": 93.0,
+          "nvme_mb_s_mean": 1407.4,
+          "nvme_mb_s_peak": 3025.3,
+          "nvme_read_gib": 68.17,
+          "nvme_temp_max_c": 45.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.44
+        }
+      },
+      "bw2": {
+        "s1_tps": 15.75,
+        "s2_tps": 15.06,
+        "agg_tps": 30.81,
+        "s1_sha256": "3c33fa4364de2c2c",
+        "s2_sha256": "1141b21e9ae329d4",
+        "telemetry": {
+          "gpu_busy_mean_pct": 53.8,
+          "gpu_busy_p95_pct": 83.0,
+          "nvme_mb_s_mean": 1896.7,
+          "nvme_mb_s_peak": 2968.5,
+          "nvme_read_gib": 45.21,
+          "nvme_temp_max_c": 43.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.41
+        }
+      },
+      "bw3": {
+        "s1_tps": 12.64,
+        "s2_tps": 12.97,
+        "s3_tps": 14.95,
+        "agg_tps": 40.56,
+        "s1_sha256": "d7bedcff19667b76",
+        "s2_sha256": "57f9541a71c76b7b",
+        "s3_sha256": "e05e242c662fe2ae",
+        "telemetry": {
+          "gpu_busy_mean_pct": 65.6,
+          "gpu_busy_p95_pct": 86.0,
+          "nvme_mb_s_mean": 1524.3,
+          "nvme_mb_s_peak": 3013.7,
+          "nvme_read_gib": 33.47,
+          "nvme_temp_max_c": 43.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.46
+        }
+      },
+      "gates": {
+        "crt": {
+          "want": "466",
+          "got": "30",
+          "pass": false,
+          "text_tail": "books and spend exactly? 466 notebooks cost $23.30 exactly. Integer alone last line. Need maybe explain? Desired concise",
+          "ctok": 96
+        },
+        "calc": {
+          "want": "72",
+          "got": "72",
+          "pass": true,
+          "text_tail": "wer compute 18*4 =72. Need integer alone last line. Could just say 72. Ensure last line integer alone. Maybe no extra.72",
+          "ctok": 35
+        },
+        "bat": {
+          "want": "0.05",
+          "got": "0.05",
+          "pass": true,
+          "text_tail": "r. Need be careful classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05",
+          "ctok": 44
+        }
+      },
+      "gates_pass_pct": 66.7,
+      "gtt_end_gib": 97.66,
+      "mem_end_gib": 10.41,
+      "cache_totals": {
+        "route_hits_pct": 95.2,
+        "mib_read_tok": 70.87,
+        "wait_ms_tok": 40.21,
+        "routes_ms_tok": 15.24,
+        "reads_ms_tok": 24.11,
+        "alloc_gib": 80.0,
+        "prefetched_gib": 83.01,
+        "dropped_gib": 0.0,
+        "direct_reads": 371276,
+        "buffered_reads": 0
+      },
+      "log_path": "docs/strix-halo/diary/evidence/windows/20261224T010742Z-u7/A1_steal3/server.log",
+      "arm_letter": "A",
+      "arm_env": {
+        "DS41_STEAL_CAP_GIB": "3"
+      },
+      "dspark_totals": {
+        "accepted": 1052,
+        "proposed": 1468
+      }
+    },
+    {
+      "arm": "B1_wideS4",
+      "env": {
+        "DS41_STEAL_CAP_GIB": "3",
+        "DS41_GEMV_WIDE_S4": "1"
+      },
+      "nvme_start_c": 46.85,
+      "gtt_start_gib": 97.43,
+      "mem_start_gib": 10.84,
+      "quality_bat": {
+        "pass_005": true,
+        "sha256": "1f4dd0231623363d",
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05"
+      },
+      "solo_warm": {
+        "cold_tps": 17.46,
+        "warm1_tps": 28.73,
+        "warm2_tps": 26.05,
+        "cold_sha256": "82e00890cc4d0584",
+        "warm1_sha256": "c5c276f26e7a34a7",
+        "warm2_sha256": "ed1cb2ca0fc2969b",
+        "intervals": [
+          {
+            "hits_pct": 48.6,
+            "mib_tok": 387.89,
+            "pf_pct": 64.2,
+            "wait_ms": 134.95,
+            "routes_ms": 4.69,
+            "reads_ms": 127.16
+          },
+          {
+            "hits_pct": 82.9,
+            "mib_tok": 224.92,
+            "pf_pct": 55.4,
+            "wait_ms": 90.36,
+            "routes_ms": 13.43,
+            "reads_ms": 74.49
+          },
+          {
+            "hits_pct": 98.0,
+            "mib_tok": 56.49,
+            "pf_pct": 0.0,
+            "wait_ms": 40.08,
+            "routes_ms": 18.78,
+            "reads_ms": 20.75
+          },
+          {
+            "hits_pct": 97.6,
+            "mib_tok": 66.47,
+            "pf_pct": 0.0,
+            "wait_ms": 48.57,
+            "routes_ms": 23.23,
+            "reads_ms": 24.62
+          },
+          {
+            "hits_pct": 98.8,
+            "mib_tok": 35.51,
+            "pf_pct": 0.0,
+            "wait_ms": 34.11,
+            "routes_ms": 20.51,
+            "reads_ms": 13.15
+          },
+          {
+            "hits_pct": 96.9,
+            "mib_tok": 80.06,
+            "pf_pct": 0.0,
+            "wait_ms": 44.04,
+            "routes_ms": 14.15,
+            "reads_ms": 29.34
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 23.37,
+            "pf_pct": 0.0,
+            "wait_ms": 25.9,
+            "routes_ms": 16.77,
+            "reads_ms": 8.81
+          },
+          {
+            "hits_pct": 98.9,
+            "mib_tok": 26.67,
+            "pf_pct": 0.0,
+            "wait_ms": 29.7,
+            "routes_ms": 19.34,
+            "reads_ms": 9.93
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 23.02,
+            "pf_pct": 0.0,
+            "wait_ms": 25.26,
+            "routes_ms": 16.39,
+            "reads_ms": 8.54
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 18.22,
+            "pf_pct": 0.0,
+            "wait_ms": 23.26,
+            "routes_ms": 16.1,
+            "reads_ms": 6.86
+          },
+          {
+            "hits_pct": 99.5,
+            "mib_tok": 14.9,
+            "pf_pct": 0.0,
+            "wait_ms": 22.33,
+            "routes_ms": 16.59,
+            "reads_ms": 5.48
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 23.61,
+            "pf_pct": 0.0,
+            "wait_ms": 32.45,
+            "routes_ms": 23.36,
+            "reads_ms": 8.72
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 18.93,
+            "pf_pct": 0.0,
+            "wait_ms": 28.01,
+            "routes_ms": 20.64,
+            "reads_ms": 7.03
+          },
+          {
+            "hits_pct": 99.4,
+            "mib_tok": 16.89,
+            "pf_pct": 0.0,
+            "wait_ms": 25.38,
+            "routes_ms": 18.79,
+            "reads_ms": 6.31
+          }
+        ],
+        "telemetry": {
+          "gpu_busy_mean_pct": 58.3,
+          "gpu_busy_p95_pct": 87.0,
+          "nvme_mb_s_mean": 1622.9,
+          "nvme_mb_s_peak": 2990.5,
+          "nvme_read_gib": 75.06,
+          "nvme_temp_max_c": 47.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.47
+        }
+      },
+      "bw2": {
+        "s1_tps": 14.13,
+        "s2_tps": 14.53,
+        "agg_tps": 28.66,
+        "s1_sha256": "578b277c634928a6",
+        "s2_sha256": "a5f302d7b690219d",
+        "telemetry": {
+          "gpu_busy_mean_pct": 55.2,
+          "gpu_busy_p95_pct": 83.0,
+          "nvme_mb_s_mean": 1885.5,
+          "nvme_mb_s_peak": 2945.5,
+          "nvme_read_gib": 47.03,
+          "nvme_temp_max_c": 46.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.47
+        }
+      },
+      "bw3": {
+        "s1_tps": 12.81,
+        "s2_tps": 11.97,
+        "s3_tps": 13.87,
+        "agg_tps": 38.65,
+        "s1_sha256": "5a9454e8bed0617d",
+        "s2_sha256": "f4a3d53047431d9b",
+        "s3_sha256": "cfbdc8fb1853bbb5",
+        "telemetry": {
+          "gpu_busy_mean_pct": 64.8,
+          "gpu_busy_p95_pct": 86.0,
+          "nvme_mb_s_mean": 1581.7,
+          "nvme_mb_s_peak": 3025.2,
+          "nvme_read_gib": 35.92,
+          "nvme_temp_max_c": 46.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.43
+        }
+      },
+      "gates": {
+        "crt": {
+          "want": "466",
+          "got": "466",
+          "pass": true,
+          "text_tail": "Integer alone last line. Need maybe explain? Last line integer alone. Could just 466. Ensure last line integer alone.466",
+          "ctok": 86
+        },
+        "calc": {
+          "want": "72",
+          "got": "72",
+          "pass": true,
+          "text_tail": "wer compute 18*4 =72. Need integer alone last line. Could just say 72. Ensure last line integer alone. Maybe no extra.72",
+          "ctok": 35
+        },
+        "bat": {
+          "want": "0.05",
+          "got": "0.05",
+          "pass": true,
+          "text_tail": "r. Need be careful classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05",
+          "ctok": 44
+        }
+      },
+      "gates_pass_pct": 100.0,
+      "gtt_end_gib": 97.66,
+      "mem_end_gib": 10.47,
+      "cache_totals": {
+        "route_hits_pct": 95.0,
+        "mib_read_tok": 73.9,
+        "wait_ms_tok": 39.5,
+        "routes_ms_tok": 13.46,
+        "reads_ms_tok": 25.23,
+        "alloc_gib": 80.0,
+        "prefetched_gib": 84.1,
+        "dropped_gib": 0.0,
+        "direct_reads": 392983,
+        "buffered_reads": 0
+      },
+      "log_path": "docs/strix-halo/diary/evidence/windows/20261224T010742Z-u7/B1_wideS4/server.log",
+      "arm_letter": "B",
+      "arm_env": {
+        "DS41_STEAL_CAP_GIB": "3",
+        "DS41_GEMV_WIDE_S4": "1"
+      },
+      "dspark_totals": {
+        "accepted": 1156,
+        "proposed": 1620
+      }
+    },
+    {
+      "arm": "B2_wideS4",
+      "env": {
+        "DS41_STEAL_CAP_GIB": "3",
+        "DS41_GEMV_WIDE_S4": "1"
+      },
+      "nvme_start_c": 47.85,
+      "gtt_start_gib": 97.43,
+      "mem_start_gib": 10.82,
+      "quality_bat": {
+        "pass_005": true,
+        "sha256": "1f4dd0231623363d",
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05"
+      },
+      "solo_warm": {
+        "cold_tps": 19.48,
+        "warm1_tps": 32.51,
+        "warm2_tps": 24.0,
+        "cold_sha256": "25d6ef3a86e1e86c",
+        "warm1_sha256": "13381a56b55378ee",
+        "warm2_sha256": "f722d68fc3d08ce9",
+        "intervals": [
+          {
+            "hits_pct": 48.6,
+            "mib_tok": 386.81,
+            "pf_pct": 64.1,
+            "wait_ms": 110.28,
+            "routes_ms": 4.81,
+            "reads_ms": 103.8
+          },
+          {
+            "hits_pct": 82.2,
+            "mib_tok": 232.77,
+            "pf_pct": 55.7,
+            "wait_ms": 78.46,
+            "routes_ms": 11.53,
+            "reads_ms": 64.25
+          },
+          {
+            "hits_pct": 98.0,
+            "mib_tok": 55.96,
+            "pf_pct": 0.0,
+            "wait_ms": 34.83,
+            "routes_ms": 17.57,
+            "reads_ms": 16.7
+          },
+          {
+            "hits_pct": 97.7,
+            "mib_tok": 65.81,
+            "pf_pct": 0.0,
+            "wait_ms": 44.16,
+            "routes_ms": 23.46,
+            "reads_ms": 19.99
+          },
+          {
+            "hits_pct": 99.0,
+            "mib_tok": 28.29,
+            "pf_pct": 0.0,
+            "wait_ms": 30.74,
+            "routes_ms": 21.57,
+            "reads_ms": 8.77
+          },
+          {
+            "hits_pct": 97.0,
+            "mib_tok": 73.24,
+            "pf_pct": 0.0,
+            "wait_ms": 37.82,
+            "routes_ms": 15.49,
+            "reads_ms": 21.77
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 22.76,
+            "pf_pct": 0.0,
+            "wait_ms": 23.71,
+            "routes_ms": 16.7,
+            "reads_ms": 6.75
+          },
+          {
+            "hits_pct": 99.5,
+            "mib_tok": 13.36,
+            "pf_pct": 0.0,
+            "wait_ms": 22.36,
+            "routes_ms": 17.99,
+            "reads_ms": 4.11
+          },
+          {
+            "hits_pct": 99.1,
+            "mib_tok": 22.84,
+            "pf_pct": 0.0,
+            "wait_ms": 23.15,
+            "routes_ms": 15.92,
+            "reads_ms": 6.96
+          },
+          {
+            "hits_pct": 99.6,
+            "mib_tok": 12.08,
+            "pf_pct": 0.0,
+            "wait_ms": 19.12,
+            "routes_ms": 15.23,
+            "reads_ms": 3.66
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 18.37,
+            "pf_pct": 0.0,
+            "wait_ms": 21.95,
+            "routes_ms": 16.08,
+            "reads_ms": 5.61
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 20.28,
+            "pf_pct": 0.0,
+            "wait_ms": 26.24,
+            "routes_ms": 19.68,
+            "reads_ms": 6.22
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 20.54,
+            "pf_pct": 0.0,
+            "wait_ms": 28.78,
+            "routes_ms": 22.1,
+            "reads_ms": 6.32
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 21.66,
+            "pf_pct": 0.0,
+            "wait_ms": 29.62,
+            "routes_ms": 22.58,
+            "reads_ms": 6.67
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 19.67,
+            "pf_pct": 0.0,
+            "wait_ms": 24.49,
+            "routes_ms": 18.03,
+            "reads_ms": 6.16
+          }
+        ],
+        "telemetry": {
+          "gpu_busy_mean_pct": 65.1,
+          "gpu_busy_p95_pct": 90.0,
+          "nvme_mb_s_mean": 1786.0,
+          "nvme_mb_s_peak": 3686.0,
+          "nvme_read_gib": 73.91,
+          "nvme_temp_max_c": 48.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.47
+        }
+      },
+      "bw2": {
+        "s1_tps": 16.3,
+        "s2_tps": 16.22,
+        "agg_tps": 32.52,
+        "s1_sha256": "4eb7223c1825519a",
+        "s2_sha256": "d701815891c513ca",
+        "telemetry": {
+          "gpu_busy_mean_pct": 60.9,
+          "gpu_busy_p95_pct": 86.0,
+          "nvme_mb_s_mean": 2182.8,
+          "nvme_mb_s_peak": 3621.4,
+          "nvme_read_gib": 47.17,
+          "nvme_temp_max_c": 46.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.48
+        }
+      },
+      "bw3": {
+        "s1_tps": 13.32,
+        "s2_tps": 13.32,
+        "s3_tps": 15.49,
+        "agg_tps": 42.13,
+        "s1_sha256": "28a7a19a934c4716",
+        "s2_sha256": "808b852fecd6e11f",
+        "s3_sha256": "ac9970411550fec3",
+        "telemetry": {
+          "gpu_busy_mean_pct": 72.2,
+          "gpu_busy_p95_pct": 93.0,
+          "nvme_mb_s_mean": 1687.0,
+          "nvme_mb_s_peak": 3614.8,
+          "nvme_read_gib": 33.49,
+          "nvme_temp_max_c": 45.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.38
+        }
+      },
+      "gates": {
+        "crt": {
+          "want": "466",
+          "got": "466",
+          "pass": true,
+          "text_tail": " But maybe wording \"whole notebooks\" and exactly amount. Yes. Need last line integer alone. Could include brief? Desired",
+          "ctok": 96
+        },
+        "calc": {
+          "want": "72",
+          "got": "72",
+          "pass": true,
+          "text_tail": "2. Need integer alone last line. Could just say 72. Ensure last line integer alone. Maybe no extra? \"72\" is last line.72",
+          "ctok": 42
+        },
+        "bat": {
+          "want": "0.05",
+          "got": "0.05",
+          "pass": true,
+          "text_tail": "r. Need be careful classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05",
+          "ctok": 44
+        }
+      },
+      "gates_pass_pct": 100.0,
+      "gtt_end_gib": 97.66,
+      "mem_end_gib": 10.41,
+      "cache_totals": {
+        "route_hits_pct": 95.1,
+        "mib_read_tok": 71.65,
+        "wait_ms_tok": 34.29,
+        "routes_ms_tok": 13.57,
+        "reads_ms_tok": 20.04,
+        "alloc_gib": 80.0,
+        "prefetched_gib": 84.84,
+        "dropped_gib": 0.0,
+        "direct_reads": 386384,
+        "buffered_reads": 0
+      },
+      "log_path": "docs/strix-halo/diary/evidence/windows/20261224T010742Z-u7/B2_wideS4/server.log",
+      "arm_letter": "B",
+      "arm_env": {
+        "DS41_STEAL_CAP_GIB": "3",
+        "DS41_GEMV_WIDE_S4": "1"
+      },
+      "dspark_totals": {
+        "accepted": 1159,
+        "proposed": 1660
+      }
+    },
+    {
+      "arm": "A2_steal3",
+      "env": {
+        "DS41_STEAL_CAP_GIB": "3"
+      },
+      "nvme_start_c": 47.85,
+      "gtt_start_gib": 97.43,
+      "mem_start_gib": 11.32,
+      "quality_bat": {
+        "pass_005": true,
+        "sha256": "1f4dd0231623363d",
+        "head": "We need answer. Classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05"
+      },
+      "solo_warm": {
+        "cold_tps": 16.48,
+        "warm1_tps": 22.93,
+        "warm2_tps": 23.27,
+        "cold_sha256": "d6f3e49a1fc162be",
+        "warm1_sha256": "74acdd2f1409d0c5",
+        "warm2_sha256": "d0d737139617179f",
+        "intervals": [
+          {
+            "hits_pct": 48.6,
+            "mib_tok": 387.96,
+            "pf_pct": 64.2,
+            "wait_ms": 135.52,
+            "routes_ms": 4.72,
+            "reads_ms": 127.69
+          },
+          {
+            "hits_pct": 82.1,
+            "mib_tok": 234.79,
+            "pf_pct": 54.8,
+            "wait_ms": 94.14,
+            "routes_ms": 11.35,
+            "reads_ms": 80.27
+          },
+          {
+            "hits_pct": 98.2,
+            "mib_tok": 53.61,
+            "pf_pct": 0.0,
+            "wait_ms": 39.34,
+            "routes_ms": 18.77,
+            "reads_ms": 20.0
+          },
+          {
+            "hits_pct": 97.9,
+            "mib_tok": 62.65,
+            "pf_pct": 0.0,
+            "wait_ms": 64.56,
+            "routes_ms": 40.09,
+            "reads_ms": 23.38
+          },
+          {
+            "hits_pct": 98.9,
+            "mib_tok": 33.9,
+            "pf_pct": 0.0,
+            "wait_ms": 55.69,
+            "routes_ms": 42.11,
+            "reads_ms": 12.63
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 23.91,
+            "pf_pct": 0.0,
+            "wait_ms": 30.09,
+            "routes_ms": 20.83,
+            "reads_ms": 8.9
+          },
+          {
+            "hits_pct": 99.3,
+            "mib_tok": 21.35,
+            "pf_pct": 0.0,
+            "wait_ms": 28.63,
+            "routes_ms": 20.36,
+            "reads_ms": 7.95
+          },
+          {
+            "hits_pct": 99.4,
+            "mib_tok": 16.67,
+            "pf_pct": 0.0,
+            "wait_ms": 27.97,
+            "routes_ms": 21.33,
+            "reads_ms": 6.29
+          },
+          {
+            "hits_pct": 99.5,
+            "mib_tok": 14.84,
+            "pf_pct": 0.0,
+            "wait_ms": 26.98,
+            "routes_ms": 21.16,
+            "reads_ms": 5.53
+          },
+          {
+            "hits_pct": 98.7,
+            "mib_tok": 37.49,
+            "pf_pct": 0.0,
+            "wait_ms": 35.98,
+            "routes_ms": 21.39,
+            "reads_ms": 14.09
+          },
+          {
+            "hits_pct": 99.8,
+            "mib_tok": 4.9,
+            "pf_pct": 0.0,
+            "wait_ms": 23.83,
+            "routes_ms": 21.73,
+            "reads_ms": 1.87
+          },
+          {
+            "hits_pct": 98.6,
+            "mib_tok": 38.6,
+            "pf_pct": 0.0,
+            "wait_ms": 31.34,
+            "routes_ms": 16.6,
+            "reads_ms": 14.35
+          },
+          {
+            "hits_pct": 97.7,
+            "mib_tok": 60.58,
+            "pf_pct": 0.0,
+            "wait_ms": 38.19,
+            "routes_ms": 15.15,
+            "reads_ms": 22.5
+          },
+          {
+            "hits_pct": 99.2,
+            "mib_tok": 22.25,
+            "pf_pct": 0.0,
+            "wait_ms": 24.17,
+            "routes_ms": 15.48,
+            "reads_ms": 8.38
+          }
+        ],
+        "telemetry": {
+          "gpu_busy_mean_pct": 60.9,
+          "gpu_busy_p95_pct": 87.0,
+          "nvme_mb_s_mean": 1489.0,
+          "nvme_mb_s_peak": 3010.7,
+          "nvme_read_gib": 74.69,
+          "nvme_temp_max_c": 47.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.96
+        }
+      },
+      "bw2": {
+        "s1_tps": 14.67,
+        "s2_tps": 14.33,
+        "agg_tps": 29.0,
+        "s1_sha256": "64b0d429f39a8d1d",
+        "s2_sha256": "80eeeafc541b9fde",
+        "telemetry": {
+          "gpu_busy_mean_pct": 53.9,
+          "gpu_busy_p95_pct": 81.0,
+          "nvme_mb_s_mean": 1911.9,
+          "nvme_mb_s_peak": 2995.8,
+          "nvme_read_gib": 47.48,
+          "nvme_temp_max_c": 45.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.8
+        }
+      },
+      "bw3": {
+        "s1_tps": 11.87,
+        "s2_tps": 11.75,
+        "s3_tps": 13.89,
+        "agg_tps": 37.51,
+        "s1_sha256": "d980190eba5142ff",
+        "s2_sha256": "78fa1932b2bbf31d",
+        "s3_sha256": "2d9a9f27742e4c51",
+        "telemetry": {
+          "gpu_busy_mean_pct": 65,
+          "gpu_busy_p95_pct": 86.0,
+          "nvme_mb_s_mean": 1582.0,
+          "nvme_mb_s_peak": 3011.5,
+          "nvme_read_gib": 36.24,
+          "nvme_temp_max_c": 45.9,
+          "gtt_max_gib": 97.66,
+          "mem_avail_min_gib": 10.75
+        }
+      },
+      "gates": {
+        "crt": {
+          "want": "466",
+          "got": "466",
+          "pass": true,
+          "text_tail": "466. But maybe wording \"whole notebooks\" and exactly amount. 466. Need last line integer alone. Could include brief? Des",
+          "ctok": 96
+        },
+        "calc": {
+          "want": "72",
+          "got": "72",
+          "pass": true,
+          "text_tail": "*4 =72. Need integer alone last line. Could just say 72. Ensure last line integer alone. Maybe no extra? \"72\" is fine.72",
+          "ctok": 41
+        },
+        "bat": {
+          "want": "0.05",
+          "got": "0.05",
+          "pass": true,
+          "text_tail": "r. Need be careful classic trick: ball $0.05, bat $1.05 total $1.10. Exact dollar amount $0.05. Need maybe concise.$0.05",
+          "ctok": 44
+        }
+      },
+      "gates_pass_pct": 100.0,
+      "gtt_end_gib": 97.66,
+      "mem_end_gib": 10.7,
+      "cache_totals": {
+        "route_hits_pct": 95.0,
+        "mib_read_tok": 74.29,
+        "wait_ms_tok": 40.89,
+        "routes_ms_tok": 14.58,
+        "reads_ms_tok": 25.47,
+        "alloc_gib": 80.0,
+        "prefetched_gib": 85.08,
+        "dropped_gib": 0.0,
+        "direct_reads": 396463,
+        "buffered_reads": 0
+      },
+      "log_path": "docs/strix-halo/diary/evidence/windows/20261224T010742Z-u7/A2_steal3/server.log",
+      "arm_letter": "A",
+      "arm_env": {
+        "DS41_STEAL_CAP_GIB": "3"
+      },
+      "dspark_totals": {
+        "accepted": 1079,
+        "proposed": 1531
+      }
+    }
+  ],
+  "pairs": {
+    "p1_A1B1": {
+      "bw1_tps": {
+        "A": 25.83,
+        "B": 26.05,
+        "gain_pct": 0.85
+      },
+      "bw2_agg_tps": {
+        "A": 30.81,
+        "B": 28.66,
+        "gain_pct": -6.98
+      },
+      "bw3_agg_tps": {
+        "A": 40.56,
+        "B": 38.65,
+        "gain_pct": -4.71
+      },
+      "dspark_accept_pct": {
+        "A": 71.7,
+        "B": 71.4
+      },
+      "nvme_mb_s_bw3_mean": {
+        "A": 1524.3,
+        "B": 1581.7
+      },
+      "nvme_mb_s_warm_max": {
+        "A": 3025.3,
+        "B": 2990.5
+      },
+      "gates_pass_pct": {
+        "A": 66.7,
+        "B": 100.0
+      },
+      "gpu_busy_bw3_pct": {
+        "A": 65.6,
+        "B": 64.8
+      }
+    },
+    "p2_B2A2": {
+      "bw1_tps": {
+        "A": 23.27,
+        "B": 24.0,
+        "gain_pct": 3.14
+      },
+      "bw2_agg_tps": {
+        "A": 29.0,
+        "B": 32.52,
+        "gain_pct": 12.14
+      },
+      "bw3_agg_tps": {
+        "A": 37.51,
+        "B": 42.13,
+        "gain_pct": 12.32
+      },
+      "dspark_accept_pct": {
+        "A": 70.5,
+        "B": 69.8
+      },
+      "nvme_mb_s_bw3_mean": {
+        "A": 1582.0,
+        "B": 1687.0
+      },
+      "nvme_mb_s_warm_max": {
+        "A": 3010.7,
+        "B": 3686.0
+      },
+      "gates_pass_pct": {
+        "A": 100.0,
+        "B": 100.0
+      },
+      "gpu_busy_bw3_pct": {
+        "A": 65,
+        "B": 72.2
+      }
+    }
+  },
+  "verdict": {
+    "criterion": "GO se bw2 ou bw3 aggregate >= +3% nos dois pares ABBA; bw1 >= -1%; aceitacao DSpark sem queda (>=-2pp); NVMe sem aumento (<=+5%); gates 100% PASS",
+    "bw2_or_bw3_ge_3pct_both_pairs": false,
+    "bw1_no_regression": true,
+    "dspark_accept_ok": true,
+    "nvme_ok": false,
+    "gates_ok": false,
+    "verdict": "NO-GO"
+  }
+}

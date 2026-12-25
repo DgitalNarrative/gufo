@@ -1,28 +1,32 @@
-# Ordem de investigação — actualizada 2026-12-23
+# Ordem de investigação — actualizada 2026-12-25
 
-Ordem pedida em 23 dez 2026. Estado à data.
-A alavanca tem de ser medida em tempo de parede antes de promover qualquer coisa.
-Produção `:8001` fica em Step 48 (`84a4f4ab`) até um ganho medido.
+Estado à data. A alavanca tem de ser medida em tempo de parede antes de promover qualquer coisa.
+Produção `:8001` fica em Step 48 (`84a4f4ab`) até um ganho medido. Cache de peritos: 80 GiB.
 
 ## Abertas, por ordem
 
 | # | Linha | Estado | Alavanca quantificada | Próximo passo |
 |---|---|---|---|---|
-| 1 | **Bits dos densos** — Q8_0 (4,648 GB/token) e Q6_K (2,529 GB/token) → Q5_K/Q4_K | **Aberta hoje**, a pedido do user, com condição de qualidade | −1,96 GB de 10 761 GB/token (−18,2 %, plano A) → teto +22 %; −2,81 GB (−26,1 %, plano C) → teto +35 % | `evidence/investigation-dense-bits-20261223.md`: orçamento exacto + gate de qualidade a fixar antes de medir |
-| 2 | **CSA2 attention and indexer** — caminhos Full, Reindex e Reuse | Aberta (pedido 23 dez) | Sem número ainda: procurar cópias desnecessárias, indexação repetida e tráfego de memória | Mapear os três caminhos no código (`ds41_v41_indexer_score*`, `ds41_fp4_rows`, cache de KV) e medir bytes/lançamentos por caminho |
-| 3 | **Mixed-format MoE decode** — dispatch MXFP4, IQ2 e IQ3 | Aberta (pedido 23 dez) | Sem número ainda: verificação agrupada e reutilização de dados | Ver se o dispatch agrupa peritos por formato e se a verificação repete leituras de peso |
-| 4 | **Joint verification data reuse** — o agrupamento de peritos pode reduzir tráfego de pesos sem mudar o comportamento numérico? | Aberta (pedido 23 dez) | Sem número ainda | Provar com trace: bytes por passagem de verificação já depois do dedupe do kernel (Step 65) |
-| 5 | **Staged layer fusion** — pequenos grupos de operações que partilham dados e poupam lançamentos | Aberta (pedido 23 dez) | Sem número ainda | Medir o custo de lançamento por camada (rocprof) antes de fundir nada |
-| 6 | **Aceitação do DSpark** | Pendente | Aceitação 61–82 % no resumo; polimento do tau esbarra na aceitação (0,12 e 0,45 pioram) | Sem alavanca nova desde o Step 7 |
+| 2 | **CSA2 attention and indexer** — caminhos Full, Reindex e Reuse | Aberta; a parte do indexer em decode ficou medida e fechada (Step 67) | Sem número de parede para os caminhos Full/Reindex/Reuse | Mapear os três caminhos no código e medir bytes/lançamentos por caminho |
+| 3 | **Mixed-format MoE decode** — dispatch MXFP4, IQ2 e IQ3 | Aberta | Sem número ainda | Ver se o dispatch agrupa peritos por formato e se a verificação repete leituras de peso |
+| 4 | **Joint verification data reuse** — reutilização entre passagens | Aberta; o dedupe dentro da mesma passagem está fechado (Step 65) | Sem número ainda | Trace de bytes por passagem de verificação depois do dedupe do kernel |
+| 5 | **Staged layer fusion** | Aberta | Sem número ainda | Medir o custo de lançamento por camada antes de fundir nada |
+| 6 | **Aceitação do DSpark** | Pendente | Aceitação 61–82 % no resumo; polimento do tau esbarra na aceitação | Sem alavanca nova desde o Step 7 |
 | 7 | **TP2 por USB4** | Pendente | Não quantificado | — |
-
-Nota sobre o ponto 4: o dedupe **dentro da mesma passagem** está fechado (Step 65, NO-GO) — o kernel já não repete peritos. O ponto 4 só se justifica se apontar a reutilização **entre passagens de verificação**, onde a cache de peritos é o mecanismo que já usamos.
+| 8 | **NPU XDNA2 como serviço auxiliar**, fora do Gufo | Dispositivo abre depois do Step 73; serviço auxiliar ainda não instalado | Tirar chamadas auxiliares que forçam `batch_width=2` no DeepSeek; ~5,8 % de contenda GPU/NPU é figura não medida aqui | Só depois de um modelo pequeno correr na NPU sem mexer no `:8001` |
 
 ## Fechadas — não reabrir sem mecanismo novo
 
+- Port Gufo v0.45.0 (Step 72, 25 dez 2026): NO-GO definitivo. Contrato do escalonador cumprido na última ronda; TTFT solo melhor; decode e TTFT piores nas misturas; paragens 4,14 s / 3,72 s contra 2,38 s / 3,04 s. `evidence/ab-fix123c-20261225.md`.
+- NPU para o drafter DSpark (Step 71): NO-GO. `evidence/npu-2a-20261224.md`.
+- Decode read-only no yield do prefill (Step 70): NO-GO. `evidence/phase3-readonly-closure-20261224.md`.
+- Cache 82/84 GiB (Step 69): NO-GO. Manter 80 GiB. `evidence/windows/20261224T024424Z-cachegrow/verdict.md`.
+- `DS41_GEMV_WIDE_S4=1` (Step 68): NO-GO. `evidence/windows/20261224T010742Z-u7/verdict.md`.
+- Indexer em decode a 64k–100k (Step 67): NO-GO. `evidence/windows/20261224T002040Z-u6/verdict.md`.
+- Overlays de tensores densos (Step 66): NO-GO pela regra G1. `evidence/lineA-closure-20261223.md`.
 - Dedupe de peritos na passagem (Step 65): o `ds41_v41_expert_plan` + GEMV agrupado já o fazem.
 - `kPredictMissShare` 64 → 1024 (Step 64): NO-GO.
 - U5, porta do prefetch no 120k (Step 63): fechada.
 - Protótipos dos Steps 50–56 (steal/yield/reclaim): todos perdem ou empatam.
-- `#2297` (cherry-pick): não faz falta — a porta wide abre a frio com `DS41_WIDE_PREFILL_MIN_ROWS=0` (evidência: `evidence/wide-prefill-cold-check-20261223.md`).
+- `#2297` (cherry-pick): não faz falta — a porta wide abre a frio com `DS41_WIDE_PREFILL_MIN_ROWS=0` (`evidence/wide-prefill-cold-check-20261223.md`).
 - Contextos KernelBench (0 de 7 abrem alavanca): `evidence/review-kernel-contexts-20261223.md`.

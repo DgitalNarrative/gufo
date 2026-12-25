@@ -1,0 +1,82 @@
+{
+ "step": "ref-80G",
+ "gi": 80,
+ "cache_bytes": 85899345920,
+ "binary": "archived Step 48 binary 84a4f4ab",
+ "binary_sha256": "84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5",
+ "port": 8011,
+ "started_utc": "2026-12-24T02:45:10Z",
+ "aborted": true,
+ "abort_reason": "pswpout a subir (22130540->22131300)",
+ "idle": {
+  "mem_avail_gib": 10.37,
+  "gtt_gib": 97.43,
+  "swap_used_gib": 9.72,
+  "pswpout": 22125209,
+  "psi": [
+   0.04,
+   0.04
+  ]
+ },
+ "code_t0": {
+  "warm1_tps": 18.85,
+  "warm2_tps": 30.39,
+  "sha": "9f714bc8777c4651",
+  "ctok": 256
+ },
+ "c64k": {
+  "ptok": 65573,
+  "ctok": 160,
+  "ttft_ms": 70221.0,
+  "prefill_tps": 933.8,
+  "decode_tps": 21.54,
+  "p95_ms": 160.9,
+  "max_ms": 227.1,
+  "tel": {
+   "mem_min_gib": 6.24,
+   "gtt_max_gib": 100.92,
+   "swap_max_gib": 9.753,
+   "pswpout_delta": 2511,
+   "psi_some_max": 0.33,
+   "gpu_mean": 69.8,
+   "nvme_mean_mb_s": 2251.3,
+   "nvme_peak_mb_s": 3657.7,
+   "nvme_read_gib": 170.1,
+   "temp_max_c": 45.9,
+   "samples": 77,
+   "abort_reason": "pswpout a subir (22130540->22131300)"
+  }
+ },
+ "log": {
+  "experts_cached": 6939,
+  "experts_total": 6952,
+  "seed_line": "cached 6939 of 6952 experts",
+  "wide_prefill_acquire": [
+   {
+    "mapped": true,
+    "remaining_tokens": 65573,
+    "wide_gib": 3.95,
+    "released_bytes": 0,
+    "release_ms": 0.066415,
+    "map_ms": 405.062106,
+    "avail_before_gib": 10.21,
+    "avail_after_gib": 10.21
+   }
+  ],
+  "released_bytes_max": 0,
+  "cache_totals": {
+   "classes": [],
+   "hits_pct": 92.3,
+   "mib_tok": 3.28,
+   "wait_ms": 1.55,
+   "routes_ms": 0.6,
+   "reads_ms": 0.93,
+   "alloc_gib": 80.0,
+   "pf_gib": 79.43,
+   "drop_gib": 0.02,
+   "direct_reads": 361651,
+   "buffered_reads": 0
+  }
+ },
+ "finished_utc": "2026-12-24T02:47:45Z"
+}

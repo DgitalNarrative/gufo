@@ -1,0 +1,35 @@
+{
+ "ref": {
+  "acquire": 2,
+  "acquire_mapped": 2,
+  "skip": 0,
+  "yield_lines": 0,
+  "yield_rounds": 0,
+  "invalid_prefill": 0,
+  "generation_failed": 0,
+  "yields": [],
+  "acquire_lines": [
+   "2026-12-25 16:03:42 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=65577 wide_bytes=4236378112 released_bytes=0 release_ms=0.128193 map_ms=734.356072 available_before_bytes=13020459008 available_after_release_bytes=13020459008",
+   "2026-12-25 16:05:06 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=100002 wide_bytes=4236378112 released_bytes=0 release_ms=0.141959 map_ms=330.236024 available_before_bytes=12765970432 available_after_release_bytes=12765970432"
+  ]
+ },
+ "cand": {
+  "acquire": 2,
+  "acquire_mapped": 2,
+  "skip": 0,
+  "yield_lines": 13,
+  "yield_rounds": 29,
+  "invalid_prefill": 0,
+  "generation_failed": 0,
+  "yields": [
+   "2026-12-25 16:12:13 [INFO] [prefill] event=prefill_yield_groups groups=4 rounds=2",
+   "2026-12-25 16:12:18 [INFO] [prefill] event=prefill_yield_groups groups=4 rounds=2",
+   "2026-12-25 16:12:21 [INFO] [prefill] event=prefill_yield_groups groups=4 rounds=2",
+   "2026-12-25 16:12:31 [INFO] [prefill] event=prefill_yield_groups groups=4 rounds=3"
+  ],
+  "acquire_lines": [
+   "2026-12-25 16:09:17 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=65577 wide_bytes=2881617920 released_bytes=0 release_ms=0.138162 map_ms=494.673175 available_before_bytes=11827118080 available_after_release_bytes=11827118080",
+   "2026-12-25 16:10:36 [INFO] [prefill] event=wide_prefill_acquire mapped=1 remaining_tokens=100002 wide_bytes=2881617920 released_bytes=0 release_ms=0.079891 map_ms=304.403762 available_before_bytes=11339137024 available_after_release_bytes=11339137024"
+  ]
+ }
+}

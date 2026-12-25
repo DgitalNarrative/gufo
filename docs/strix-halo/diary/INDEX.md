@@ -1,4 +1,4 @@
-# DS41 diary pack — 2026-12-23
+# DS41 diary pack — 2026-12-25
 
 This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
@@ -6,11 +6,11 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
 | Path | What it is |
 |---|---|
-| `README.md` | Decision diary, Steps 0–65 |
+| `README.md` | Decision diary, Steps 0–73 |
 | `HANDOFF.md` | Paste brief for the next reader |
 | `INDEX.md` | This map |
 | `REDACTION.md` | What was redacted or omitted for publication |
-| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 23 Dec |
+| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 25 Dec |
 | `production/` | launcher, `store_step48.cpp`, hashes. Binaries omitted |
 | `prompts/` | Mix16K `ptok=16438` and Step 54 fixed prompts |
 | `harness/` | Shared isolated `:8011` helpers |
@@ -37,10 +37,19 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 | `evidence/windows/k1024-verdict.md` | Step 64: `kPredictMissShare=1024` NO-GO |
 | `evidence/windows/step65-verdict.md` | Step 65: in-pass expert dedupe already in the kernel |
 | `evidence/quality-review-20261223.md` | Quality review of Steps 0–65 |
-| `evidence/investigation-dense-bits-20261223.md` | Dense-bit budget and quality gate, not measured yet |
+| `evidence/investigation-dense-bits-20261223.md` | Dense-bit budget and quality gate |
+| `evidence/weight-origin-fp8-20261223.md` | Dense weights are FP8 E4M3, not BF16 |
+| `evidence/lineA-closure-20261223.md` | Step 66: dense overlays NO-GO |
 | `evidence/dense-tensor-inventory.json` | Dense tensor inventory from GGUF headers |
 | `evidence/review-kernel-contexts-20261223.md` | KernelBench contexts: 0 of 7 open a lever |
 | `evidence/wide-prefill-cold-check-20261223.md` | `#2297` cherry-pick not needed |
+| `evidence/windows/20261224T002040Z-u6/verdict.md` | Step 67: decode indexer share NO-GO |
+| `evidence/windows/20261224T010742Z-u7/verdict.md` | Step 68: `DS41_GEMV_WIDE_S4` NO-GO |
+| `evidence/windows/20261224T024424Z-cachegrow/verdict.md` | Step 69: 82 GiB cache NO-GO, keep 80 GiB |
+| `evidence/phase3-readonly-closure-20261224.md` | Step 70: read-only decode on prefill yield NO-GO |
+| `evidence/npu-2a-20261224.md` | Step 71: NPU DSpark drafter NO-GO |
+| `evidence/ab-fix123c-20261225.md` | Step 72: v0.45.0 port closed NO-GO |
+| `evidence/npu-3a-iommu-20261225.md` | Step 73: NPU device opens; no Gufo promotion |
 
 ## Production identity
 
@@ -49,6 +58,7 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 - This published branch contains `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`
 - `production/store_step48.cpp` is the archived Step 48 copy
 - Step 64 candidate hash `91af2089b052b0fa` was not promoted. Binary omitted
+- Later candidates from Steps 66–72 were not promoted. Binaries omitted
 
 ## What was left out on purpose
 
@@ -56,3 +66,5 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 - extra candidate binaries from closed A/B arms
 - original bench dirs under `<work-root>/bench-ds41-*` still exist
 - window restore logs, process IDs, and the live-service window harness
+- Hugging Face header caches, overlay weight bins, and rocprof CSV traces
+- failed prototype branches `feat/tensor-overlay`, `feat/phase3-readonly-decode`, and `upstream/port-v0.45.0`
