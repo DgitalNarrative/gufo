@@ -1,7 +1,8 @@
-# Ordem de investigação — actualizada 2026-12-25
+# Ordem de investigação — actualizada 2026-12-26
 
 Estado à data. A alavanca tem de ser medida em tempo de parede antes de promover qualquer coisa.
-Produção `:8001` fica em Step 48 (`84a4f4ab`) até um ganho medido. Cache de peritos: 80 GiB.
+Produção fica em Step 48 (`84a4f4ab`) até um ganho medido. Cache de peritos: 80 GiB.
+Cache de prompt em disco: 16 GiB, idade máxima 7d. A allowance de metadados continua 32 MiB.
 
 ## Abertas, por ordem
 
@@ -13,10 +14,14 @@ Produção `:8001` fica em Step 48 (`84a4f4ab`) até um ganho medido. Cache de p
 | 5 | **Staged layer fusion** | Aberta | Sem número ainda | Medir o custo de lançamento por camada antes de fundir nada |
 | 6 | **Aceitação do DSpark** | Pendente | Aceitação 61–82 % no resumo; polimento do tau esbarra na aceitação | Sem alavanca nova desde o Step 7 |
 | 7 | **TP2 por USB4** | Pendente | Não quantificado | — |
-| 8 | **NPU XDNA2 como serviço auxiliar**, fora do Gufo | Dispositivo abre depois do Step 73; serviço auxiliar ainda não instalado | Tirar chamadas auxiliares que forçam `batch_width=2` no DeepSeek; ~5,8 % de contenda GPU/NPU é figura não medida aqui | Só depois de um modelo pequeno correr na NPU sem mexer no `:8001` |
+| 8 | **NPU XDNA2 como serviço auxiliar**, fora do Gufo | Dispositivo abre depois do Step 73 | Tirar chamadas auxiliares que forçam `batch_width=2` no DeepSeek; ~5,8 % de contenda GPU/NPU é figura não medida aqui | Só com um modelo pequeno na NPU, sem mexer no motor de produção |
+| 9 | **Allowance de metadados do cache de disco** | 32 MiB no Step 48; o candidato de 96 MiB falhou a janela isolada (Step 83) | 926 despejos `reason=metadata` num dia de produção; 81 restores | Nova janela só desta alavanca, com o tecto cheio |
 
 ## Fechadas — não reabrir sem mecanismo novo
 
+- Merge `origin/main` candidatos A e B (Steps 78 e 87, 26 dez 2026): NO-GO. Wide prefill reposto no candidato B; c64k prefill −12,5 % na repetição limpa. `evidence/windows/mergeB2-verdict.md`.
+- cache-ttft / allowance 96 MiB (Step 83): NO-GO. `evidence/cache-ttft-window-20261226.md`.
+- U2, primeiro chunk frio (Step 81): limiares passaram, sem prova de log do mecanismo, não promovido. `evidence/u2-window-20261226.md`.
 - Port Gufo v0.45.0 (Step 72, 25 dez 2026): NO-GO definitivo. Contrato do escalonador cumprido na última ronda; TTFT solo melhor; decode e TTFT piores nas misturas; paragens 4,14 s / 3,72 s contra 2,38 s / 3,04 s. `evidence/ab-fix123c-20261225.md`.
 - NPU para o drafter DSpark (Step 71): NO-GO. `evidence/npu-2a-20261224.md`.
 - Decode read-only no yield do prefill (Step 70): NO-GO. `evidence/phase3-readonly-closure-20261224.md`.

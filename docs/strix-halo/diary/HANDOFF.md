@@ -1,4 +1,4 @@
-# Handoff — DS41 Gufo optimization, 2026-12-25
+# Handoff — DS41 Gufo optimization, 2026-12-26
 
 Copy the block below. The pack root is `docs/strix-halo/diary`.
 
@@ -7,14 +7,14 @@ Copy the block below. The pack root is `docs/strix-halo/diary`.
 You are continuing the DeepSeek-V4.1 Gufo investigation on Ryzen AI Strix Halo.
 
 Pack root: `docs/strix-halo/diary`
-Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 73.
+Read first: `HANDOFF.md`, `INDEX.md`, then `README.md` from the global review of Steps 32–61 through Step 87.
 
 Machine: Ryzen AI Strix Halo, gfx1151, 121 GiB unified memory.
 Model: DeepSeek-V4.1-Flash-1214 UD-Q2_K_XL + DSpark draft + mmproj-BF16.
 
 Measured Step 48 identity:
 - binary `84a4f4ab`
-- launcher `c08fdc74`
+- launcher `7abcae2c` (16 GiB disk cache, `--cache-disk-max-age 7d`)
 - files: `production/hashes.txt`
 
 Do not rebuild from an older HEAD and call it Step 48. This published branch includes `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`. Confirm `strings <binary> | grep DS41_STEAL_CAP_GIB`. HoldWide leftovers from later experiments are not in this branch. The published production shape stays Step 48 with an 80 GiB expert cache.
@@ -45,6 +45,9 @@ Closed:
 - read-only cache-hit decode on prefill yield (Step 70, Gate 0 failed)
 - NPU drafter for DSpark (Step 71)
 - Gufo v0.45.0 port (Step 72, mixed decode and stalls worse than Step 48)
+- U2 first cold chunk layer-groups patch (Step 81, freeze −17.7%, no log proof of the mechanism, not promoted)
+- cache-ttft 96 MiB metadata allowance (Step 83, isolated window did not fill the 32 MiB cap)
+- `origin/main` merge candidates A and B (Steps 78 and 87, c64k prefill −12.5% on the clean repeat)
 
 Current mixed wall, Step 57 Pass A, Step 48:
 - Mix16K TTFT 41907 ms
@@ -53,28 +56,30 @@ Current mixed wall, Step 57 Pass A, Step 48:
 - mixed decode 96% blocked in prefill groups
 - evidence: `evidence/step57/`
 
-Step 72 final mixed check, v0.45.0 port with a valid scheduler contract:
-- solo TTFT better: c64k −8.0%, c100k −16.7%
-- mixed decode worse: mix8k −17.7%, mix16k −14.3%
-- mixed TTFT worse: +27.2% / +24.2%
-- mixed max stall 4.14 s / 3.72 s vs Step 48 2.38 s / 3.04 s
-- evidence: `evidence/ab-fix123c-20261225.md`
+Step 76 disk cache:
+- `--cache-disk-bytes 17179869184`
+- `--cache-disk-max-age 7d`
+- binary unchanged `84a4f4ab`
+- evidence: `evidence/gufo-cache-disk-eval-20261226.md`
 
-Step 73:
-- IOMMU passthrough lets the XDNA2 device open
-- Step 48 prefill stayed inside prior window noise; no strict reboot A/B
-- no Gufo promotion and no auxiliary NPU service installed
-- evidence: `evidence/npu-3a-iommu-20261225.md`
+Step 87 clean merge repeat:
+- wide prefill armed on both arms
+- c64k prefill −12.5%, decode −5.1%
+- mix16k prefill +32.3%
+- candidate dropped 17.5 GiB of expert cache vs 0.27 GiB on Step 48
+- evidence: `evidence/windows/mergeB2-verdict.md`
 
 Open queue: `INVESTIGATION-ORDER.md`. Lines 2–5 still have no wall number. Do not start them from an implementation idea.
+
+Disk-cache metadata allowance is 32 MiB on Step 48. Raising `--cache-disk-bytes` does not raise that cap. A later allowance candidate needs its own window.
 
 Last diary instruction: production stays Step 48. Do not reopen closed lines without a new mechanism.
 
 Read order:
 1. `README.md` global review Steps 32–61
-2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62, 63, 64, 65, 66–73
+2. `README.md` Steps 57, 57B, 58B, 59, 60, 61, 62, 63, 64, 65, 66–87
 3. `evidence/step62/step62_summary.json`
-4. `evidence/ab-fix123c-20261225.md`
+4. `evidence/windows/mergeB2-verdict.md`
 5. `INVESTIGATION-ORDER.md`
 
 ---

@@ -42,7 +42,9 @@ The live gate stayed Q2. Speed work keeps that Q2 quality.
 Measured Step 48 identity:
 
 - binary sha256 `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
-- launcher sha256 `c08fdc7415fcb6d184aea2195abb29268ca521f994d3af359dbbda982d8b1084`
+- launcher sha256 `7abcae2c407f5c1c1c8ee8bda87af8784f291a4452d99dbe697e19217635c1f0`
+  (16 GiB disk cache and `--cache-disk-max-age 7d` since 2026-12-26;
+  previous launcher `c08fdc74`)
 - `DS41_STEAL_CAP_GIB=3` is required. A rebuild from an older HEAD
   without that env drops the steal cap.
 
@@ -78,7 +80,8 @@ export GUFO_EARLY_CACHE_ANCHORS=1
 --expert-cache-bytes 85899345920    # 80 GiB
 --cache-ram-reserve-bytes 10737418240
 --cache-disk <cache-dir>
---cache-disk-bytes 8589934592
+--cache-disk-bytes 17179869184      # 16 GiB
+--cache-disk-max-age 7d
 ```
 
 A fourth concurrent request waits. Three sessions beat four on this box

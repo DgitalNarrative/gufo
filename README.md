@@ -29,7 +29,7 @@ Start here:
 |---|---|
 | [`docs/strix-halo/SYSTEM.md`](docs/strix-halo/SYSTEM.md) | Machine, model pack, serve flags |
 | [`docs/strix-halo/QUALITY.md`](docs/strix-halo/QUALITY.md) | Three workflow tasks and quality gates |
-| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–73 |
+| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–87 |
 | [`docs/strix-halo/diary/INDEX.md`](docs/strix-halo/diary/INDEX.md) | Evidence map |
 | [`NOTICE.MITNC.md`](NOTICE.MITNC.md) | MIT for upstream Gufo, MITNC-1.0 for our work |
 
@@ -119,7 +119,10 @@ Dense-tensor overlays failed the quality gate. A 82 GiB expert cache
 broke the memory floor. A Gufo v0.45.0 port improved some solo TTFT
 numbers and lost mixed decode. Production stayed Step 48 with the
 80 GiB cache.
-[Steps 63–73](docs/strix-halo/diary/README.md).
+On 26 Dec the disk prefix cache went from 8 GiB to 16 GiB with a 7-day
+age cap. Later `origin/main` merges, a U2 first-chunk patch, and a
+96 MiB metadata-allowance candidate were measured and not promoted.
+[Steps 63–87](docs/strix-halo/diary/README.md).
 
 The published multilingual slice is `pt_en`. The quality bar is
 multilingual, not only Portuguese and English.

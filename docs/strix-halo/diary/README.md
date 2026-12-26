@@ -4,7 +4,7 @@
 **Engine:** `<engine-tree>` (published branch `strix-halo/ds41-step48`, ROCm 10.2)  
 **Model:** `DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL` + `DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K` + `mmproj-BF16`  
 **Endpoint:** `port 8001` (`production serve unit` → `<scripts>/run-gufo-ds41-1214.sh`)  
-**Dates:** 2026-12-15 → 2026-12-23  
+**Dates:** 2026-12-15 → 2026-12-26  
 **Handoff pack:** `HANDOFF.md`, `INDEX.md`, `evidence/`, `production/`
 
 `22.0 tok/s` is **not** the start. It is one cell of a later A/B: built-in expert ranking, already on CAR + `#2116` + an 84 GiB cap, one stream. The first live chat-agent night was **`3.7–5.8 tok/s` per chat**.
@@ -63,7 +63,8 @@ export GUFO_EARLY_CACHE_ANCHORS=1
 --expert-cache-bytes 85899345920    # 80 GiB, user request 2026-12-19. Idle ~10.7 GiB free; cold 15k prefill hit 5.78 GiB
 --cache-ram-reserve-bytes 10737418240
 --cache-disk <cache-dir>
---cache-disk-bytes 8589934592       # 8 GiB disk prefix cache
+--cache-disk-bytes 17179869184      # 16 GiB disk prefix cache since 2026-12-26; 8 GiB before that
+--cache-disk-max-age 7d
 ```
 
 Sidecar custom expert histogram installed at:
@@ -1783,6 +1784,38 @@ v0.45.0 sozinho perdeu cerca de metade do decode e leu cerca do dobro do NVMe. O
 ## Step 73 — NPU abre com IOMMU passthrough (2026-12-25)
 
 Depois de um reboot com IOMMU passthrough, `/dev/accel/accel0` abre e o boot não mostrou `IO_PAGE_FAULT`. O prefill do Step 48 ficou dentro ou na borda da banda anterior; um A/B estrito exigiria outro reboot e não foi feito. Isto não promove o drafter na NPU e não instala um serviço auxiliar. Evidência: `evidence/npu-3a-iommu-20261225.md`. Produção continua Step 48, cache 80 GiB.
+
+## Step 75 — cache de prompt em disco, 8 GiB (2026-12-26)
+
+Medição só de leitura no Step 48, cache de disco a 8 GiB. Um prefixo sintético de 13 302 tokens: TTFT frio **20,159 s**; o mesmo prefixo depois de um reinício restaurou do disco em **17,4 ms**, TTFT **0,026 s**. Uma alteração a meio do prefixo restaurou **6 144** tokens e pré-preencheu o resto. Nos 10 dias de log, 83,6 % dos turnos vieram da RAM, 9,7 % do disco, 5,6 % falharam. Os misses com prefixo comum alto foram falta de checkpoint retido, não mudança de ferramentas. 8 GiB ≈ 117 checkpoints; todos os despejos foram `reason=admission`. **GO** para subir o orçamento. Evidência: `evidence/gufo-cache-disk-eval-20261226.md`.
+
+## Step 76 — cache de disco 16 GiB e idade máxima 7d (2026-12-26)
+
+O launcher passou a `--cache-disk-bytes 17179869184` e `--cache-disk-max-age 7d`. O binário continua `84a4f4ab`. Depois do reinício, o mesmo prefixo de 13 302 tokens voltou do disco, TTFT **0,028 s**. Evidência: `evidence/gufo-cache-disk-eval-20261226.md` §8. Produção Step 48, cache de peritos 80 GiB.
+
+## Step 77 — varrimento de contexto depois dos 16 GiB (2026-12-26)
+
+Prefill frio **569 tok/s** a 8,3k tokens → **1 302 tok/s** a 126k; TTFT 14,6 s → 97,1 s. Decode plano **20,4–26,1 tok/s** (mediana 23,4). O regresso ao mesmo prefixo, ~25 min depois, veio quase todo do disco: TTFT **0,041–0,246 s**. A repetição imediata falhou porque o checkpoint ainda não estava publicado. Evidência: `evidence/ds41-context-bench-20261226.md`.
+
+## Step 78 — merge de `origin/main`, candidato A (2026-12-26)
+
+Candidato com o `origin/main` recente por cima do Step 48. Decode misto **+10,0 % / +12,5 %**, mas prefill frio **−25,0 % / −17,9 %**. A primeira leitura atribuiu a perda à camada de I/O do fork. Os logs mostraram outra causa: o escalonador Rust limita o passe a 4096 enquanto há sessão livre, e o wide prefill nunca arma. **NO-GO.** Evidência: `evidence/merge-main-20261226.md`.
+
+## Step 81 — U2, primeiro chunk frio com mais grupos de camadas (2026-12-26)
+
+Patch: com decode activo, `position == 0` e resto `<= 512`, usar `remainder_layer_groups` em vez de 1. Mix8K frio: freeze **3539,6 → 2912,5 ms** (−17,7 %). p95 quente Mix8K −7,3 %; Mix16K +0,7 %. Os limiares escritos passaram. Os logs não mostram `layer_groups=`; os dois braços marcam máximo 4. **NO-PROMOTE.** Produção fica `84a4f4ab`. Evidência: `evidence/u2-window-20261226.md`.
+
+Na mesma leitura: `disk_entry_evicted reason=metadata` dispara no tecto **32 MiB** (`DiskMetadataAllowance = max(ram_budget/32, 16 MiB)` sobre o cache de prompt em RAM, não sobre o disco). Subir `--cache-disk-bytes` não mexe nesse tecto.
+
+## Step 83 — cache-ttft, allowance 96 MiB (2026-12-26)
+
+Candidato com `#2353` `#2432` `#2479` e chão de allowance **96 MiB**, disco 24 GiB contra 16 GiB. A allowance no log passou de 32 MiB para 96 MiB. Repeat-hit em RAM **4,6 → 6,2 ms**. A janela isolada não encheu o tecto de metadados (`disk_entry_evicted` 0 = 0). **NO-GO** nos limiares escritos. Sem promoção. Evidência: `evidence/cache-ttft-window-20261226.md`.
+
+## Step 87 — merge `origin/main`, candidato B (2026-12-26)
+
+Patch de 12 linhas no escalonador Rust para honrar `GUFO_WIDE_PREFILL_WHEN_OPEN=1`. A primeira janela armou o wide prefill, mas o NVMe da fase c64k caiu abaixo do piso e o `ref` ficou fora da banda; a leitura ficou inválida. A repetição limpa: mecanismo passou (`wide_prefill_acquire` 2 nos dois braços). c64k prefill **−12,5 %**, decode **−5,1 %**. mix16k prefill **+32,3 %**. O candidato lê e despeja muito mais cache (`drop_gib` 17,5 contra 0,27). **NO-GO.** Linha do merge fechada. Produção Step 48. Evidência: `evidence/windows/mergeB2-verdict.md`.
+
+Alguns passos locais de 26 Dec ficaram só na máquina e não entram neste pack.
 
 
 

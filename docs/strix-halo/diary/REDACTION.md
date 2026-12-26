@@ -34,3 +34,7 @@ Rebuild and retest on your own machine if you need those artefacts.
 - `evidence/phase3-readonly-audit.md` host backup paths
 - exact boot arguments, process IDs, and restore paths from the 25 Dec IOMMU note
 - prototype branches that were measured and not promoted
+- local host-only notes from 25–26 Dec that are not Gufo engine measurements
+- process IDs, restore commands, and live unit state from the 26 Dec windows
+- candidate binaries `8b8a1e10`, `fd164800`, `2e85b80b`, and `4576f469`
+- raw window directories, build logs, and `--cache-disk` trees from 26 Dec

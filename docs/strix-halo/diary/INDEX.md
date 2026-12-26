@@ -1,4 +1,4 @@
-# DS41 diary pack — 2026-12-25
+# DS41 diary pack — 2026-12-26
 
 This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
@@ -6,11 +6,11 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
 | Path | What it is |
 |---|---|
-| `README.md` | Decision diary, Steps 0–73 |
+| `README.md` | Decision diary, Steps 0–87 |
 | `HANDOFF.md` | Paste brief for the next reader |
 | `INDEX.md` | This map |
 | `REDACTION.md` | What was redacted or omitted for publication |
-| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 25 Dec |
+| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 26 Dec |
 | `production/` | launcher, `store_step48.cpp`, hashes. Binaries omitted |
 | `prompts/` | Mix16K `ptok=16438` and Step 54 fixed prompts |
 | `harness/` | Shared isolated `:8011` helpers |
@@ -50,15 +50,23 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 | `evidence/npu-2a-20261224.md` | Step 71: NPU DSpark drafter NO-GO |
 | `evidence/ab-fix123c-20261225.md` | Step 72: v0.45.0 port closed NO-GO |
 | `evidence/npu-3a-iommu-20261225.md` | Step 73: NPU device opens; no Gufo promotion |
+| `evidence/gufo-cache-disk-eval-20261226.md` | Steps 75–76: 8 GiB disk cache measured; 16 GiB + 7d applied |
+| `evidence/ds41-context-bench-20261226.md` | Step 77: context sweep after the 16 GiB flags |
+| `evidence/merge-main-20261226.md` | Step 78: `origin/main` merge candidate A NO-GO |
+| `evidence/u2-window-20261226.md` | Step 81: U2 freeze −17.7%; NO-PROMOTE |
+| `evidence/cache-ttft-window-20261226.md` | Step 83: 96 MiB metadata allowance NO-GO |
+| `evidence/windows/mergeB2-verdict.md` | Step 87: merge candidate B clean repeat NO-GO |
+| `evidence/disk-metadata-allowance-20261226.md` | 32 MiB metadata cap, not the 16 GiB disk budget, limits retention |
 
 ## Production identity
 
 - Binary sha256 `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
-- Launcher sha256 `c08fdc7415fcb6d184aea2195abb29268ca521f994d3af359dbbda982d8b1084`
+- Launcher sha256 `7abcae2c407f5c1c1c8ee8bda87af8784f291a4452d99dbe697e19217635c1f0`
+- Previous launcher sha256 `c08fdc7415fcb6d184aea2195abb29268ca521f994d3af359dbbda982d8b1084`
 - This published branch contains `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`
 - `production/store_step48.cpp` is the archived Step 48 copy
 - Step 64 candidate hash `91af2089b052b0fa` was not promoted. Binary omitted
-- Later candidates from Steps 66–72 were not promoted. Binaries omitted
+- Later candidates from Steps 66–87 were not promoted. Binaries omitted
 
 ## What was left out on purpose
 
@@ -68,3 +76,4 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 - window restore logs, process IDs, and the live-service window harness
 - Hugging Face header caches, overlay weight bins, and rocprof CSV traces
 - failed prototype branches `feat/tensor-overlay`, `feat/phase3-readonly-decode`, and `upstream/port-v0.45.0`
+- local host-only notes from 25–26 Dec that are not Gufo engine measurements

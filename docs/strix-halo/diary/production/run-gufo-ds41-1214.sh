@@ -87,7 +87,8 @@ exec "$BIN" serve --host 0.0.0.0 --port 8001 llm \
   --expert-cache-bytes "$EXPERT_CACHE_BYTES" \
   --cache-ram-reserve-bytes 10737418240 \
   --cache-disk "$CACHE_DISK_DIR" \
-  --cache-disk-bytes 8589934592 \
+  --cache-disk-bytes 17179869184 \
+  --cache-disk-max-age 7d \
   --temperature 1.0 \
   --top-p 1.0 \
   --top-k 0 \
