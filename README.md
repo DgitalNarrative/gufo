@@ -29,7 +29,7 @@ Start here:
 |---|---|
 | [`docs/strix-halo/SYSTEM.md`](docs/strix-halo/SYSTEM.md) | Machine, model pack, serve flags |
 | [`docs/strix-halo/QUALITY.md`](docs/strix-halo/QUALITY.md) | Three workflow tasks and quality gates |
-| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–87 |
+| [`docs/strix-halo/diary/README.md`](docs/strix-halo/diary/README.md) | Full decision diary, Steps 0–115 |
 | [`docs/strix-halo/diary/INDEX.md`](docs/strix-halo/diary/INDEX.md) | Evidence map |
 | [`NOTICE.MITNC.md`](NOTICE.MITNC.md) | MIT for upstream Gufo, MITNC-1.0 for our work |
 
@@ -123,6 +123,28 @@ On 26 Dec the disk prefix cache went from 8 GiB to 16 GiB with a 7-day
 age cap. Later `origin/main` merges, a U2 first-chunk patch, and a
 96 MiB metadata-allowance candidate were measured and not promoted.
 [Steps 63–87](docs/strix-halo/diary/README.md).
+
+On 29 Dec `#2162` raised long prefill and left decode flat. The first
+promote failed because the first-token preview and DSpark disagreed at
+`temperature=1`. After that fix, production moved to `ca0558c6`.
+On 30 Dec a dual-NVMe whole-expert ring raised context prefill about
+**22%** and cut restart `/ready` from **39.0 s** to **26.0 s**. Decode
+stayed flat. Production froze at `55655611` on 31 Dec.
+[Steps 89–115](docs/strix-halo/diary/README.md).
+
+### Dual-ring window, 30 Dec, unique prompts
+
+| Prompt | Single-ring prefill | Dual-ring prefill |
+|---|---:|---:|
+| 2,048 | 240.5 | 294.6 |
+| 8,192 | 741.4 | 803.2 |
+| 32,768 | 1,097.4 | 1,345.0 |
+| 65,536 | 1,166.5 | 1,417.3 |
+| 100,000 | 1,174.8 | 1,443.8 |
+| 120,000 | 1,197.4 | 1,480.8 |
+
+Warm coding decode on that window stayed **42.9 → 42.6 tok/s**. These
+cells are not the 22 Dec live table.
 
 The published multilingual slice is `pt_en`. The quality bar is
 multilingual, not only Portuguese and English.

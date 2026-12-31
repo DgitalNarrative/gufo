@@ -4,7 +4,7 @@
 **Engine:** `<engine-tree>` (published branch `strix-halo/ds41-step48`, ROCm 10.2)  
 **Model:** `DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL` + `DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K` + `mmproj-BF16`  
 **Endpoint:** `port 8001` (`production serve unit` → `<scripts>/run-gufo-ds41-1214.sh`)  
-**Dates:** 2026-12-15 → 2026-12-26  
+**Dates:** 2026-12-15 → 2026-12-31  
 **Handoff pack:** `HANDOFF.md`, `INDEX.md`, `evidence/`, `production/`
 
 `22.0 tok/s` is **not** the start. It is one cell of a later A/B: built-in expert ranking, already on CAR + `#2116` + an 84 GiB cap, one stream. The first live chat-agent night was **`3.7–5.8 tok/s` per chat**.
@@ -1815,7 +1815,67 @@ Candidato com `#2353` `#2432` `#2479` e chão de allowance **96 MiB**, disco 24 
 
 Patch de 12 linhas no escalonador Rust para honrar `GUFO_WIDE_PREFILL_WHEN_OPEN=1`. A primeira janela armou o wide prefill, mas o NVMe da fase c64k caiu abaixo do piso e o `ref` ficou fora da banda; a leitura ficou inválida. A repetição limpa: mecanismo passou (`wide_prefill_acquire` 2 nos dois braços). c64k prefill **−12,5 %**, decode **−5,1 %**. mix16k prefill **+32,3 %**. O candidato lê e despeja muito mais cache (`drop_gib` 17,5 contra 0,27). **NO-GO.** Linha do merge fechada. Produção Step 48. Evidência: `evidence/windows/mergeB2-verdict.md`.
 
-Alguns passos locais de 26 Dec ficaram só na máquina e não entram neste pack.
+## Step 89 — rerun live decode/prefill (2026-12-27)
+
+Live `:8001`, `84a4f4ab`, sem restart. Mesmo protocolo de 22 Dec. A primeira passagem ficou contaminada: um cliente de chat entrou a meio do SPSC (`batch_width=2`). Essa passagem não conta. A segunda correu isolada.
+
+Vs 22 Dec, só `speed-2048` subiu: prefill **187.0 → 187.4**, decode **20.3 → 20.6**. As outras células desceram ou empataram: SPSC **17.8 / 28.2**; `code_t0` **34.1 / 34.0 / 36.6**; `pt_en` **21.3**; 8k após decode **499.4**; 8k sweep **581.5**. Pico NVMe no sweep ~2.91–2.98 GB/s, contra ~3.59–3.75 GB/s a 22 Dec. Gates passaram. 0 `IO_PAGE_FAULT`. A tabela de 22 Dec fica, excepto as duas células de 2 048.
+
+## Step 91 — reconstrução da janela `k2162` (2026-12-28)
+
+Releitura dos ficheiros crus, sem nova medição. A1 é de fiar. A2, com o mesmo binário `84a4f4ab`, fez 860.7 no prefill de 64k, igual à assinatura degradada das janelas anteriores. O disco mudou de estado entre A1 e B. Contra A2, o candidato fica em **+0.51% a +3.76%** em 7 das 8 células. A janela continua ilegível como leitura de promoção; `#2162` não fica rejeitado por ela. Evidência: `evidence/k2162-reconstrucao-20261228.md`.
+
+## Step 92 — gate de estado do disco (2026-12-28)
+
+A sonda `dd` O_DIRECT a QD 1 dá 2630–2690 MB/s e **não** distingue o estado do disco. O motor com io_uring lê 3459–3704 MB/s no mesmo estado. O sensor útil é o pico NVMe da própria arm. O piso absoluto de 3250 MB/s em cima da sonda foi tirado.
+
+## Steps 93–98 — `#2162` medido e fechado (2026-12-28/29)
+
+Janelas seguintes com gate de disco. A janela decisiva `k2162f` (rc 0) ficou legível. Prefill c64k **+5.30%**, c100k **+2.36%**, mix16k **+2.44%**. Decode média **+0.01%**, zero regressões. Pelos critérios escritos antes, não é alavanca de decode. Evidência: `evidence/k2162f-20261229.md`.
+
+## Steps 99–102 — preview do primeiro token, fix, promoção (2026-12-29)
+
+`#2162` foi posto em produção e revertido: com `temperature=1` o preview no host e o draw Gumbel do DSpark divergiam (`first-token preview disagrees with decoding`). O harness media a `temperature=0`, por isso a janela não viu o erro. Fix: o primeiro token volta ao sampler do host. Binário `ca0558c6`. Produção passou a `ca0558c6`. Evidência: `evidence/k2162-preview-fix-20261229.md`.
+
+## Steps 103–107 — `#2661` arquivada (2026-12-29)
+
+Port do pick top-512. Mecanismo medido; ganho previsto ~0.4%, abaixo do ruído do instrumento. Prefill plano. Decode ilegível com CAR ligado. **Arquivada.** Não promovida.
+
+## Steps 108–109 — CSA2 / indexer fechado (2026-12-29)
+
+O score plano é ~75% do custo do indexer e ~10% do pico. `wmma` a n=1 é 2.5× mais lento. Layout e ocupação não movem. Tecto do ganho **−1.1%** do passe a 100k, abaixo da regra de 2%. Linha fechada.
+
+## Step 110 — porta condicional do `kPredictMissShare` NO-GO (2026-12-29)
+
+Share 1024 só acima de 105 000 tokens. 120k ganha (**−12.4% / −10.5%** TTFT). 64k reprova: mediana **+3.75%**. O custo está na leitura do primeiro passe. **NO-GO.**
+
+## Step 111 — `ds41_v41_logit_margin` NO-GO (2026-12-30)
+
+CAR off: mediana **+4.05%**. CAR on, o regime de produção: **−3.1%**. **NO-GO.** Evidência: `evidence/lm1-20261230.md`.
+
+## Step 112 — striping Dual-NVMe intra-peça NO-GO (2026-12-30)
+
+Cortar cada leitura de 1 MiB pelos dois discos. Decode **43.5 → 41.8**. Prefill de contexto **−12% a −30%**. O disco do modelo sozinho já entrega ~3.9 GB/s de pico. **NO-GO.** Evidência: `evidence/mirror-20261230.md`.
+
+## Step 113 — Dual-Ring Whole-Expert (2026-12-30)
+
+`DS41_MIRROR2=1`: dois anéis io_uring, um expert inteiro por pedido, ~45/55 a partir de 4 misses. Abaixo disso o decode quente fica no disco do modelo. Prefill de contexto **+22% a +24%**, TTFT **−18% a −19%**, `/ready` **39.0 → 26.0 s**, decode `code_t0_warm` **42.9 → 42.6**, quality 4/4. A métrica de disco escrita antes falhou porque era média de fase com pausas; nas amostras activas o agregado sobe **2223 → 2666 MB/s**, pico **5325**. Evidência: `evidence/mirror2-20261230.md`.
+
+## Step 114 — promoção do dual ring (2026-12-30)
+
+Produção passa a `55655611`. Cache de prompt 128 GiB no segundo NVMe. Fallback de um anel se a cópia espelho não estiver montada. O seed do histograma já carrega 6942 de 6957 experts em 14.84 s; um preload extra da máscara residente não acrescenta trabalho.
+
+## Step 115 — prefetch profundo NO-GO (2026-12-31)
+
+96 linhas por metade em vez de 48. Prefill 32k **−10.3%**, decode `code_t0_warm` **43.0 → 41.0**, **+1.37 GiB** GTT. Quality 4/4. **NO-GO.** 48 linhas por metade fica. Evidência: `evidence/prefetchdeep-20261231.md`.
+
+## Tuning 2026-12-31 — fracção do anel, arena, CCD, hugetlb
+
+`DS41_MIRROR_HEAD_PPM` fica **4500**. 5500 e 6000 não ganham. Arena fica **80 GiB**. `taskset` a um CCD e `hugetlb` não entram. A deriva A1↔A2 no mesmo binário foi **7.3%** no decode. Evidência: `evidence/tuning-20261231.md`.
+
+Ciclo de motor fechado a 31 Dec. Produção congelada em `55655611`.
+
+Alguns passos locais de 26–31 Dec ficaram só na máquina e não entram neste pack.
 
 
 

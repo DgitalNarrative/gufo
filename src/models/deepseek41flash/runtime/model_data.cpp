@@ -2013,13 +2013,28 @@ int ds41_engine_open(ds41_engine** out, const ds41_engine_options* opt) {
     /* One shard of a build is the Engram file all builds share. */
     std::vector<std::string> shards = model_shard_paths(opt->model_path);
     const size_t engram_index = engram_shard_index(shards);
-    const std::string engram_path = shards[engram_index];
+    std::string engram_path = shards[engram_index];
     if (shards.size() > 1)
       shards.erase(shards.begin() + (std::ptrdiff_t)engram_index);
     model_open(e->model, shards);
     require_current_layout(e->model, opt->model_path);
     if (shards.size() == 1 && engram_path == shards[0])
       ds41_die("the model path must be the first shard of a split build");
+    /* The table can be read from a mirror copy on a second drive
+     * (DS41_MIRROR_DIR with DS41_MIRROR_ENGRAM=1): same name, same size. */
+    {
+      const char* mirror = getenv("DS41_MIRROR_DIR");
+      const char* use = getenv("DS41_MIRROR_ENGRAM");
+      if (mirror && *mirror && use && *use && *use != '0') {
+        const std::filesystem::path copy =
+            std::filesystem::path(mirror) /
+            std::filesystem::path(engram_path).filename();
+        std::error_code ec;
+        const uint64_t bytes = std::filesystem::file_size(copy, ec);
+        if (!ec && bytes == std::filesystem::file_size(engram_path, ec) && !ec)
+          engram_path = copy.string();
+      }
+    }
     e->vocab = ds41_vocab_create(e->model);
     config_validate_model(e->model);
     weights_bind(e->weights, e->model);
@@ -2091,7 +2106,8 @@ int ds41_engine_open(ds41_engine** out, const ds41_engine_options* opt) {
             ? (uint64_t)DS41_N_LAYER * router_elements(e->weights) * sizeof(uint16_t)
             : 0;
     uint64_t resident =
-        model_resident_bytes(e->model, e->weights, streaming) + router_bytes;
+        model_resident_bytes(e->model, e->weights, streaming) + router_bytes +
+        ds41_engine_head_sketch_bytes(e);
     if (e->tp && e->dspark && !place_tp_drafter(e, available, resident, 2ull << 30)) {
       ds41_engine_close(e);
       *out = NULL;
@@ -2120,7 +2136,8 @@ int ds41_engine_open(ds41_engine** out, const ds41_engine_options* opt) {
           (double)needed / 1073741824.0, (double)resident / 1073741824.0,
           (double)available / 1073741824.0);
       streaming = true;
-      resident = model_resident_bytes(e->model, e->weights, streaming) + router_bytes;
+      resident = model_resident_bytes(e->model, e->weights, streaming) + router_bytes +
+                 ds41_engine_head_sketch_bytes(e);
     }
     if (streaming) {
       gufo::server::Logger::LogFormatted(
@@ -2150,6 +2167,8 @@ int ds41_engine_open(ds41_engine** out, const ds41_engine_options* opt) {
       *out = NULL;
       return 1;
     }
+    /* Without a sketch every selection computes the whole head. */
+    (void)ds41_engine_prepare_head_sketch(e);
     if (e->dspark) {
       if (!ds41_dspark_upload(e->dspark)) {
         fprintf(stderr, "ds41: DSpark drafter upload failed\n");
@@ -2179,6 +2198,17 @@ int ds41_engine_open(ds41_engine** out, const ds41_engine_options* opt) {
       std::error_code exists_error;
       if (std::filesystem::exists(tails, exists_error))
         (void)ds41_expert_store_attach_tails(e->expert_store, tails.c_str());
+      /* Dual-drive striping: with a mirror copy of the model's files on a
+       * second drive, each expert read is split between the two drives. A
+       * missing directory or copy leaves the reads on the model's files. */
+      const char* mirror = getenv("DS41_MIRROR_DIR");
+      if (mirror && *mirror) {
+        const char* share = getenv("DS41_MIRROR_HEAD_PPM");
+        const uint32_t head_ppm =
+            share && *share ? (uint32_t)std::strtoul(share, nullptr, 10) : 4500;
+        (void)ds41_expert_store_attach_mirrors(e->expert_store, mirror,
+                                               head_ppm);
+      }
     }
 
     *out = e;
@@ -2262,6 +2292,10 @@ void ds41_engine_close(ds41_engine* e) {
     return;
   if (e->image_bias)
     (void)hipFree(e->image_bias);
+  if (e->head_sketch) {
+    (void)hipFree(e->head_sketch);
+    (void)hipFree(e->head_scratch);
+  }
   if (e->weights && e->weights->router_bf16)
     (void)hipFree(e->weights->router_bf16);
   ds41_expert_store_log(e->expert_store);

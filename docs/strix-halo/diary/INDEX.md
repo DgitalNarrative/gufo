@@ -1,4 +1,4 @@
-# DS41 diary pack — 2026-12-26
+# DS41 diary pack — 2026-12-31
 
 This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
@@ -6,11 +6,11 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 
 | Path | What it is |
 |---|---|
-| `README.md` | Decision diary, Steps 0–87 |
+| `README.md` | Decision diary, Steps 0–115 |
 | `HANDOFF.md` | Paste brief for the next reader |
 | `INDEX.md` | This map |
 | `REDACTION.md` | What was redacted or omitted for publication |
-| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 26 Dec |
+| `INVESTIGATION-ORDER.md` | Open and closed investigation lines as of 31 Dec |
 | `production/` | launcher, `store_step48.cpp`, hashes. Binaries omitted |
 | `prompts/` | Mix16K `ptok=16438` and Step 54 fixed prompts |
 | `harness/` | Shared isolated `:8011` helpers |
@@ -57,16 +57,24 @@ This directory is the handoff root. Start with `HANDOFF.md`, then `README.md`.
 | `evidence/cache-ttft-window-20261226.md` | Step 83: 96 MiB metadata allowance NO-GO |
 | `evidence/windows/mergeB2-verdict.md` | Step 87: merge candidate B clean repeat NO-GO |
 | `evidence/disk-metadata-allowance-20261226.md` | 32 MiB metadata cap, not the 16 GiB disk budget, limits retention |
+| `evidence/k2162-reconstrucao-20261228.md` | Step 91: first `#2162` window mixed two disk states |
+| `evidence/k2162f-20261229.md` | Steps 93–98: `#2162` prefill gain, decode flat |
+| `evidence/k2162-preview-fix-20261229.md` | Steps 99–102: first-token preview fix |
+| `evidence/lm1-20261230.md` | Step 111: logit-margin NO-GO with CAR on |
+| `evidence/mirror-20261230.md` | Step 112: intra-piece Dual-NVMe striping NO-GO |
+| `evidence/mirror2-20261230.md` | Step 113: whole-expert dual ring, prefill +22% |
+| `evidence/prefetchdeep-20261231.md` | Step 115: 96-row prefetch NO-GO |
+| `evidence/tuning-20261231.md` | 31 Dec: keep 45/55 split and 80 GiB cache |
 
 ## Production identity
 
-- Binary sha256 `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
-- Launcher sha256 `7abcae2c407f5c1c1c8ee8bda87af8784f291a4452d99dbe697e19217635c1f0`
-- Previous launcher sha256 `c08fdc7415fcb6d184aea2195abb29268ca521f994d3af359dbbda982d8b1084`
-- This published branch contains `DS41_STEAL_CAP_GIB` in `src/runtime/hip/expert_stream/store.cpp`
+- Binary sha256 `55655611a331bd90be0c20dc7e403bc5773a702489efffaacb8ce5647ba93973`
+- Original launcher sha256 `81268bf9138805a30b0dd18bfd54b8ec121d59d0051230ee76f8ac71628cad8a`
+- Step 48 fallback binary `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
+- This published branch contains `DS41_STEAL_CAP_GIB` and `DS41_MIRROR2` in `src/runtime/hip/expert_stream/store.cpp`
 - `production/store_step48.cpp` is the archived Step 48 copy
 - Step 64 candidate hash `91af2089b052b0fa` was not promoted. Binary omitted
-- Later candidates from Steps 66–87 were not promoted. Binaries omitted
+- Later candidates from Steps 66–112 and 115 were not promoted. Binaries omitted
 
 ## What was left out on purpose
 

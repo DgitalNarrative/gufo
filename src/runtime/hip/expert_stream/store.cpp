@@ -260,6 +260,9 @@ constexpr uint64_t kReadBytes = 1ull << 20;
 constexpr uint64_t kBurstReadBytes = 512ull << 10;
 constexpr uint64_t kBurstBytes = 128ull << 20;
 constexpr uint32_t kReadWorkers = 32;
+/* Slots (1 MiB buffers) per ring in the dual-drive mode: the pool's
+ * buffers are split between the model files' ring and the mirror's. */
+constexpr uint32_t kLaneSlots = kReadWorkers / 2;
 
 constexpr uint32_t kNoSlot = std::numeric_limits<uint32_t>::max();
 /* Eviction candidates kept per size class: the kVictims lowest keep values
@@ -332,6 +335,12 @@ struct Source {
   platform::PlatformFile direct = platform::kInvalidFile;
   uint64_t offset = 0;
   uint64_t bytes = 0;  // one expert
+  /* With a mirror copy of the file on a second drive (AttachMirrors): the
+   * first `mirror_cut` bytes of each expert read from the model file, the
+   * rest from the mirror at the same offsets. Zero = no mirror. */
+  platform::PlatformFile mirror_file = platform::kInvalidFile;
+  platform::PlatformFile mirror_direct = platform::kInvalidFile;
+  uint64_t mirror_cut = 0;
 };
 
 /* An expert projection's tail in the optional MODEL.gguf.expert-tails file
@@ -352,6 +361,10 @@ struct ReadTask {
   /* Prefetch bookkeeping of the owning job; null for demand reads. */
   std::atomic<uint64_t>* job_bytes = nullptr;
   std::atomic<bool>* job_failed = nullptr;
+  /* Drive lane (DS41_MIRROR2 dual ring, build_read_tasks): 0 = the model
+   * files' ring on the internal drive, 1 = the mirror drive's ring. A whole
+   * expert takes one lane. */
+  uint8_t lane = 0;
 };
 
 /* A recorded router prediction: the ids live in caller-owned pinned memory
@@ -419,9 +432,13 @@ struct UringDirect {
   struct io_uring_cqe* cqes = nullptr;
   std::array<uint8_t*, kReadWorkers> aligned_bufs{};
   size_t reg_buf_len = 0;
+  uint32_t n_slots = kReadWorkers;
 
-  bool Init(const std::array<uint8_t*, kReadWorkers>& raw_bufs,
-            size_t buf_len) {
+  /* Registers `count` buffers of raw_bufs from `first` on; a second ring on
+   * the mirror drive registers the pool's other half. Slot numbers are local
+   * to this ring (0..count-1). */
+  bool Init(const std::array<uint8_t*, kReadWorkers>& raw_bufs, size_t buf_len,
+            uint32_t first = 0, uint32_t count = kReadWorkers) {
     struct io_uring_params p {};
     fd = static_cast<int>(syscall(SYS_io_uring_setup, 128u, &p));
     if (fd < 0)
@@ -471,15 +488,16 @@ struct UringDirect {
 
     struct iovec iovs[kReadWorkers];
     reg_buf_len = buf_len;
-    for (uint32_t i = 0; i < kReadWorkers; ++i) {
-      const uintptr_t raw = reinterpret_cast<uintptr_t>(raw_bufs[i]);
+    n_slots = count;
+    for (uint32_t i = 0; i < count; ++i) {
+      const uintptr_t raw = reinterpret_cast<uintptr_t>(raw_bufs[first + i]);
       aligned_bufs[i] = reinterpret_cast<uint8_t*>(
           (raw + kDirectAlign - 1) / kDirectAlign * kDirectAlign);
       iovs[i].iov_base = aligned_bufs[i];
       iovs[i].iov_len = buf_len;
     }
     if (syscall(SYS_io_uring_register, fd, IORING_REGISTER_BUFFERS, iovs,
-                kReadWorkers) < 0) {
+                count) < 0) {
       Close();
       return false;
     }
@@ -542,6 +560,25 @@ public:
             "back to pread pool",
             errno);
       }
+      const char* dual_env = std::getenv("DS41_MIRROR2");
+      if (uring_enabled_ && dual_env && dual_env[0] == '1' &&
+          dual_env[1] == '\0') {
+        if (uring1_.Init(buffers_, kReadBytes + kDirectAlign, kLaneSlots,
+                         kLaneSlots)) {
+          uring_mirror_enabled_ = true;
+          gufo::server::Logger::LogFormatted(
+              gufo::server::LogLevel::kInfo, "ds41",
+              "expert_stream: dual-NVMe ring on the mirror drive active "
+              "(%u + %u slots of %zu KiB, whole experts per drive)",
+              kLaneSlots, kLaneSlots, (kReadBytes + kDirectAlign) >> 10);
+        } else {
+          gufo::server::Logger::LogFormatted(
+              gufo::server::LogLevel::kWarn, "ds41",
+              "expert_stream: DS41_MIRROR2=1 ring init failed (errno=%d); "
+              "demand reads stay on one ring",
+              errno);
+        }
+      }
     }
 #endif
     try {
@@ -550,8 +587,11 @@ public:
         for (uint32_t i = 0; i < kReadWorkers; ++i)
           threads_.emplace_back([this, i] { Work(i); });
       }
-      if (uring_enabled_)
-        uring_thread_ = std::thread([this] { UringWork(); });
+      if (uring_enabled_) {
+        uring_thread_ = std::thread([this] { UringWork(0); });
+        if (uring_mirror_enabled_)
+          uring_thread1_ = std::thread([this] { UringWork(1); });
+      }
 #else
       for (uint32_t i = 0; i < kReadWorkers; ++i)
         threads_.emplace_back([this, i] { Work(i); });
@@ -663,6 +703,13 @@ public:
 #if defined(__linux__)
     if (uring_enabled_) {
       if (!tasks.empty()) {
+        /* Lanes the phase has work for: lane 1 only when a mirror ring is up
+         * and some task was routed to it. */
+        uint32_t lanes = 1u;
+        if (uring_mirror_enabled_)
+          for (const ReadTask& task : tasks)
+            if (task.lane != 0)
+              lanes |= 1u << task.lane;
         {
           std::unique_lock lock(mutex_);
           if (uring_pf_enabled_ && pf_inflight_ > 0)
@@ -672,9 +719,12 @@ public:
           uring_tasks_ = &tasks;
           uring_failed_.store(false);
           uring_done_ = false;
+          uring_lane_mask_ = lanes;
+          uring_lane_done_ = 0;
+          ++uring_epoch_;
           ++uring_wake_;
         }
-        uring_start_.notify_one();
+        uring_start_.notify_all();
       } else {
         std::unique_lock lock(mutex_);
         if (uring_pf_enabled_ && pf_inflight_ > 0)
@@ -718,7 +768,7 @@ public:
       }
       if (uring_pf_enabled_) {
         if (wake_uring_pf)
-          uring_start_.notify_one();
+          uring_start_.notify_all();
       } else {
         start_.notify_all();
       }
@@ -823,7 +873,7 @@ public:
     if (uring_pf_enabled_) {
       uring_pf_stop_.store(false, std::memory_order_release);
       ++uring_wake_;
-      uring_start_.notify_one();
+      uring_start_.notify_all();
     } else {
       ++wake_;
       start_.notify_all();
@@ -912,7 +962,7 @@ public:
         if (uring_pf_enabled_) {
           uring_pf_stop_.store(false, std::memory_order_release);
           ++uring_wake_;
-          uring_start_.notify_one();
+          uring_start_.notify_all();
         } else {
           ++wake_;
           start_.notify_all();
@@ -1006,6 +1056,8 @@ private:
     uring_start_.notify_all();
     if (uring_thread_.joinable())
       uring_thread_.join();
+    if (uring_thread1_.joinable())
+      uring_thread1_.join();
 #endif
     for (std::thread& thread : threads_)
       if (thread.joinable())
@@ -1105,29 +1157,42 @@ private:
   }
 
 #if defined(__linux__)
-  bool UringExecutePhase(const std::vector<ReadTask>& tasks, bool device_ok) {
+  /* One lane of a demand phase through its own ring: lane 0 on the model
+   * files' ring, lane 1 on the mirror drive's ring. Each lane has its own
+   * ring, thread, slots and DMA streams, so the tunnel drive's latency never
+   * blocks the internal drive's submissions or completions. Without a mirror
+   * ring, lane 0 takes every task on all 32 slots, as before. */
+  bool UringExecuteLane(const std::vector<ReadTask>& tasks, uint32_t lane,
+                        bool device_ok) {
     if (!device_ok)
       return false;
-    const size_t n = tasks.size();
+    const bool dual = uring_mirror_enabled_;
+    const uint32_t nslots = dual ? kLaneSlots : kReadWorkers;
+    const uint32_t base = dual ? lane * kLaneSlots : 0;
+    UringDirect& ring = (dual && lane != 0) ? uring1_ : uring_;
+    std::vector<const ReadTask*> mine;
+    mine.reserve(tasks.size());
+    for (const ReadTask& task : tasks)
+      if (!dual || static_cast<uint32_t>(task.lane) == lane)
+        mine.push_back(&task);
+    const size_t n = mine.size();
     size_t next_task = 0;
-    uint32_t free_mask = (kReadWorkers == 32)
-                             ? 0xFFFFFFFFu
-                             : ((1u << kReadWorkers) - 1u);
+    uint32_t free_mask = (nslots == 32) ? 0xFFFFFFFFu : ((1u << nslots) - 1u);
     uint32_t pending_dma = 0;
     uint32_t pending_io = 0;
     std::array<uint64_t, kReadWorkers> slot_skip{};
     std::array<uint64_t, kReadWorkers> slot_need{};
     bool ok = true;
 
-    const uint32_t sq_mask = *uring_.sq_mask;
-    const uint32_t cq_mask = *uring_.cq_mask;
+    const uint32_t sq_mask = *ring.sq_mask;
+    const uint32_t cq_mask = *ring.cq_mask;
 
     auto launch_dma = [&](uint32_t s, const ReadTask& task, uint64_t skip) {
       const mem::DeviceWorkScope device_work;
-      if (hipMemcpyAsync(task.destination, uring_.aligned_bufs[s] + skip,
+      if (hipMemcpyAsync(task.destination, ring.aligned_bufs[s] + skip,
                          task.bytes, hipMemcpyHostToDevice,
-                         streams_[s]) != hipSuccess ||
-          hipEventRecord(events_[s], streams_[s]) != hipSuccess)
+                         streams_[base + s]) != hipSuccess ||
+          hipEventRecord(events_[base + s], streams_[base + s]) != hipSuccess)
         return false;
       if (task.job_bytes)
         task.job_bytes->fetch_add(task.bytes);
@@ -1141,7 +1206,7 @@ private:
       while (dm) {
         const uint32_t s = static_cast<uint32_t>(__builtin_ctz(dm));
         dm &= (dm - 1u);
-        if (hipEventQuery(events_[s]) == hipSuccess) {
+        if (hipEventQuery(events_[base + s]) == hipSuccess) {
           pending_dma &= ~(1u << s);
           free_mask |= (1u << s);
         }
@@ -1149,30 +1214,30 @@ private:
 
       /* 2. Queue fixed-buffer O_DIRECT SQEs for free slots. */
       uint32_t to_submit = 0;
-      uint32_t sq_tail = *uring_.sq_tail;
+      uint32_t sq_tail = *ring.sq_tail;
       while (ok && free_mask != 0 && next_task < n) {
         const uint32_t s = static_cast<uint32_t>(__builtin_ctz(free_mask));
         free_mask &= ~(1u << s);
         const size_t tidx = next_task++;
-        const ReadTask& task = tasks[tidx];
+        const ReadTask& task = *mine[tidx];
         const uint64_t aligned = task.offset / kDirectAlign * kDirectAlign;
         const uint64_t skip = task.offset - aligned;
         const uint64_t need = skip + task.bytes;
         const uint64_t length =
             (need + kDirectAlign - 1) / kDirectAlign * kDirectAlign;
-        if (platform::FileValid(task.direct) && length <= uring_.reg_buf_len) {
+        if (platform::FileValid(task.direct) && length <= ring.reg_buf_len) {
           const uint32_t idx = sq_tail & sq_mask;
-          struct io_uring_sqe& sqe = uring_.sqes[idx];
+          struct io_uring_sqe& sqe = ring.sqes[idx];
           std::memset(&sqe, 0, sizeof(sqe));
           sqe.opcode = IORING_OP_READ_FIXED;
           sqe.fd = task.direct;
           sqe.off = aligned;
-          sqe.addr = reinterpret_cast<uint64_t>(uring_.aligned_bufs[s]);
+          sqe.addr = reinterpret_cast<uint64_t>(ring.aligned_bufs[s]);
           sqe.len = static_cast<uint32_t>(length);
           sqe.buf_index = static_cast<uint16_t>(s);
           sqe.user_data = (static_cast<uint64_t>(s) << 32) |
                           static_cast<uint64_t>(tidx);
-          uring_.sq_array[idx] = idx;
+          ring.sq_array[idx] = idx;
           ++sq_tail;
           slot_skip[s] = skip;
           slot_need[s] = need;
@@ -1180,7 +1245,7 @@ private:
           ++pending_io;
         } else {
           ++buffered_reads_;
-          if (!read_all(task.file, uring_.aligned_bufs[s], task.bytes,
+          if (!read_all(task.file, ring.aligned_bufs[s], task.bytes,
                         task.offset) ||
               !launch_dma(s, task, 0))
             ok = false;
@@ -1189,13 +1254,13 @@ private:
 
       if (to_submit > 0) {
         std::atomic_thread_fence(std::memory_order_release);
-        *uring_.sq_tail = sq_tail;
+        *ring.sq_tail = sq_tail;
       }
 
       /* 3. Submit SQEs and/or wait for at least 1 CQE when nothing else can
        *    make immediate progress. */
       const uint32_t cq_avail =
-          __atomic_load_n(uring_.cq_tail, __ATOMIC_ACQUIRE) - *uring_.cq_head;
+          __atomic_load_n(ring.cq_tail, __ATOMIC_ACQUIRE) - *ring.cq_head;
       const uint32_t min_complete =
           (pending_io > 0 && cq_avail == 0 &&
            (next_task == n || (free_mask == 0 && pending_dma == 0)))
@@ -1205,7 +1270,7 @@ private:
         const unsigned flags = min_complete > 0 ? IORING_ENTER_GETEVENTS : 0u;
         long r;
         do {
-          r = syscall(SYS_io_uring_enter, uring_.fd, to_submit, min_complete,
+          r = syscall(SYS_io_uring_enter, ring.fd, to_submit, min_complete,
                       flags, nullptr, 0);
         } while (r < 0 && errno == EINTR);
         if (r < 0) {
@@ -1215,38 +1280,38 @@ private:
       }
 
       /* 4. Reap all ready CQEs and kick off async H2D DMAs immediately. */
-      uint32_t cq_head = *uring_.cq_head;
+      uint32_t cq_head = *ring.cq_head;
       const uint32_t cq_tail =
-          __atomic_load_n(uring_.cq_tail, __ATOMIC_ACQUIRE);
+          __atomic_load_n(ring.cq_tail, __ATOMIC_ACQUIRE);
       while (cq_head != cq_tail) {
-        const struct io_uring_cqe& cqe = uring_.cqes[cq_head & cq_mask];
+        const struct io_uring_cqe& cqe = ring.cqes[cq_head & cq_mask];
         const uint32_t s = static_cast<uint32_t>(cqe.user_data >> 32);
         const size_t tidx = static_cast<size_t>(cqe.user_data & 0xFFFFFFFFu);
         const int32_t res = cqe.res;
         ++cq_head;
         --pending_io;
-        const ReadTask& task = tasks[tidx];
+        const ReadTask& task = *mine[tidx];
         uint64_t skip = slot_skip[s];
         if (res >= 0 && static_cast<uint64_t>(res) >= slot_need[s]) {
           ++direct_reads_;
         } else {
           skip = 0;
           ++buffered_reads_;
-          if (!read_all(task.file, uring_.aligned_bufs[s], task.bytes,
+          if (!read_all(task.file, ring.aligned_bufs[s], task.bytes,
                         task.offset))
             ok = false;
         }
         if (ok && !launch_dma(s, task, skip))
           ok = false;
       }
-      __atomic_store_n(uring_.cq_head, cq_head, __ATOMIC_RELEASE);
+      __atomic_store_n(ring.cq_head, cq_head, __ATOMIC_RELEASE);
 
       /* 5. If no I/O is pending and we need a slot (or are draining), wait
        *    on one pending DMA event instead of spinning. */
       if (ok && pending_io == 0 && pending_dma != 0 &&
           (next_task == n || free_mask == 0)) {
         const uint32_t s = static_cast<uint32_t>(__builtin_ctz(pending_dma));
-        if (hipEventSynchronize(events_[s]) != hipSuccess)
+        if (hipEventSynchronize(events_[base + s]) != hipSuccess)
           ok = false;
         pending_dma &= ~(1u << s);
         free_mask |= (1u << s);
@@ -1256,7 +1321,7 @@ private:
     /* Drain any remaining DMA events even on error so buffers are idle. */
     while (pending_dma != 0) {
       const uint32_t s = static_cast<uint32_t>(__builtin_ctz(pending_dma));
-      if (hipEventSynchronize(events_[s]) != hipSuccess)
+      if (hipEventSynchronize(events_[base + s]) != hipSuccess)
         ok = false;
       pending_dma &= ~(1u << s);
     }
@@ -1435,9 +1500,13 @@ private:
     return next_task;
   }
 
-  void UringWork() {
+  /* One thread per ring. Lane 0 also drives the background prefetch job (it
+   * reads the model files); a demand phase wakes both lanes and completes
+   * once every lane in uring_lane_mask_ finished its share. */
+  void UringWork(uint32_t lane) {
     const bool device_ok = hipSetDevice(device_) == hipSuccess;
     uint64_t seen = 0;
+    uint64_t seen_epoch = 0;
     for (;;) {
       const std::vector<ReadTask>* demand_tasks = nullptr;
       std::shared_ptr<PrefetchJob> pf_job;
@@ -1445,17 +1514,18 @@ private:
       {
         std::unique_lock lock(mutex_);
         uring_start_.wait(lock, [&] {
-          return stopping_ || uring_wake_ != seen || uring_tasks_ != nullptr ||
-                 (uring_pf_enabled_ && pf_run_ && !pf_stop_ &&
+          return stopping_ || uring_wake_ != seen ||
+                 (uring_tasks_ != nullptr && uring_epoch_ != seen_epoch) ||
+                 (lane == 0 && uring_pf_enabled_ && pf_run_ && !pf_stop_ &&
                   pf_next_ < pf_->tasks.size());
         });
         if (stopping_)
           return;
         seen = uring_wake_;
-        if (uring_tasks_) {
+        if (uring_tasks_ != nullptr && uring_epoch_ != seen_epoch) {
           demand_tasks = uring_tasks_;
-          uring_tasks_ = nullptr;
-        } else if (uring_pf_enabled_ && pf_run_ && !pf_stop_ &&
+          seen_epoch = uring_epoch_;
+        } else if (lane == 0 && uring_pf_enabled_ && pf_run_ && !pf_stop_ &&
                    pf_next_ < pf_->tasks.size()) {
           pf_job = pf_;
           pf_start = pf_next_;
@@ -1465,14 +1535,19 @@ private:
         }
       }
       if (demand_tasks) {
-        const bool ok = UringExecutePhase(*demand_tasks, device_ok);
+        const bool ok = UringExecuteLane(*demand_tasks, lane, device_ok);
+        bool finished = false;
         {
           std::lock_guard lock(mutex_);
           if (!ok)
             uring_failed_.store(true);
-          uring_done_ = true;
+          uring_lane_done_ |= (1u << lane);
+          finished = (uring_lane_done_ & uring_lane_mask_) == uring_lane_mask_;
+          if (finished)
+            uring_done_ = true;
         }
-        done_.notify_one();
+        if (finished)
+          done_.notify_one();
       } else if (pf_job) {
         bool pf_ok = true;
         const size_t done_next =
@@ -1489,6 +1564,7 @@ private:
       }
     }
   }
+
 #endif
 
   std::array<uint8_t*, kReadWorkers> buffers_;
@@ -1513,12 +1589,18 @@ private:
   std::atomic<uint64_t> direct_reads_{0}, buffered_reads_{0};
 #if defined(__linux__)
   UringDirect uring_;
+  UringDirect uring1_;  // the mirror drive's ring (DS41_MIRROR2=1)
   bool uring_enabled_ = false;
+  bool uring_mirror_enabled_ = false;
   bool uring_pf_enabled_ = false;
   std::thread uring_thread_;
+  std::thread uring_thread1_;
   std::condition_variable uring_start_;
   const std::vector<ReadTask>* uring_tasks_ = nullptr;
   uint64_t uring_wake_ = 0;
+  uint64_t uring_epoch_ = 0;      // bumped once per demand phase
+  uint32_t uring_lane_mask_ = 1;  // lanes the current phase has work for
+  uint32_t uring_lane_done_ = 0;  // lanes that finished it
   bool uring_done_ = false;
   std::atomic<bool> uring_failed_{false};
   std::atomic<bool> uring_pf_stop_{false};
@@ -1534,6 +1616,11 @@ struct Store::Impl {
   uint32_t n_expert = 0;  // routed experts per layer
   uint32_t top_k = 0;
   uint32_t n_pieces = 0;
+  /* Dual-drive whole-expert mode (DS41_MIRROR2=1, AttachMirrors): whole
+   * experts split between the model files' ring and the mirror drive's. */
+  bool dual_ring = false;
+  uint32_t dual_head_ppm = 4500;
+  uint32_t dual_min_experts = 4;
   /* Route rows of the largest split evaluation: prefill batches split their
    * resident rows from the rows their reads fill, so the resident experts'
    * kernels run while the reads stream (smaller batches are decode,
@@ -2771,6 +2858,131 @@ bool Store::AttachTails(const char* path) {
   return true;
 }
 
+bool Store::AttachMirrors(const char* dir, uint32_t head_ppm) {
+  Impl* store = impl_.get();
+  const char* tag = store->policy.log_tag.c_str();
+  const auto fail = [&](const char* why) {
+    gufo::server::Logger::LogFormatted(gufo::server::LogLevel::kWarn, tag,
+                                       "ignoring expert mirror %s: %s",
+                                       dir ? dir : "(none)", why);
+    return false;
+  };
+  if (!dir || !*dir)
+    return fail("no directory");
+  if (head_ppm == 0 || head_ppm >= 10000)
+    return fail("head share must be between 0 and 100 percent");
+  /* DS41_MIRROR2=1: whole-expert dual ring. Every expert is read whole from
+   * one of the two drives by its own ring (build_read_tasks routes it); no
+   * piece is cut in half, so the mirror_cut split stays off. */
+  const char* dual_env = std::getenv("DS41_MIRROR2");
+  const bool dual = dual_env && dual_env[0] == '1' && dual_env[1] == '\0';
+  store->dual_head_ppm = head_ppm;
+  if (const char* min_env = std::getenv("DS41_MIRROR_MIN_EXPERTS"))
+    store->dual_min_experts = static_cast<uint32_t>(std::atoi(min_env));
+#if !defined(__linux__)
+  return fail("mirrors need /proc/self/fd");
+#else
+  const uint32_t n_layer = store->n_layer;
+  const uint32_t n_pieces = store->n_pieces;
+  /* One mirror handle per model file; the file is found by the name its
+   * descriptor was opened under. */
+  struct Mirror {
+    platform::PlatformFile source = platform::kInvalidFile;
+    platform::PlatformFile file = platform::kInvalidFile;    // buffered
+    platform::PlatformFile direct = platform::kInvalidFile;  // O_DIRECT
+  };
+  std::vector<Mirror> mirrors;
+  size_t pieces = 0, unmatched = 0;
+  bool odd_size = false;
+  for (uint32_t l = 0; l < n_layer; ++l)
+    for (uint32_t p = 0; p < n_pieces; ++p) {
+      Source& src = store->source[l][p];
+      if (!platform::FileValid(src.file) || src.bytes <= kDirectAlign)
+        continue;
+      const uint64_t cut =
+          src.bytes * head_ppm / 10000 / kDirectAlign * kDirectAlign;
+      if (cut == 0 || cut + kDirectAlign > src.bytes)
+        continue;
+      Mirror* mirror = nullptr;
+      for (Mirror& m : mirrors)
+        if (m.source == src.file)
+          mirror = &m;
+      if (!mirror) {
+        std::error_code ec;
+        const std::filesystem::path path = std::filesystem::read_symlink(
+            "/proc/self/fd/" + std::to_string(src.file), ec);
+        if (ec) {
+          ++unmatched;
+          continue;
+        }
+        const std::filesystem::path copy =
+            std::filesystem::path(dir) / path.filename();
+        const std::optional<uint64_t> size = platform::FileSizeBytes(src.file);
+        std::error_code ec_size;
+        const uint64_t bytes = std::filesystem::file_size(copy, ec_size);
+        if (!size || ec_size || bytes != *size) {
+          ++unmatched;
+          odd_size = odd_size || (!ec_size && size && bytes != *size);
+          continue;
+        }
+        std::string error;
+        const platform::PlatformFile file =
+            platform::OpenReadFile(copy.string().c_str(), &error);
+        if (!platform::FileValid(file)) {
+          ++unmatched;
+          continue;
+        }
+        /* Spot check: the copy holds the model's bytes at this piece. */
+        const uint64_t probe = std::min<uint64_t>(src.bytes, kReadBytes);
+        std::vector<uint8_t> a(probe), b(probe);
+        const bool same = read_all(src.file, a.data(), probe, src.offset) &&
+                          read_all(file, b.data(), probe, src.offset) &&
+                          a == b;
+        if (!same) {
+          platform::CloseFile(file);
+          return fail("a copy's bytes differ from the model's");
+        }
+        bool direct = false;
+        const platform::PlatformFile reopened =
+            platform::ReopenRandomReadFile(file, direct);
+        store->owned_files.push_back(file);
+        if (platform::FileValid(reopened))
+          store->owned_files.push_back(reopened);
+        mirrors.push_back({src.file, file,
+                           platform::FileValid(reopened) && direct
+                               ? reopened
+                               : platform::kInvalidFile});
+        mirror = &mirrors.back();
+      }
+      src.mirror_file = mirror->file;
+      src.mirror_direct = mirror->direct;
+      src.mirror_cut = dual ? 0 : cut;
+      ++pieces;
+    }
+  if (pieces == 0) {
+    gufo::server::Logger::LogFormatted(
+        gufo::server::LogLevel::kWarn, tag,
+        "no expert mirror under %s: %zu of the model's files unmatched%s; "
+        "reads stay on the model files",
+        dir, unmatched, odd_size ? " (a copy has another size)" : "");
+    return false;
+  }
+  gufo::server::Logger::LogFormatted(
+      gufo::server::LogLevel::kInfo, tag,
+      "expert mirror %s: %zu pieces from %zu of the model's files, %u%% of "
+      "each expert read from the model file",
+      dir, pieces, mirrors.size(), head_ppm / 100);
+  store->dual_ring = dual;
+  if (dual)
+    gufo::server::Logger::LogFormatted(
+        gufo::server::LogLevel::kInfo, tag,
+        "expert mirror: dual ring, whole experts on two drives (%u%% to the "
+        "model ring, phases from %u misses)",
+        head_ppm / 100, store->dual_min_experts);
+  return true;
+#endif
+}
+
 namespace {
 
 bool prepare(Store::Impl* store, uint32_t layer, const int32_t* routes,
@@ -2783,7 +2995,7 @@ std::array<uint32_t, kMaxPieces> piece_order(const Store::Impl* store,
                                              uint32_t layer);
 void append_projection(const Store::Impl* store, uint32_t layer, uint32_t p,
                        uint32_t e, uint8_t* dst, std::vector<ReadTask>& tasks,
-                       uint64_t unit);
+                       uint64_t unit, bool dual = false);
 
 }  // namespace
 
@@ -2869,7 +3081,7 @@ static bool seed_cache(Store::Impl* store) {
       for (const auto& [e, slot_id] : layer_list) {
         append_projection(store, l, p, e,
                           store->slots[slot_id].data + within[p], tasks,
-                          kReadBytes);
+                          kReadBytes, store->dual_ring);
         bytes += src[p].bytes;
       }
     }
@@ -2951,23 +3163,52 @@ uint64_t task_bytes(uint64_t offset, uint64_t left, uint64_t unit) {
  * a worker reads a task whole into its pinned buffer. */
 void append_reads(platform::PlatformFile file, platform::PlatformFile direct,
                   uint64_t offset, uint64_t bytes, uint8_t* dst,
-                  std::vector<ReadTask>& tasks, uint64_t unit) {
+                  std::vector<ReadTask>& tasks, uint64_t unit,
+                  uint8_t lane = 0) {
   for (uint64_t done = 0; done < bytes;) {
     const uint64_t n = task_bytes(offset + done, bytes - done, unit);
-    tasks.push_back({file, direct, offset + done, n, dst + done});
+    ReadTask task{file, direct, offset + done, n, dst + done};
+    task.lane = lane;
+    tasks.push_back(task);
     done += n;
   }
 }
 
 /* Reads of one expert's piece p into dst: the whole span from the model
  * file, or with an expert-tails file its head from the model file and its
- * tail from the tails file, queued next to each other so the two drives read
- * together. */
+ * tail from the tails file, or with a mirror copy (AttachMirrors) its head
+ * from the model file and the rest from the mirror at the same offsets,
+ * queued next to each other so the two drives read together. */
+/* Lane of a whole expert in the dual-drive mode: a hash of the expert index
+ * splits whole experts between the two drives (head_ppm of them to lane 0)
+ * and sends neighbours to different drives, so both rings read full blocks at
+ * the same time. No expert is cut: its whole span comes from one drive. */
+uint8_t dual_lane(uint32_t e, uint32_t head_ppm) {
+  return static_cast<uint8_t>(((e * 2654435761u) >> 16) % 10000u < head_ppm
+                                  ? 0u
+                                  : 1u);
+}
+
 void append_projection(const Store::Impl* store, uint32_t layer, uint32_t p,
                        uint32_t e, uint8_t* dst, std::vector<ReadTask>& tasks,
-                       uint64_t unit) {
+                       uint64_t unit, bool dual) {
   const Source& src = store->source[layer][p];
   const uint64_t offset = src.offset + (uint64_t)e * src.bytes;
+  if (dual) {
+    const uint8_t lane = platform::FileValid(src.mirror_file)
+                             ? dual_lane(e, store->dual_head_ppm)
+                             : 0;
+    append_reads(lane ? src.mirror_file : src.file,
+                 lane ? src.mirror_direct : src.direct, offset, src.bytes, dst,
+                 tasks, unit, lane);
+    return;
+  }
+  if (src.mirror_cut) {
+    append_reads(src.file, src.direct, offset, src.mirror_cut, dst, tasks, unit);
+    append_reads(src.mirror_file, src.mirror_direct, offset + src.mirror_cut,
+                 src.bytes - src.mirror_cut, dst + src.mirror_cut, tasks, unit);
+    return;
+  }
   const TailSource& t = store->tail[layer][p];
   if (!platform::FileValid(store->tail_file) || !t.stride) {
     append_reads(src.file, src.direct, offset, src.bytes, dst, tasks, unit);
@@ -2993,12 +3234,25 @@ std::vector<ReadTask> build_read_tasks(const Store::Impl* store, uint32_t layer,
   const uint32_t n_expert = store->n_expert;
   // A phase of a few experts reads in small tasks (kBurstReadBytes).
   uint64_t phase_bytes = 0;
+  uint32_t missed = 0;
   for (uint32_t e = 0; e < n_expert; ++e)
-    if (row_of[e] != kNoSlot || base_of[e])
+    if (row_of[e] != kNoSlot || base_of[e]) {
+      ++missed;
       for (uint32_t p = 0; p < n_pieces; ++p)
         phase_bytes += src[p].bytes;
+    }
   const uint64_t unit =
       phase_bytes <= kBurstBytes ? kBurstReadBytes : kReadBytes;
+  /* Whole experts on the two drives: a phase of at least dual_min_experts
+   * misses spreads whole experts over both rings; a phase of one to a few
+   * misses (decode's warm steps) stays on the model files' ring, whose drive
+   * answers faster. Each expert's pieces all come from its own lane. */
+  const bool dual = store->dual_ring && missed >= store->dual_min_experts;
+  const auto lane_of = [&](uint32_t p, uint32_t e) -> uint8_t {
+    if (!dual || !platform::FileValid(src[p].mirror_file))
+      return 0;
+    return dual_lane(e, store->dual_head_ppm);
+  };
   const std::array<uint32_t, kMaxPieces> order = piece_order(store, layer);
   std::array<uint64_t, kMaxPieces> within{};  // piece offsets in a slot
   for (uint32_t p = 1; p < n_pieces; ++p)
@@ -3014,7 +3268,17 @@ std::vector<ReadTask> build_read_tasks(const Store::Impl* store, uint32_t layer,
       const uint32_t first = e++;
       uint8_t* dst =
           store->stage[0][p] + (uint64_t)row_of[first] * src[p].bytes;
-      if (platform::FileValid(store->tail_file)) {
+      if (dual) {
+        const uint8_t lane = lane_of(p, first);
+        while (e < n_expert && row_of[e] != kNoSlot && lane_of(p, e) == lane)
+          ++e;
+        append_reads(lane ? src[p].mirror_file : src[p].file,
+                     lane ? src[p].mirror_direct : src[p].direct,
+                     src[p].offset + (uint64_t)first * src[p].bytes,
+                     (e - first) * src[p].bytes, dst, tasks, unit, lane);
+        continue;
+      }
+      if (platform::FileValid(store->tail_file) || src[p].mirror_cut) {
         append_projection(store, layer, p, first, dst, tasks, unit);
         continue;
       }
@@ -3027,7 +3291,7 @@ std::vector<ReadTask> build_read_tasks(const Store::Impl* store, uint32_t layer,
     for (uint32_t e = 0; e < n_expert; ++e)
       if (base_of[e])
         append_projection(store, layer, p, e, base_of[e] + within[p], tasks,
-                          unit);
+                          unit, dual);
   }
   return tasks;
 }

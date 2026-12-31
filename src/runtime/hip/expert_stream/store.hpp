@@ -173,6 +173,16 @@ public:
    * not direct. */
   bool AttachTails(const char* path);
 
+  /* Dual-drive striping (Dual-NVMe): a mirror copy of the model's files on a
+   * second drive. Call before Fit. A piece whose file has a copy of the same
+   * name and size in `dir` is read split: `head_ppm` parts in ten thousand of
+   * its bytes from the model file and the rest from the mirror, at the same
+   * offsets the bytes hold in the model file, queued next to each other so
+   * both drives read at once. Pieces without a mirror keep reading from the
+   * model file alone, so a missing directory or an incomplete copy leaves the
+   * engine working. False (with a message) when no piece found its mirror. */
+  bool AttachMirrors(const char* dir, uint32_t head_ppm);
+
   /* Sizes the cache to the host's grant and fills it: the cache and its
    * prefetch stage take at most grant_bytes. Allocates the stage (bought on
    * the first prompt otherwise), frees the newest chunks, keeping the

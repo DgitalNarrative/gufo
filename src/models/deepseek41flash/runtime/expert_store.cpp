@@ -171,6 +171,13 @@ bool ds41_expert_store_attach_tails(ds41_expert_store* store,
   return false;
 }
 
+bool ds41_expert_store_attach_mirrors(ds41_expert_store* store, const char* dir,
+                                      uint32_t head_ppm) {
+  if (!store || !dir)
+    return false;
+  return store->store->AttachMirrors(dir, head_ppm);
+}
+
 gufo::expert_stream::Store* ds41_expert_store_handle(ds41_expert_store* store) {
   return store ? store->store.get() : nullptr;
 }

@@ -3,6 +3,9 @@
 // with layer sizes that differ, through the store's own API only.
 #include <hip/hip_runtime_api.h>
 
+#include <fcntl.h>
+#include <unistd.h>
+
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
@@ -1082,6 +1085,142 @@ void LargeChunksReadBack(int32_t* routes) {
                store->GetStats().cache_bytes / 1048576.0);
 }
 
+/* Dual-drive striping: with a copy of the model's files in a mirror
+ * directory, each expert's read is split between the model file and the copy;
+ * a missing directory changes nothing. */
+void MirrorStripe(int32_t* routes) {
+  // 64 KiB pieces: 45% of 65536 is a 28672-byte head, both halves non-empty.
+  const std::vector<std::vector<uint64_t>> sizes(
+      4, std::vector<uint64_t>{65536, 65536});
+  Model m(8, 2, sizes);
+  Check(m.ok, "mirror fixture");
+  if (!m.ok)
+    return;
+  const std::filesystem::path dir =
+      std::filesystem::temp_directory_path() /
+      ("gufo-expert-mirror-" + std::to_string(gufo::platform::ProcessId()));
+  std::error_code ec;
+  std::filesystem::remove_all(dir, ec);
+  std::filesystem::create_directories(dir, ec);
+  for (int f = 0; f < 2; ++f)
+    std::filesystem::copy_file(m.paths[f], dir / m.paths[f].filename(),
+                               std::filesystem::copy_options::overwrite_existing,
+                               ec);
+  Check(!ec, "mirror copies");
+  Policy policy;
+  policy.cache_limit_bytes = 32 * m.Slot(0);
+  policy.log_tag = "expert_stream_test";
+  auto store = Store::Create(m.layout, policy);
+  Check(store != nullptr, "mirror create");
+  if (!store) {
+    std::filesystem::remove_all(dir, ec);
+    return;
+  }
+  Check(FitEmpty(*store), "mirror fit, then empty");
+  Runner run{m, *store, routes};
+  // A missing mirror directory leaves the reads on the model files.
+  Check(!store->AttachMirrors((dir / "absent").c_str(), 4500),
+        "mirror absent directory");
+  Check(run.Run(0, {0, 1}), "mirror plain bytes");
+  Check(store->GetStats().bytes_read == 2 * (65536 + 65536),
+        "mirror plain bytes read");
+  Check(store->AttachMirrors(dir.c_str(), 4500), "mirror attach");
+  Check(run.Run(1, {2, 3}), "mirror split bytes");
+  Check(store->GetStats().bytes_read == 4 * (65536 + 65536),
+        "mirror split bytes read");
+  // The copy supplies the tail of each piece and the model file its head: a
+  // byte changed in either one shows up in the stage.
+  const auto flip = [](const std::filesystem::path& path, uint64_t offset,
+                       char value) {
+    const int fd = ::open(path.c_str(), O_WRONLY);
+    const bool ok =
+        fd >= 0 && ::pwrite(fd, &value, 1, (off_t)offset) == 1 && ::fsync(fd) == 0;
+    if (fd >= 0)
+      ::close(fd);
+    return ok;
+  };
+  Check(flip(dir / m.paths[1].filename(), 96 + 28672,
+             static_cast<char>(Byte(1, 0, 0, 28672) ^ 0x55)),
+        "mirror tail written");
+  Check(!run.Run(1, {0, 6}), "mirror tail comes from the copy");
+  Check(flip(m.paths[1], 96 + 65536 + 100,
+             static_cast<char>(Byte(1, 0, 1, 100) ^ 0x55)),
+        "mirror head written");
+  Check(!run.Run(1, {1, 7}), "mirror head comes from the model file");
+  std::filesystem::remove_all(dir, ec);
+}
+
+/* Dual-drive whole-expert dispatch (DS41_MIRROR2=1): a phase of K or more
+ * misses sends whole experts to the two rings (hash of the expert index:
+ * {0,1,4,7} to the model ring, {2,3,5,6} to the mirror ring at 4500), no
+ * expert cut in half; a phase of fewer misses stays on the model ring. */
+void MirrorDualRing(int32_t* routes) {
+  const std::vector<std::vector<uint64_t>> sizes(
+      4, std::vector<uint64_t>{65536, 65536});
+  Model m(8, 2, sizes);
+  Check(m.ok, "dual fixture");
+  if (!m.ok)
+    return;
+  const std::filesystem::path dir =
+      std::filesystem::temp_directory_path() /
+      ("gufo-expert-mirror-dual-" + std::to_string(gufo::platform::ProcessId()));
+  std::error_code ec;
+  std::filesystem::remove_all(dir, ec);
+  std::filesystem::create_directories(dir, ec);
+  for (int f = 0; f < 2; ++f)
+    std::filesystem::copy_file(m.paths[f], dir / m.paths[f].filename(),
+                               std::filesystem::copy_options::overwrite_existing,
+                               ec);
+  Check(!ec, "dual copies");
+  ::setenv("DS41_MIRROR2", "1", 1);
+  Policy policy;
+  policy.cache_limit_bytes = 32 * m.Slot(0);
+  policy.log_tag = "expert_stream_test";
+  auto store = Store::Create(m.layout, policy);
+  Check(store != nullptr, "dual create");
+  if (!store) {
+    ::unsetenv("DS41_MIRROR2");
+    std::filesystem::remove_all(dir, ec);
+    return;
+  }
+  Check(FitEmpty(*store), "dual fit, then empty");
+  Runner run{m, *store, routes};
+  Check(store->AttachMirrors(dir.c_str(), 4500), "dual attach");
+  Check(run.Run(0, {2, 3, 5, 6}), "dual whole experts read");
+  Check(store->GetStats().bytes_read == 4 * (65536 + 65536),
+        "dual whole experts read once");
+  const auto flip = [](const std::filesystem::path& path, uint64_t offset,
+                       char value) {
+    const int fd = ::open(path.c_str(), O_WRONLY);
+    const bool ok = fd >= 0 && ::pwrite(fd, &value, 1, (off_t)offset) == 1 &&
+                    ::fsync(fd) == 0;
+    if (fd >= 0)
+      ::close(fd);
+    return ok;
+  };
+  // Layer 1 keeps its pieces in the second file: piece 0 of expert e sits at
+  // 96 + e * 65536 (piece 1 at 96 + (8 * 65536 + 8) + e * 65536).
+  const uint64_t e2 = 96 + 2ull * 65536;
+  const char mirror_byte = static_cast<char>(Byte(1, 0, 2, 0));
+  Check(flip(dir / m.paths[1].filename(), e2,
+             static_cast<char>(mirror_byte ^ 0x55)),
+        "dual mirror written");
+  // Two misses stay below K: the mirror byte is not read.
+  Check(run.Run(0, {2, 3}), "dual below K stays on the model ring");
+  // Four misses reach K: expert 2 comes whole from the mirror and fails.
+  Check(!run.Run(1, {2, 3, 5, 6}), "dual whole expert of lane 1 from mirror");
+  Check(flip(dir / m.paths[1].filename(), e2, mirror_byte), "dual mirror restored");
+  // The phase that failed may have left its rows cached, so the clean path
+  // after a failure uses experts of layer 0, all of them on the model ring.
+  Check(run.Run(0, {0, 1, 4, 7}), "dual lane 0 reads clean after a failure");
+  // Expert 0 is on the model ring: its whole span comes from the model file.
+  Check(flip(m.paths[1], 96, static_cast<char>(Byte(1, 0, 0, 0) ^ 0x55)),
+        "dual model written");
+  Check(!run.Run(1, {0, 1, 4, 7}), "dual whole expert of lane 0 from model");
+  ::unsetenv("DS41_MIRROR2");
+  std::filesystem::remove_all(dir, ec);
+}
+
 int main() {
   int devices = 0;
   if (hipGetDeviceCount(&devices) != hipSuccess || devices == 0)
@@ -1107,6 +1246,8 @@ int main() {
   FailedRegrowthBacksOff(routes);
   NewClassWaitsForBackOff();
   LargeChunksReadBack(routes);
+  MirrorStripe(routes);
+  MirrorDualRing(routes);
   InvalidLayouts();
   (void)hipFree(routes);
   return ok ? 0 : 1;

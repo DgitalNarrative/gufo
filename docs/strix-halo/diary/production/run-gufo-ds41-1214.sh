@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # DeepSeek-V4.1-Flash-1214 UD-Q2_K_XL on :8001.
 # Published copy: local paths replaced with placeholders. Point ROOT, BIN,
-# and CACHE_DISK_DIR at your own files before you run this.
+# CACHE_DISK_DIR, and MIRROR_DIR at your own files before you run this.
 # gufo-runtime:0.42.0 and :edge (engine 4cff752c, 2026-12-14) predate
 # gufo#2053. This binary is main 787bffe, extension deepseek41flash 0.7.0,
 # built against /opt/rocm-10.2 for gfx1151.
@@ -67,13 +67,33 @@ MMPROJ="$ROOT/mmproj-BF16.gguf"
 # not reserved. A 4th request waits for a free session. Both busy at once
 # batches up to 3 (measured better than 4: 37.2 vs 33.8 aggregate tok/s).
 # Expert cache 80 GiB (user request 2026-12-19). Wide prefill stays 8192.
-# After this reload: idle MemAvailable ~10.7 GiB. A cold 15k wide prefill
-# mapped 3.94 GiB scratch and MemAvailable fell to 5.78 GiB, under the
-# 8 GiB floor. 85 GiB and the ~91.8 GiB grant stay rejected.
 EXPERT_CACHE_BYTES="${GUFO_EXPERT_CACHE_BYTES:-85899345920}"
-# --cache-disk keeps prefill checkpoints across the ~3 min cold reload.
+# --cache-disk keeps prefill checkpoints across reload.
+# Dual-ring production uses 128 GiB on the second drive when that drive
+# holds the prompt cache. Single-drive fallback stays 16 GiB.
 CACHE_DISK_DIR="${GUFO_CACHE_DISK_DIR:-<cache-dir>}"
+CACHE_DISK_BYTES="${GUFO_CACHE_DISK_BYTES:-137438953472}"
 mkdir -p "$CACHE_DISK_DIR"
+
+# Dual-NVMe whole-expert ring (DS41_MIRROR2=1). Whole experts split 45/55
+# across two io_uring rings from 4 misses up. Warm decode stays on the
+# model drive. Without a complete 7-shard mirror copy, leave MIRROR2 unset.
+MIRROR_DIR="${GUFO_MIRROR_DIR:-<mirror-shard-dir>}"
+MIRROR_PREFIX="$MIRROR_DIR/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-0000"
+MIRROR_SHARDS=0
+for i in 1 2 3 4 5 6 7; do
+  if [ -f "${MIRROR_PREFIX}${i}-of-00007.gguf" ]; then
+    MIRROR_SHARDS=$((MIRROR_SHARDS + 1))
+  fi
+done
+if [ "$MIRROR_SHARDS" = 7 ]; then
+  export DS41_MIRROR2="${DS41_MIRROR2:-1}"
+  export DS41_MIRROR_DIR="$MIRROR_DIR"
+  export DS41_MIRROR_HEAD_PPM="${DS41_MIRROR_HEAD_PPM:-4500}"
+  export DS41_MIRROR_MIN_EXPERTS="${DS41_MIRROR_MIN_EXPERTS:-4}"
+else
+  echo "run-gufo-ds41-1214: mirror copy incomplete (shards=$MIRROR_SHARDS/7); single ring" >&2
+fi
 
 exec "$BIN" serve --host 0.0.0.0 --port 8001 llm \
   --model "$MODEL" \
@@ -87,7 +107,7 @@ exec "$BIN" serve --host 0.0.0.0 --port 8001 llm \
   --expert-cache-bytes "$EXPERT_CACHE_BYTES" \
   --cache-ram-reserve-bytes 10737418240 \
   --cache-disk "$CACHE_DISK_DIR" \
-  --cache-disk-bytes 17179869184 \
+  --cache-disk-bytes "$CACHE_DISK_BYTES" \
   --cache-disk-max-age 7d \
   --temperature 1.0 \
   --top-p 1.0 \

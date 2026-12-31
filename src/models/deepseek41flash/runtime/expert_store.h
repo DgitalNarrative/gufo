@@ -42,6 +42,15 @@ void ds41_expert_store_destroy(ds41_expert_store* store);
  * leaves reads unchanged. */
 bool ds41_expert_store_attach_tails(ds41_expert_store* store, const char* path);
 
+/* Dual-drive striping (Dual-NVMe): a mirror copy of the model's files in `dir`
+ * (same names, same sizes). Every expert read is split: `head_ppm` parts in
+ * ten thousand from the model file, the rest from the mirror at the same
+ * offsets, so both drives read at once. Call before the cache is filled. A
+ * missing directory, a partial copy or a copy of another size leaves reads
+ * unchanged; false (with a message) then. */
+bool ds41_expert_store_attach_mirrors(ds41_expert_store* store, const char* dir,
+                                      uint32_t head_ppm);
+
 /* The underlying store, which serving sizes once the sessions exist
  * (gufo::ext::TextRunnerExpertCacheClaim). */
 gufo::expert_stream::Store* ds41_expert_store_handle(ds41_expert_store* store);

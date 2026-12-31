@@ -39,14 +39,15 @@ The live gate stayed Q2. Speed work keeps that Q2 quality.
 
 ## Production serve shape
 
-Measured Step 48 identity:
+Measured 30 Dec identity, frozen 31 Dec:
 
-- binary sha256 `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
-- launcher sha256 `7abcae2c407f5c1c1c8ee8bda87af8784f291a4452d99dbe697e19217635c1f0`
-  (16 GiB disk cache and `--cache-disk-max-age 7d` since 2026-12-26;
-  previous launcher `c08fdc74`)
+- binary sha256 `55655611a331bd90be0c20dc7e403bc5773a702489efffaacb8ce5647ba93973`
+- original launcher sha256 `81268bf9138805a30b0dd18bfd54b8ec121d59d0051230ee76f8ac71628cad8a`
+- Step 48 fallback binary `84a4f4abba9950e0653c90368076690bbb263f393f9d9e22999055c994f035f5`
 - `DS41_STEAL_CAP_GIB=3` is required. A rebuild from an older HEAD
   without that env drops the steal cap.
+- `DS41_MIRROR2=1` needs a second copy of the seven Q2 shards on a
+  second NVMe. Without that copy the engine stays on one ring.
 
 Placeholders below replace local paths.
 
@@ -66,6 +67,12 @@ export DS41_AUTO_HISTOGRAM=1
 
 export DS41_STEAL_CAP_GIB=3
 
+# optional second drive; omit these four lines to stay on one ring
+export DS41_MIRROR2=1
+export DS41_MIRROR_DIR=<mirror-shard-dir>
+export DS41_MIRROR_HEAD_PPM=4500
+export DS41_MIRROR_MIN_EXPERTS=4
+
 export GUFO_WIDE_PREFILL_WHEN_OPEN=1
 export DS41_WIDE_PREFILL_BATCH=8192
 export DS41_WIDE_PREFILL_MIN_MIB=4
@@ -80,8 +87,9 @@ export GUFO_EARLY_CACHE_ANCHORS=1
 --expert-cache-bytes 85899345920    # 80 GiB
 --cache-ram-reserve-bytes 10737418240
 --cache-disk <cache-dir>
---cache-disk-bytes 17179869184      # 16 GiB
+--cache-disk-bytes 137438953472     # 128 GiB when a second NVMe holds the cache
 --cache-disk-max-age 7d
+# single-drive fallback: --cache-disk-bytes 17179869184
 ```
 
 A fourth concurrent request waits. Three sessions beat four on this box

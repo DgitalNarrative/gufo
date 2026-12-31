@@ -38,3 +38,8 @@ Rebuild and retest on your own machine if you need those artefacts.
 - process IDs, restore commands, and live unit state from the 26 Dec windows
 - candidate binaries `8b8a1e10`, `fd164800`, `2e85b80b`, and `4576f469`
 - raw window directories, build logs, and `--cache-disk` trees from 26 Dec
+- candidate binaries `9e8eb67b`, `ca0558c6`, `e83dce47`, `55655611`, and `3e7fbcd6`
+- raw window directories, rocprof CSV traces, and bench trees from 27–31 Dec
+- local agent-client vision and messaging notes from 27 Dec
+- second-drive mount points, model-mirror paths, and prompt-cache paths
+- process IDs, restore commands, and live unit state from the 27–31 Dec windows
