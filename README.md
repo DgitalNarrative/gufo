@@ -50,6 +50,8 @@ Read the [diary](docs/strix-halo/diary/README.md) before you compare.
 
 16 Dec to 22 Dec is a speed gain, not a loss. The first live night was
 about **5 tok/s per chat**. 22 Dec one-stream SPSC is **26.1 / 28.3**.
+31 Dec production, dual ring, isolated window: SPSC **28.3 / 32.7**,
+warm `code_t0` median **43.0**, unique 120k prefill **1466.7 tok/s**.
 
 The drop that the table can look like is **17 Dec → 22 Dec**. 17 Dec
 peak used an **85 GiB** expert cache. On 19 Dec the cache left 85 GiB
@@ -57,25 +59,28 @@ to keep the 8 GiB RAM floor: first 76 GiB, then 80 GiB. [Step 22](docs/strix-hal
 at 76 GiB measured SPSC median **31.0 → 27.2**. [Step 24](docs/strix-halo/diary/README.md#step-24--diary-benches-rerun-at-cache-80-gib-2026-12-19-03140338)
 at 80 GiB measured SPSC median **27.8**. 22 Dec live uses that 80 GiB
 cache. 21 Dec live SPSC was **26.3 / 28.4** tok/s, so 22 Dec did not
-drop versus 21 Dec.
+drop versus 21 Dec. The 31 Dec column is the frozen dual-ring build
+`55655611`, not a live chat rerun.
 
 ### Decode
 
-| Metric | Start, 16 Dec | Peak live, 17 Dec, 85 GiB | Live rerun, 22 Dec, 80 GiB |
-|---|---:|---:|---:|
-| Thinking / agent decode, multi-chat | 3.7–5.8 tok/s per chat | — | not remeasured |
-| Thinking / agent decode, one stream | 9.7–13.5 tok/s | SPSC 31.9–35.0 tok/s | SPSC 26.1 / 28.3 tok/s |
-| Warm coding decode | — | `det_code` 31.8–33.0 tok/s | `code_t0` 43.3 / 41.6 / 43.6 tok/s |
-| Multilingual `pt_en` | — | 25.0–28.8 tok/s | 24.0 tok/s |
-| Route hits | 91–96% | 99.9% | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) |
-| Bytes read / token | 120–240 MiB | 4.01 MiB | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) |
+| Metric | Start, 16 Dec | Peak live, 17 Dec, 85 GiB | Live rerun, 22 Dec, 80 GiB | Production, 31 Dec, dual ring |
+|---|---:|---:|---:|---:|
+| Thinking / agent decode, multi-chat | 3.7–5.8 tok/s per chat | — | not remeasured | not remeasured |
+| Thinking / agent decode, one stream | 9.7–13.5 tok/s | SPSC 31.9–35.0 tok/s | SPSC 26.1 / 28.3 tok/s | SPSC 28.3 / 32.7 tok/s |
+| Warm coding decode | — | `det_code` 31.8–33.0 tok/s | `code_t0` 43.3 / 41.6 / 43.6 tok/s | `code_t0` 40.4 / 43.8 / 43.0 tok/s |
+| Multilingual `pt_en` | — | 25.0–28.8 tok/s | 24.0 tok/s | 24.7 tok/s |
+| Route hits | 91–96% | 99.9% | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) | not recorded |
+| Bytes read / token | 120–240 MiB | 4.01 MiB | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) | not recorded |
 
 The 16 Dec start row is the first live night, `batched-w3` / `batched-w5`.
 The 9.7–13.5 row is the same thinking prompt on one stream, GPU alone.
 
-Warm coding on 17 Dec is `det_code`. Warm coding on 22 Dec is `code_t0`.
-Those two coding benches are not the same prompt. [Step 24](docs/strix-halo/diary/README.md#step-24--diary-benches-rerun-at-cache-80-gib-2026-12-19-03140338) on 19 Dec, already
-at 80 GiB, measured warm `code_t0` **40.2–42.7 tok/s**.
+Warm coding on 17 Dec is `det_code`. Warm coding on 22 Dec and 31 Dec is
+`code_t0`. Those coding benches are not the same prompt as `det_code`.
+[Step 24](docs/strix-halo/diary/README.md#step-24--diary-benches-rerun-at-cache-80-gib-2026-12-19-03140338) on 19 Dec, already
+at 80 GiB, measured warm `code_t0` **40.2–42.7 tok/s**. 31 Dec median
+warm `code_t0` is **43.0 tok/s**.
 
 ### Prefill
 
@@ -86,21 +91,31 @@ at 80 GiB, measured warm `code_t0` **40.2–42.7 tok/s**.
 | Peak, 17 Dec, first prompt after restart | 760.8 |
 | 22 Dec unique 8k after the decode suite | 607.6 |
 | 22 Dec unique 8k context sweep | 738.8 |
+| 31 Dec unique 8k after the decode suite | 685.2 |
+| 31 Dec unique 8k context sweep | 802.7 |
+| 31 Dec unique 120k context sweep | 1466.7 |
 
-The 22 Dec coding median was **43.3 tok/s**.
+The 22 Dec coding median was **43.3 tok/s**. The 31 Dec coding median
+was **43.0 tok/s**.
 
-### Context sweep, 22 Dec, unique prompts
+### Context sweep, 31 Dec, unique prompts
+
+Production `55655611`, dual ring, isolated window, cache empty per cell.
 
 | Prompt | Prefill tok/s | Decode tok/s |
 |---|---:|---:|
-| 2,048 | 187.0 | 20.3 |
-| 8,192 | 738.8 | 28.1 |
-| 32,768 | 1,166.5 | 28.2 |
-| 65,536 | 1,192.6 | 25.3 |
-| 100,000 | 1,191.5 | 24.7 |
-| 120,000 | 1,218.1 | 26.2 |
+| 2,048 | 255.2 | 22.7 |
+| 8,192 | 802.7 | 30.2 |
+| 32,768 | 1,310.8 | 25.8 |
+| 65,536 | 1,398.8 | 20.6 |
+| 100,000 | 1,419.7 | 23.5 |
+| 120,000 | 1,466.7 | 24.4 |
 
-### Quality gates, 22 Dec
+22 Dec live sweep, for the older column: 2,048 **187.0 / 20.3**,
+8,192 **738.8 / 28.1**, 32,768 **1,166.5 / 28.2**, 65,536 **1,192.6 / 25.3**,
+100,000 **1,191.5 / 24.7**, 120,000 **1,218.1 / 26.2**.
+
+### Quality gates, 31 Dec
 
 | Gate | Result |
 |---|---|
@@ -133,6 +148,9 @@ stayed flat. Production froze at `55655611` on 31 Dec.
 [Steps 89–115](docs/strix-halo/diary/README.md).
 
 ### Dual-ring window, 30 Dec, unique prompts
+
+This is the promotion A/B. The 31 Dec tables above are the later
+production remeasure of the same binary.
 
 | Prompt | Single-ring prefill | Dual-ring prefill |
 |---|---:|---:|
