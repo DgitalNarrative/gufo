@@ -73,6 +73,14 @@ drop versus 21 Dec. The 31 Dec column is the frozen dual-ring build
 | Route hits | 91–96% | 99.9% | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) | not recorded |
 | Bytes read / token | 120–240 MiB | 4.01 MiB | not recorded; [see diary](docs/strix-halo/diary/README.md#live-speed-rerun-2026-12-22-15341547) | not recorded |
 
+Current production decode, 31 Dec, dual ring:
+
+| Metric | tok/s |
+|---|---:|
+| Thinking / agent decode, one stream | SPSC 28.3 / 32.7 |
+| Warm coding decode | `code_t0` 40.4 / 43.8 / 43.0 |
+| Multilingual `pt_en` | 24.7 |
+
 The 16 Dec start row is the first live night, `batched-w3` / `batched-w5`.
 The 9.7–13.5 row is the same thinking prompt on one stream, GPU alone.
 
